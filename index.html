@@ -557,6 +557,14 @@
 
   .page-chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
   .page-picker-row{ margin:0 0 18px 2px; }
+  /* ชิปเลือกเพจหน้าแรก จัดกลุ่มตามเกม: หัวกลุ่มเล็กด้านบน + เส้นคั่นแนวตั้งระหว่างกลุ่ม */
+  .page-chip-groups{display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px 0; margin-bottom:10px;}
+  .chip-group{display:flex; flex-direction:column; gap:6px; padding:0 14px;}
+  .chip-group:first-child{padding-left:0;}
+  .chip-group + .chip-group{border-left:1px solid var(--border);}
+  .chip-group-head{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--text-dim); white-space:nowrap; height:14px;}
+  .chip-group-row{display:flex; gap:6px; flex-wrap:wrap;}
+  .page-chip.page-chip-compact{padding:6px 10px; gap:6px;}
   .page-picker-link{ display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--text-dim); cursor:pointer; padding:3px 8px; border-radius:99px; border:1px dashed var(--border); }
   .page-picker-link:hover{ background:var(--hover-bg); }
   .page-chip{
@@ -907,6 +915,7 @@
     .content-card{ padding:14px 12px 6px; border-radius:16px; }
     h1{ font-size:22px; margin-bottom:12px; }
     .page-chips{ gap:6px; margin-bottom:8px; }
+    .chip-group{ padding:0 8px; }
     .page-picker-row{ margin-bottom:12px; }
     .page-chip{ font-size:12px; padding:5px 10px; }
     .page-cards{ gap:8px; margin-bottom:14px; }
@@ -1493,7 +1502,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '04/12 17:40';
+const APP_VERSION = '04/12 18:05';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -2878,25 +2887,33 @@ const PAGE_GROUP_OVERRIDES = {
   'Tales Runner': 'Hall of Fame',
 };
 const PAGE_GROUP_COLORS = { 'Hall of Fame': '#C8A24A', 'เกมอื่น': '#A89A8D' };
-function renderPagePostsFilterCards(){
-  const filterId = state.pagePosts.filterPageId || 'all';
+// อีโมจิท้ายหัวกลุ่ม — กลุ่มที่ไม่อยู่ในนี้ใช้อีโมจิของเพจแรกในกลุ่ม
+const PAGE_GROUP_EMOJI = { 'Hall of Fame': '🏆', 'เกมอื่น': '🎮' };
+// จัดเพจเป็นกลุ่ม (ใช้ทั้งแถบชิปหน้าแรกและแถบช่องรูปหน้าโพสต์เพจ ให้ลำดับ/ชื่อกลุ่มตรงกัน)
+// เกมที่มีหลายเพจ (หลายประเทศ) ได้กลุ่มตามชื่อเกม เพจเดี่ยวไปตาม PAGE_GROUP_OVERRIDES ไม่งั้น "เกมอื่น"
+function buildPageGroups(pages){
   const regionRank = (r) => { const i = REGION_ORDER.indexOf(r); return i === -1 ? 99 : i; };
   const byGame = new Map();
-  PAGES.forEach((p) => { if (!byGame.has(p.game)) byGame.set(p.game, []); byGame.get(p.game).push(p); });
+  pages.forEach((p) => { if (!byGame.has(p.game)) byGame.set(p.game, []); byGame.get(p.game).push(p); });
   const groups = new Map();
-  const addTo = (label, pages, color) => {
-    if (!groups.has(label)) groups.set(label, { label, color, pages: [] });
-    groups.get(label).pages.push(...pages);
-  };
-  byGame.forEach((pages, game) => {
-    pages.sort((a, b) => regionRank(a.region) - regionRank(b.region));
-    const label = pages.length > 1 ? (game.includes(' : ') ? game.split(' : ').slice(1).join(' : ') : game) : (PAGE_GROUP_OVERRIDES[game] || 'เกมอื่น');
-    addTo(label, pages, PAGE_GROUP_COLORS[label] || pages[0].color);
+  byGame.forEach((list, game) => {
+    list.sort((a, b) => regionRank(a.region) - regionRank(b.region));
+    const label = list.length > 1 ? (game.includes(' : ') ? game.split(' : ').slice(1).join(' : ') : game) : (PAGE_GROUP_OVERRIDES[game] || 'เกมอื่น');
+    if (!groups.has(label)) groups.set(label, { label, color: PAGE_GROUP_COLORS[label] || list[0].color, emoji: PAGE_GROUP_EMOJI[label] || list[0].emoji, pages: [] });
+    groups.get(label).pages.push(...list);
   });
-  const order = [...groups.values()].sort((a, b) => {
-    const rank = (g) => (g.label === 'เกมอื่น' ? 2 : g.label === 'Hall of Fame' ? 1 : 0);
-    return rank(a) - rank(b) || b.pages.length - a.pages.length || a.label.localeCompare(b.label);
-  });
+  const rank = (g) => (g.label === 'เกมอื่น' ? 2 : g.label === 'Hall of Fame' ? 1 : 0);
+  return [...groups.values()]
+    .sort((a, b) => rank(a) - rank(b) || b.pages.length - a.pages.length || a.label.localeCompare(b.label))
+    .map((g) => {
+      // ชื่อเพจในกลุ่มจำเป็นต้องโชว์ไหม — ไม่ต้องถ้ากลุ่มนี้คือเกมเดียวกันทั้งกลุ่ม (ดูจากป้ายประเทศก็พอ)
+      const names = new Set(g.pages.map((p) => p.shortName));
+      return { ...g, showName: names.size > 1 || !names.has(g.label) };
+    });
+}
+function renderPagePostsFilterCards(){
+  const filterId = state.pagePosts.filterPageId || 'all';
+  const order = buildPageGroups(PAGES);
   const tile = (p, showName) => {
     const active = filterId === p.id;
     const bgStyle = p.logoUrl ? `background-image:url('${p.logoUrl.replace(/'/g, "%27")}');` : `background-color:${p.color};`;
@@ -2917,12 +2934,10 @@ function renderPagePostsFilterCards(){
         </div></div>
       </div>
       ${order.map((g) => {
-        // ชื่อใต้ช่องโชว์เมื่อชื่อกลุ่มไม่ได้บอกชื่อเกม (เช่น Hall of Fame, Cabal → Revolution) กลุ่มเกมเดียวดูจากป้ายประเทศก็พอ
-        const names = new Set(g.pages.map((p) => p.shortName));
-        const showName = names.size > 1 || !names.has(g.label);
+        const showName = g.showName;
         return `
         <div class="pp-group">
-          <div class="pp-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label}</div>
+          <div class="pp-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label} ${g.emoji}</div>
           <div class="pp-tiles">${g.pages.map((p) => tile(p, showName)).join('')}</div>
         </div>`;
       }).join('')}
@@ -3373,36 +3388,47 @@ function hexToRgbTriplet(hex){
 ============================================================ */
 function renderPageChips(){
   const allActive = state.pageFilter === 'all';
+  const chip = (p, showName) => {
+    const active = state.pageFilter === p.id;
+    // กระพริบค้างไว้ "ตราบใดที่เพจนี้ยังมีคอมเมนต์ค้างตอบอยู่จริง" (ยัง pending, อยู่ใน inbox,
+    // ไม่ถูกบล็อก) — เกณฑ์เดียวกับป้าย "ต้องตอบกลับ" ใน tagFor()/pendingBadgeCount() ยึดข้อมูลจริง
+    // เป็นหลักแทนการจำสถานะไว้ในเซสชัน พอตอบ/ย้าย/ลบคอมเมนต์นั้นแล้วก็เลิกกระพริบเองทันทีตอน
+    // re-render ครั้งถัดไป ไม่ต้องคอยเคลียร์ state.pageFlash เองแบบเดิม (กันบั๊กแบบ "ลบคอมเมนต์แล้ว
+    // ไฟยังกระพริบค้าง")
+    const pendingCount = ITEMS.filter(it => it.pageId === p.id && it.folder === 'inbox' && it.status === 'pending' && !it.blocked).length;
+    // "โดนถล่ม" (surge) ยังคงใช้ state.pageFlash เดิม — เป็นตัวจับ "จังหวะที่เพิ่งมีคอมเมนต์เข้ามา
+    // รัวๆ ถึงเกณฑ์ CHIP_SURGE_THRESHOLD" (เหตุการณ์ชั่วคราว ไม่ใช่สถานะค้างตอบ) มี auto หมดอายุ
+    // กันไฟค้างงงถ้าทิ้งแท็บไว้นาน
+    const surgeInfo = state.pageFlash[p.id];
+    const surgeFresh = surgeInfo && (Date.now() - surgeInfo.since < PAGE_FLASH_MAX_AGE_MS);
+    if (surgeInfo && !surgeFresh) delete state.pageFlash[p.id]; // หมดอายุแล้ว เก็บกวาดทิ้งไปเลย
+    const isSurging = surgeFresh && surgeInfo.surge;
+    // สีเรืองแสงใช้สีประจำเพจเอง ผ่าน --flash-rgb (r,g,b คั่นด้วยจุลภาค ใช้กับ rgba() ใน CSS ได้
+    // ตรงๆ — เข้ากันได้กว้างกว่า color-mix() ที่เบราว์เซอร์บางตัวยังไม่รองรับ)
+    const flashClass = isSurging ? 'chip-surge' : (pendingCount > 0 ? 'chip-flash' : '');
+    const flashRgb = hexToRgbTriplet(p.color);
+    const label = showName ? `${p.shortName}${isMultiRegionGame(p.game) ? ` ${regionBadge(p.region, 'region-badge-sm')}` : ''}` : regionBadge(p.region, 'region-badge-sm');
+    return `
+    <div class="page-chip ${showName ? '' : 'page-chip-compact'} ${active ? 'active' : ''} ${flashClass}" data-action="select-page" data-page="${p.id}" title="${p.name}" style="${active ? `background:${p.color};` : ''} --flash-color:${p.color}; --flash-rgb:${flashRgb};">
+      <span class="dot" style="background:${active ? '#fff' : p.color}"></span>${label}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
+    </div>`;
+  };
+  // จัดชิปเป็นกลุ่มตามเกม (ลำดับเดียวกับหน้าโพสต์เพจ) คั่นด้วยเส้นแนวตั้ง — เกมเดียวหลายประเทศโชว์แค่ป้ายประเทศ
   return `
-    <div class="page-chips">
-      <div class="page-chip ${allActive ? 'active' : ''}" data-action="select-page" data-page="all">
-        <span class="dot" style="background:#A89A8D"></span> ทุกเพจ (${PAGES.length})
-      </div>
-      ${PAGES.map(p => {
-        const active = state.pageFilter === p.id;
-        // กระพริบค้างไว้ "ตราบใดที่เพจนี้ยังมีคอมเมนต์ค้างตอบอยู่จริง" (ยัง pending, อยู่ใน inbox,
-        // ไม่ถูกบล็อก) — เกณฑ์เดียวกับป้าย "ต้องตอบกลับ" ใน tagFor()/pendingBadgeCount() ยึดข้อมูลจริง
-        // เป็นหลักแทนการจำสถานะไว้ในเซสชัน พอตอบ/ย้าย/ลบคอมเมนต์นั้นแล้วก็เลิกกระพริบเองทันทีตอน
-        // re-render ครั้งถัดไป ไม่ต้องคอยเคลียร์ state.pageFlash เองแบบเดิม (กันบั๊กแบบ "ลบคอมเมนต์แล้ว
-        // ไฟยังกระพริบค้าง")
-        const pendingCount = ITEMS.filter(it => it.pageId === p.id && it.folder === 'inbox' && it.status === 'pending' && !it.blocked).length;
-        // "โดนถล่ม" (surge) ยังคงใช้ state.pageFlash เดิม — เป็นตัวจับ "จังหวะที่เพิ่งมีคอมเมนต์เข้ามา
-        // รัวๆ ถึงเกณฑ์ CHIP_SURGE_THRESHOLD" (เหตุการณ์ชั่วคราว ไม่ใช่สถานะค้างตอบ) มี auto หมดอายุ
-        // กันไฟค้างงงถ้าทิ้งแท็บไว้นาน
-        const surgeInfo = state.pageFlash[p.id];
-        const surgeFresh = surgeInfo && (Date.now() - surgeInfo.since < PAGE_FLASH_MAX_AGE_MS);
-        if (surgeInfo && !surgeFresh) delete state.pageFlash[p.id]; // หมดอายุแล้ว เก็บกวาดทิ้งไปเลย
-        const isSurging = surgeFresh && surgeInfo.surge;
-        // สีเรืองแสงใช้สีประจำเพจเอง ผ่าน --flash-rgb (r,g,b คั่นด้วยจุลภาค ใช้กับ rgba() ใน CSS ได้
-        // ตรงๆ — เข้ากันได้กว้างกว่า color-mix() ที่เบราว์เซอร์บางตัวยังไม่รองรับ)
-        const flashClass = isSurging ? 'chip-surge' : (pendingCount > 0 ? 'chip-flash' : '');
-        const flashRgb = hexToRgbTriplet(p.color);
-        return `
-        <div class="page-chip ${active ? 'active' : ''} ${flashClass}" data-action="select-page" data-page="${p.id}" style="${active ? `background:${p.color};` : ''} --flash-color:${p.color}; --flash-rgb:${flashRgb};">
-          <span class="dot" style="background:${active ? '#fff' : p.color}"></span> ${p.emoji} ${isMultiRegionGame(p.game) ? `${p.shortName} ${regionBadge(p.region, 'region-badge-sm')}` : p.name}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
+    <div class="page-chip-groups">
+      <div class="chip-group">
+        <div class="chip-group-head">&nbsp;</div>
+        <div class="chip-group-row">
+          <div class="page-chip ${allActive ? 'active' : ''}" data-action="select-page" data-page="all">
+            <span class="dot" style="background:#A89A8D"></span> ทุกเพจ (${PAGES.length})
+          </div>
         </div>
-      `;
-      }).join('')}
+      </div>
+      ${buildPageGroups(PAGES).map((g) => `
+      <div class="chip-group">
+        <div class="chip-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label} ${g.emoji}</div>
+        <div class="chip-group-row">${g.pages.map((p) => chip(p, g.showName)).join('')}</div>
+      </div>`).join('')}
     </div>
     <!-- ปุ่มเลือกเพจแยกบรรทัดใต้แถวชิป (เดิมอยู่ในแถวเดียวกัน ทำให้ชิปเพจตกบรรทัดไม่เรียงตอนตัวเลขค้างตอบเยอะ) -->
     <div class="page-picker-row">
