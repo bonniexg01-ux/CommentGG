@@ -160,11 +160,14 @@ async function callGeminiModel(model, key, text, target, source, withThinkingOff
         generationConfig,
       }),
     },
-    20000,
+    12000,
   );
   if (!r.ok) {
-    const err = new Error(`Gemini ตอบกลับผิดพลาด (HTTP ${r.status})`);
+    let detail = '';
+    try { const e = await r.json(); detail = (e && e.error && (e.error.message || e.error.status)) || ''; } catch {}
+    const err = new Error(`Gemini ตอบกลับผิดพลาด (HTTP ${r.status}${detail ? ': ' + String(detail).slice(0, 200) : ''})`);
     err.status = r.status;
+    err.detail = String(detail);
     throw err;
   }
   const data = await r.json();
@@ -188,11 +191,12 @@ async function translateViaGemini(text, target, source) {
       return await callGeminiModel(model, key, text, target, source, true);
     } catch (err) {
       lastErr = err;
-      // 400 = รุ่นนี้ไม่รองรับ thinkingConfig → ลองใหม่แบบไม่ส่งค่านั้น; 404 = ไม่มีรุ่นนี้แล้ว → ข้ามไปรุ่นถัดไป
-      if (err.status === 400) {
-        try { return await callGeminiModel(model, key, text, target, source, false); } catch (e2) { lastErr = e2; }
+      // ล้มให้เร็ว (04/12 — เดิมไล่ลองทุกรุ่นจนช้ามาก): 404 = ไม่มีรุ่นนี้แล้ว → ข้ามไปรุ่นถัดไป,
+      // 400 ที่เกี่ยวกับ thinking → ลองรุ่นเดิมซ้ำแบบไม่ส่ง thinkingConfig; อย่างอื่น (คีย์ผิด/โควตาหมด/ประเทศไม่รองรับ/หมดเวลา) หยุดทันที
+      if (err.status === 400 && /thinking/i.test(err.detail || '')) {
+        return await callGeminiModel(model, key, text, target, source, false);
       }
-      if (err.status === 401 || err.status === 403) throw err; // คีย์ผิด ลองรุ่นอื่นก็ไม่ช่วย
+      if (err.status !== 404) throw err;
     }
   }
   throw lastErr;
@@ -210,7 +214,7 @@ async function translateText(text, target, source, engine) {
   // engine='free' = บังคับใช้บริการฟรีเดิม (ไม่ใช้ Gemini) — ค่าปกติใช้ Gemini ก่อน ล้มแล้วค่อยถอยไปตัวฟรี
   const chain = engine === 'free'
     ? [translateViaGoogleFree, translateViaGoogleDict, translateViaMyMemory]
-    : [translateViaGemini, translateViaGoogleFree, translateViaGoogleDict, translateViaMyMemory];
+    : [translateViaGemini]; // ถ้า Gemini ล้ม หน้าเว็บถอยไปแปลจากเบราว์เซอร์เอง (เร็วกว่าให้เซิร์ฟเวอร์ไล่ตัวฟรีที่โดน 429)
   for (const fn of chain) {
     try {
       const out = await fn(text, target, source);
@@ -223,6 +227,16 @@ async function translateText(text, target, source, engine) {
 }
 
 export default async function handler(request) {
+  // ตรวจ Gemini: เปิด /api/translate?diag=1 ในเบราว์เซอร์ → บอกว่าเรียก Gemini ผ่านไหม ใช้เวลาเท่าไร error อะไร (ไม่เปิดเผยคีย์)
+  if (request.method === 'GET' && new URL(request.url).searchParams.get('diag') === '1') {
+    const t0 = Date.now();
+    try {
+      const r = await translateViaGemini('สวัสดี 123', 'en', 'th');
+      return json({ ok: true, ms: Date.now() - t0, provider: r.provider, sample: r.translated });
+    } catch (err) {
+      return json({ ok: false, ms: Date.now() - t0, status: err.status || null, error: err.name === 'AbortError' ? 'หมดเวลา (timeout)' : err.message });
+    }
+  }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
   const user = await requireAuth(request);
