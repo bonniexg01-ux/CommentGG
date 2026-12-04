@@ -119,7 +119,7 @@ async function translateViaGoogleDict(text, target, source) {
 // กติกาที่ขอ: แปลตรงตามที่พิมพ์เท่านั้น ห้ามแต่ง/เติม/ตัดคำ, คงชื่อเฉพาะ ชื่อไอเทม ตัวเลข ลิงก์ อิโมจิ แฮชแท็กไว้เหมือนเดิม
 // temperature 0 + ให้ตอบเป็น JSON ตาม schema ตายตัว (ได้ทั้งคำแปลและภาษาต้นฉบับที่ตรวจพบในครั้งเดียว)
 // ลองหลายรุ่นตามลำดับ เผื่อรุ่นใดรุ่นหนึ่งถูกปลดระวาง — ตั้ง GEMINI_MODEL เพื่อบังคับรุ่นที่ต้องการได้
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
 const LANG_NAMES = {
   th: 'Thai', en: 'English', id: 'Indonesian', tl: 'Filipino (Tagalog)', fil: 'Filipino (Tagalog)', vi: 'Vietnamese',
   ms: 'Malay', zh: 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)', ja: 'Japanese', ko: 'Korean',
@@ -160,7 +160,7 @@ async function callGeminiModel(model, key, text, target, source, withThinkingOff
         generationConfig,
       }),
     },
-    12000,
+    8000,
   );
   if (!r.ok) {
     let detail = '';
@@ -196,7 +196,9 @@ async function translateViaGemini(text, target, source) {
       if (err.status === 400 && /thinking/i.test(err.detail || '')) {
         return await callGeminiModel(model, key, text, target, source, false);
       }
-      if (err.status !== 404) throw err;
+      // 404 = ไม่มีรุ่นนี้, 429/500/503 = รุ่นนี้คนใช้เยอะ/ล่มชั่วคราว (เจอจริง 04/12: 2.5-flash ตอบ 503) → ลองรุ่นถัดไป
+      // อย่างอื่น (คีย์ผิด 401/403, คำขอผิด 400) หยุดทันที ลองรุ่นอื่นก็ไม่ช่วย
+      if (![404, 429, 500, 503].includes(err.status) && err.name !== 'AbortError') throw err;
     }
   }
   throw lastErr;
@@ -229,13 +231,19 @@ async function translateText(text, target, source, engine) {
 export default async function handler(request) {
   // ตรวจ Gemini: เปิด /api/translate?diag=1 ในเบราว์เซอร์ → บอกว่าเรียก Gemini ผ่านไหม ใช้เวลาเท่าไร error อะไร (ไม่เปิดเผยคีย์)
   if (request.method === 'GET' && new URL(request.url).searchParams.get('diag') === '1') {
-    const t0 = Date.now();
-    try {
-      const r = await translateViaGemini('สวัสดี 123', 'en', 'th');
-      return json({ ok: true, ms: Date.now() - t0, provider: r.provider, sample: r.translated });
-    } catch (err) {
-      return json({ ok: false, ms: Date.now() - t0, status: err.status || null, error: err.name === 'AbortError' ? 'หมดเวลา (timeout)' : err.message });
-    }
+    const key = (process.env && process.env.GEMINI_API_KEY) || '';
+    if (!key) return json({ ok: false, error: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY' });
+    const models = await Promise.all(GEMINI_MODELS.map(async (model) => {
+      const t0 = Date.now();
+      try {
+        const r = await callGeminiModel(model, key, 'สวัสดี 123', 'en', 'th', true)
+          .catch((e) => (e.status === 400 && /thinking/i.test(e.detail || '') ? callGeminiModel(model, key, 'สวัสดี 123', 'en', 'th', false) : Promise.reject(e)));
+        return { model, ok: true, ms: Date.now() - t0, sample: r.translated };
+      } catch (err) {
+        return { model, ok: false, ms: Date.now() - t0, status: err.status || null, error: err.name === 'AbortError' ? 'หมดเวลา' : err.message };
+      }
+    }));
+    return json({ ok: models.some((m) => m.ok), models });
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
