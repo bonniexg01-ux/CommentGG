@@ -608,6 +608,29 @@
     background:linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .page-card.active{ border-color:var(--navy); box-shadow:0 0 0 2px var(--navy); }
+  /* แถบเลือกเพจหน้า "โพสต์เพจ": ช่องสี่เหลี่ยมเล็ก จัดกลุ่มตามเกมเรียงต่อกันแนวนอน ประหยัดที่ให้เนื้อหาโพสต์
+     ป้ายประเทศมุมล่างซ้าย (เพจ TH/EN/PH/ID ใช้รูปเดียวกัน ดูจากป้ายแทน) */
+  .pp-groups{display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px 18px; margin-bottom:18px;}
+  .pp-group{display:flex; flex-direction:column; gap:5px;}
+  .pp-group-head{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--text-dim); white-space:nowrap;}
+  .pp-group-bar{width:3px; height:12px; border-radius:0;}
+  .pp-tiles{display:flex; gap:8px;}
+  .pp-groups{--pp-tile:82px;}
+  @media (max-width: 1100px){ .pp-groups{--pp-tile:68px;} }
+  @media (max-width: 700px){ .pp-groups{--pp-tile:56px;} }
+  .pp-item{display:flex; flex-direction:column; align-items:center; gap:3px; width:var(--pp-tile);}
+  .pp-tile{
+    position:relative; width:var(--pp-tile); height:var(--pp-tile); border-radius:12px; overflow:hidden; cursor:pointer; flex:none;
+    background-size:cover; background-position:center; background-color:var(--hover-bg); border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:28px; transition:transform .15s ease;
+  }
+  .pp-tile:hover{transform:translateY(-2px);}
+  .pp-tile.active{border-color:var(--navy); box-shadow:0 0 0 2px var(--navy);}
+  .pp-tile.all{background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:1.25;}
+  .pp-tile .region-badge{position:absolute; left:5px; bottom:5px; font-size:11px; padding:3px 7px; box-shadow:0 1px 2px rgba(0,0,0,.3);}
+  .pp-name{font-size:11.5px; color:var(--text-dim); max-width:calc(var(--pp-tile) + 6px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center;}
+  .region-badge{display:inline-flex; align-items:center; font-size:12px; font-weight:800; line-height:1; padding:4px 9px; border-radius:99px; letter-spacing:.3px;}
+  .region-badge-sm{display:inline-flex; align-items:center; font-size:10px; font-weight:800; line-height:1; padding:2px 6px; border-radius:99px; letter-spacing:.3px;}
 
   .toprow-tabs{display:flex; gap:26px; border-bottom:1px solid var(--border); margin-bottom:14px;}
   .toprow-tab{padding:10px 2px 12px; font-size:14.5px; font-weight:600; color:var(--text-faint); cursor:pointer; border-bottom:2.5px solid transparent; display:flex; gap:6px;}
@@ -1470,7 +1493,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '14/11 12:00';
+const APP_VERSION = '04/12 17:30';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -1645,7 +1668,31 @@ function categorizeComment(item){
 function mapPage(row){
   return { id: row.id, name: row.page_name, tag: row.tag || '', color: row.color_hex || '#2563eb',
     emoji: row.emoji || '🙂', pronoun: row.pronoun || '', ending: row.ending || 'ค่ะ', hashtag: row.hashtag || '',
-    logoUrl: row.logo_url || null };
+    logoUrl: row.logo_url || null, ...pageRegionInfo(row.page_name, row.game_name) };
+}
+// แยก "ประเทศ" ออกจากท้ายชื่อเพจ (เช่น "Cabal : Infinite Combo - EN") ไม่มีต่อท้าย = TH
+// ใช้ทำป้ายประเทศบนการ์ด/ชิปเพจ และจัดกลุ่มเพจของเกมเดียวกันไว้แถวเดียวกัน (เพจ SEA ใช้รูปเดียวกับเพจไทย)
+const REGION_STYLE = {
+  TH: { bg:'#FCEBEB', fg:'#791F1F' }, EN: { bg:'#E6F1FB', fg:'#0C447C' },
+  PH: { bg:'#FAEEDA', fg:'#633806' }, ID: { bg:'#EAF3DE', fg:'#27500A' },
+};
+const REGION_ORDER = ['TH', 'EN', 'PH', 'ID'];
+function pageRegionInfo(pageName, gameName){
+  const name = pageName || '';
+  const m = name.match(/\s+-\s*([A-Za-z]{2,3})\s*$/);
+  const region = m ? m[1].toUpperCase() : 'TH';
+  const game = (gameName || (m ? name.slice(0, m.index) : name)).trim();
+  // ชื่อสั้นบนการ์ด: ตัดชื่อแบรนด์หน้า " : " ออก ("Cabal : Infinite Combo" → "Infinite Combo")
+  const shortName = game.includes(' : ') ? game.split(' : ').slice(1).join(' : ') : game;
+  return { region, game, shortName };
+}
+function regionBadge(region, cls = 'region-badge'){
+  const st = REGION_STYLE[region] || { bg:'#F1EFE8', fg:'#444441' };
+  return `<span class="${cls}" style="background:${st.bg}; color:${st.fg};">${region}</span>`;
+}
+// เกมที่มีหลายประเทศ (มีเพจมากกว่า 1 เพจในเกมเดียวกัน) — ใช้ตัดสินว่าจะโชว์ป้ายประเทศในชิป Inbox ไหม
+function isMultiRegionGame(game){
+  return ALL_PAGES.filter((p) => p.game === game).length > 1;
 }
 function mapPagePost(row){
   return {
@@ -2823,23 +2870,61 @@ async function syncPagePostsFromFb(){
   }
 }
 
+// กลุ่มบนแถบเลือกเพจ: เกมที่มีหลายประเทศได้กลุ่มตามชื่อเกม ส่วนเพจเดี่ยวจัดตาม PAGE_GROUP_OVERRIDES
+// (ใส่ชื่อเกมตาม game_name ของเพจ) ไม่อยู่ในรายการ = "เกมอื่น"
+const PAGE_GROUP_OVERRIDES = {
+  'Cabal : Revolution': 'Cabal',
+  'WarZ': 'Hall of Fame',
+  'Tales Runner': 'Hall of Fame',
+};
+const PAGE_GROUP_COLORS = { 'Hall of Fame': '#C8A24A', 'เกมอื่น': '#A89A8D' };
 function renderPagePostsFilterCards(){
   const filterId = state.pagePosts.filterPageId || 'all';
-  const allActive = filterId === 'all';
-  return `
-    <div class="page-cards">
-      <div class="page-card all-card ${allActive ? 'active' : ''}" data-action="page-posts-select-page" data-page="all">
-        <span class="page-card-label">🗂️ ทุกเพจ (${PAGES.length})</span>
-      </div>
-      ${PAGES.map((p) => {
-        const active = filterId === p.id;
-        const bgStyle = p.logoUrl ? `background-image:url('${p.logoUrl.replace(/'/g, "%27")}');` : `background-color:${p.color};`;
-        return `
-        <div class="page-card ${active ? 'active' : ''}" data-action="page-posts-select-page" data-page="${p.id}" style="${bgStyle}" title="${p.name}">
-          ${!p.logoUrl ? `<div class="page-card-emoji-fallback">${p.emoji}</div>` : ''}
-          <span class="page-card-label">${p.emoji} ${p.name}</span>
+  const regionRank = (r) => { const i = REGION_ORDER.indexOf(r); return i === -1 ? 99 : i; };
+  const byGame = new Map();
+  PAGES.forEach((p) => { if (!byGame.has(p.game)) byGame.set(p.game, []); byGame.get(p.game).push(p); });
+  const groups = new Map();
+  const addTo = (label, pages, color) => {
+    if (!groups.has(label)) groups.set(label, { label, color, pages: [] });
+    groups.get(label).pages.push(...pages);
+  };
+  byGame.forEach((pages, game) => {
+    pages.sort((a, b) => regionRank(a.region) - regionRank(b.region));
+    const label = pages.length > 1 ? (game.includes(' : ') ? game.split(' : ').slice(1).join(' : ') : game) : (PAGE_GROUP_OVERRIDES[game] || 'เกมอื่น');
+    addTo(label, pages, PAGE_GROUP_COLORS[label] || pages[0].color);
+  });
+  const order = [...groups.values()].sort((a, b) => {
+    const rank = (g) => (g.label === 'เกมอื่น' ? 2 : g.label === 'Hall of Fame' ? 1 : 0);
+    return rank(a) - rank(b) || b.pages.length - a.pages.length || a.label.localeCompare(b.label);
+  });
+  const tile = (p, showName) => {
+    const active = filterId === p.id;
+    const bgStyle = p.logoUrl ? `background-image:url('${p.logoUrl.replace(/'/g, "%27")}');` : `background-color:${p.color};`;
+    return `
+      <div class="pp-item">
+        <div class="pp-tile ${active ? 'active' : ''}" data-action="page-posts-select-page" data-page="${p.id}" style="${bgStyle}" title="${p.name}">
+          ${!p.logoUrl ? p.emoji : ''}${regionBadge(p.region)}
         </div>
-      `;
+        ${showName ? `<div class="pp-name">${p.shortName}</div>` : ''}
+      </div>`;
+  };
+  return `
+    <div class="pp-groups">
+      <div class="pp-group">
+        <div class="pp-group-head">&nbsp;</div>
+        <div class="pp-tiles"><div class="pp-item">
+          <div class="pp-tile all ${filterId === 'all' ? 'active' : ''}" data-action="page-posts-select-page" data-page="all">ทุกเพจ<br>${PAGES.length}</div>
+        </div></div>
+      </div>
+      ${order.map((g) => {
+        // ชื่อใต้ช่องโชว์เมื่อชื่อกลุ่มไม่ได้บอกชื่อเกม (เช่น Hall of Fame, Cabal → Revolution) กลุ่มเกมเดียวดูจากป้ายประเทศก็พอ
+        const names = new Set(g.pages.map((p) => p.shortName));
+        const showName = names.size > 1 || !names.has(g.label);
+        return `
+        <div class="pp-group">
+          <div class="pp-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label}</div>
+          <div class="pp-tiles">${g.pages.map((p) => tile(p, showName)).join('')}</div>
+        </div>`;
       }).join('')}
     </div>
   `;
@@ -3314,7 +3399,7 @@ function renderPageChips(){
         const flashRgb = hexToRgbTriplet(p.color);
         return `
         <div class="page-chip ${active ? 'active' : ''} ${flashClass}" data-action="select-page" data-page="${p.id}" style="${active ? `background:${p.color};` : ''} --flash-color:${p.color}; --flash-rgb:${flashRgb};">
-          <span class="dot" style="background:${active ? '#fff' : p.color}"></span> ${p.emoji} ${p.name}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
+          <span class="dot" style="background:${active ? '#fff' : p.color}"></span> ${p.emoji} ${isMultiRegionGame(p.game) ? `${p.shortName} ${regionBadge(p.region, 'region-badge-sm')}` : p.name}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
         </div>
       `;
       }).join('')}
