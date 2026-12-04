@@ -960,11 +960,44 @@
 
     .login-card{ padding:36px 24px 32px; border-radius:22px; }
   }
+  /* ---------- หน้าต่างแชตแปลมุมซ้ายล่าง (04/12) — อยู่นอก #app ไม่โดนวาดใหม่ตอน render() ---------- */
+  #tlWidget{position:fixed; left:16px; bottom:16px; z-index:990; font-size:13px;}
+  .tl-fab{width:48px; height:48px; border-radius:50%; border:none; background:var(--navy); color:#fff; font-size:22px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.22); display:flex; align-items:center; justify-content:center;}
+  .tl-fab:hover{background:var(--navy-2);}
+  .tl-panel{position:absolute; left:0; bottom:58px; width:min(380px, calc(100vw - 32px)); height:min(560px, calc(100vh - 110px)); background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 36px rgba(0,0,0,.22); display:flex; flex-direction:column; overflow:hidden;}
+  .tl-head{display:flex; align-items:center; padding:10px 12px; border-bottom:1px solid var(--border);}
+  .tl-x{margin-left:auto; border:none; background:none; cursor:pointer; font-size:14px; color:var(--text-dim);}
+  .tl-tabs{display:flex; gap:4px; padding:8px 10px 0;}
+  .tl-tabs button{flex:1; border:1px solid var(--border); background:var(--surface); color:var(--text-dim); border-radius:8px; padding:6px 4px; font-size:12px; cursor:pointer;}
+  .tl-tabs button.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .tl-body{flex:1; display:flex; flex-direction:column; gap:6px; padding:8px 10px 10px; min-height:0;}
+  .tl-row{display:flex; gap:6px; align-items:center;}
+  .tl-row select, .tl-row input{border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:6px 8px; font-size:12.5px; min-width:0;}
+  .tl-row > select:first-child:not(:only-child){flex:1;}
+  #tlFrom, #tlTo{flex:1;}
+  .tl-swap{border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:5px 8px; cursor:pointer; color:var(--text);}
+  .tl-msgs{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:2px;}
+  .tl-pair{border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+  .tl-src{padding:7px 9px; color:var(--text-dim); white-space:pre-wrap; word-break:break-word;}
+  .tl-dst{padding:7px 9px; background:var(--hover-bg); white-space:pre-wrap; word-break:break-word; font-weight:500;}
+  .tl-lbl{display:block; font-size:10.5px; color:var(--text-faint); font-weight:600; margin-bottom:2px;}
+  .tl-warn{padding:5px 9px; font-size:11.5px; color:var(--red-text); background:var(--red-soft);}
+  .tl-err{padding:7px 9px; color:var(--red-text);}
+  .tl-dim{color:var(--text-faint); font-size:12px;}
+  .tl-meta{font-size:11px; color:var(--text-faint); margin:2px 2px -4px;}
+  .tl-acts{display:flex; gap:6px; padding:6px 9px; border-top:1px solid var(--border);}
+  .tl-acts button{border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:7px; padding:3px 8px; font-size:11px; cursor:pointer;}
+  .tl-input{display:flex; gap:6px; align-items:flex-end;}
+  .tl-input textarea{flex:1; resize:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:7px 9px; font:inherit; font-size:13px; max-height:120px;}
+  .tl-compare{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  @media (max-width:640px){ .tl-compare{grid-template-columns:1fr;} #tlWidget{left:10px; bottom:10px;} }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toastWrap"></div>
+<!-- หน้าต่างแชตแปลภาษา (Gemini) มุมซ้ายล่าง — ดู tlRender() -->
+<div id="tlWidget" style="display:none;"></div>
 <!-- แมวออฟฟิศไฟลุกตกแต่งมุมขวาล่าง (พิมพ์งานโมโห วนไปเรื่อยๆ) — อยู่นอก #app จะได้ไม่เริ่มแอนิเมชันใหม่ทุกครั้งที่วาดหน้าจอ -->
 <div class="wake-cat" id="officeCat" title="คลิกแมวเพื่อเข้างาน"></div>
 <!-- ระบบ "เข้างาน": เปิดโปรแกรมมาแมวหลับอยู่ ต้องคลิกแมว 1 ทีถึงจะใช้งานได้ + ขึ้นออนไลน์ (ดู clockIn() ในสคริปต์) -->
@@ -1277,7 +1310,7 @@ function apiAuthHeaders(){
 // (เช่นภาษาที่พบไม่บ่อย) ก็ยังใช้งานได้ปกติ แค่โชว์เป็นรหัสดิบแทนชื่อเต็ม
 const REPLY_LANG_LABELS = {
   th: 'ไทย', en: 'อังกฤษ', id: 'อินโดนีเซีย', tl: 'ฟิลิปปินส์ (ตากาล็อก)', vi: 'เวียดนาม',
-  ms: 'มาเลย์', zh: 'จีน', ja: 'ญี่ปุ่น', ko: 'เกาหลี',
+  ms: 'มาเลย์', zh: 'จีน', ja: 'ญี่ปุ่น', ko: 'เกาหลี', fil: 'ฟิลิปปินส์ (ตากาล็อก)', auto: 'ตรวจอัตโนมัติ',
 };
 function langLabel(code){ return REPLY_LANG_LABELS[code] || code; }
 
@@ -1320,21 +1353,308 @@ async function translateInBrowser(text, target, source){
   return null;
 }
 
+// [04/12] เปลี่ยนลำดับ: ใช้ Gemini ผ่าน /api/translate ก่อน (แปลตรงตามที่พิมพ์ คงชื่อเฉพาะ/ตัวเลข) ถ้าเซิร์ฟเวอร์
+// ล้มทั้งหมดค่อยถอยไปแปลจากเบราว์เซอร์ด้วยบริการฟรีเดิม — คืน provider + missingNumbers (ตัวเลขที่หายไปในคำแปล)
 async function callTranslateApi(text, target, source){
-  const direct = await translateInBrowser(text, target, source);
-  if (direct) return direct;
+  let serverErr = 'แปลไม่สำเร็จ';
   try {
+    await ensureFreshSession();
     const res = await fetch('/api/translate', {
       method: 'POST',
       headers: apiAuthHeaders(),
       body: JSON.stringify({ text, target, source: source || 'auto' }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return { ok: false, error: data.error || 'แปลไม่สำเร็จ' };
-    return { ok: true, translated: data.translated, detectedSource: data.detectedSource };
+    if (res.ok && data.ok) {
+      return { ok: true, translated: data.translated, detectedSource: data.detectedSource, provider: data.provider || '', missingNumbers: data.missingNumbers || [] };
+    }
+    serverErr = data.error || serverErr;
   } catch (err) {
-    return { ok: false, error: 'เชื่อมต่อเซิร์ฟเวอร์แปลภาษาไม่สำเร็จ' };
+    serverErr = 'เชื่อมต่อเซิร์ฟเวอร์แปลภาษาไม่สำเร็จ';
   }
+  const direct = await translateInBrowser(text, target, source);
+  if (direct) return { ...direct, provider: 'google-free', missingNumbers: [] };
+  return { ok: false, error: serverErr };
+}
+
+// ---------- ระบบแปล Gemini: บันทึกประวัติ + หน้าต่างแชตแปลมุมจอ + ค้นคำแปลเก่า/คำตอบเก่า (04/12) ----------
+// กติกา: แปลตรงตามที่พิมพ์เท่านั้น (คุมที่ prompt ฝั่ง api/translate.mjs) แสดงต้นฉบับคู่คำแปลเสมอ
+// และไม่มีปุ่มไหนส่งข้อความออกไปเอง — แค่คัดลอก/ใส่ลงกล่องตอบ ให้คนตรวจแล้วกดส่งเอง
+const TL_LANGS = ['th','en','id','tl','vi','ms','zh','ja','ko'];
+function escH(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+function tlLangOptions(selected, withAuto){
+  return (withAuto ? [`<option value="auto"${selected === 'auto' ? ' selected' : ''}>ตรวจอัตโนมัติ</option>`] : [])
+    .concat(TL_LANGS.map((c) => `<option value="${c}"${selected === c ? ' selected' : ''}>${langLabel(c)}</option>`)).join('');
+}
+function tlPageOptions(selected, emptyLabel){
+  return `<option value="">${emptyLabel}</option>` + PAGES.map((p) => `<option value="${p.id}"${selected === p.id ? ' selected' : ''}>${escH(p.emoji + ' ' + p.name)}</option>`).join('');
+}
+// ค่าสำหรับใส่ใน PostgREST or=(...) — ครอบด้วย "..." และตัดอักขระ wildcard ที่ผู้ใช้พิมพ์มาเอง
+function pgLike(q){ return '"*' + q.replace(/[*%\\"]/g, ' ').trim() + '*"'; }
+
+// บันทึกประวัติการแปลลง Supabase (translation_history) — เขียนด้วย JWT ผู้ใช้เอง RLS คุมสิทธิ์ตามเพจ
+function saveTranslationHistory(rec){
+  if (!state.auth.session || !rec || !rec.source_text || !rec.translated_text) return;
+  const u = state.auth.session.user || {};
+  const body = {
+    user_name: (u.user_metadata && (u.user_metadata.display_name || u.user_metadata.name)) || u.email || null,
+    page_id: rec.page_id || null, context: rec.context || 'chat',
+    source_lang: rec.source_lang || null, target_lang: rec.target_lang,
+    source_text: String(rec.source_text).slice(0, 4000), translated_text: String(rec.translated_text).slice(0, 8000),
+    provider: rec.provider || null,
+  };
+  fetch(`${SUPABASE_URL}/rest/v1/translation_history`, {
+    method: 'POST',
+    headers: { ...sbAuthHeaders(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body),
+  }).catch(() => {});
+}
+
+// ใส่ข้อความลงกล่องตอบของคอมเมนต์ที่กางอยู่ (ไม่ส่ง) — คืน false ถ้าไม่มีกล่องตอบเปิดอยู่
+function insertIntoOpenReplyBox(text){
+  const id = state.expandedId;
+  const box = id ? document.getElementById('replyBox-' + id) : null;
+  if (!box) return false;
+  box.value = text;
+  state.replyDrafts[id] = text;
+  const item = ITEMS.find((i) => i.id === id);
+  if (item) { try { updateComposerState(item, box, pageById(item.pageId)); } catch {} }
+  box.focus();
+  return true;
+}
+function tlCopy(text){
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+    () => showToast('คัดลอกแล้ว', 'success'), () => showToast('คัดลอกไม่สำเร็จ', 'error'));
+}
+
+const TL = {
+  open: false, tab: 'chat', busy: false,
+  from: 'th', to: 'en', pageId: '',
+  messages: [], // { src, dst, from, to, warn, error }
+  hist: { q: '', pageId: '', loading: false, rows: null, error: '' },
+  replies: { q: '', pageId: '', lang: '', loading: false, rows: null, error: '' },
+};
+try { const s = JSON.parse(localStorage.getItem('tlPrefs') || '{}'); if (s.from) TL.from = s.from; if (s.to) TL.to = s.to; } catch {}
+function tlSavePrefs(){ try { localStorage.setItem('tlPrefs', JSON.stringify({ from: TL.from, to: TL.to })); } catch {} }
+
+function tlPairHtml(src, dst, fromLbl, toLbl, warn, idx){
+  return `
+    <div class="tl-pair">
+      <div class="tl-src"><span class="tl-lbl">${escH(fromLbl)}</span>${escH(src)}</div>
+      <div class="tl-dst"><span class="tl-lbl">${escH(toLbl)}</span>${escH(dst)}</div>
+      ${warn ? `<div class="tl-warn">⚠ ตัวเลขในต้นฉบับหายไปจากคำแปล: ${escH(warn)} — ตรวจก่อนใช้</div>` : ''}
+      <div class="tl-acts">
+        <button type="button" data-tl="copy" data-idx="${idx}">คัดลอกคำแปล</button>
+        <button type="button" data-tl="insert" data-idx="${idx}">ใส่ในกล่องตอบ</button>
+      </div>
+    </div>`;
+}
+let TL_RESULTS = []; // ข้อความที่ปุ่ม copy/insert อ้างถึง (index ตาม data-idx)
+
+function tlRender(){
+  const root = document.getElementById('tlWidget');
+  if (!root) return;
+  const loggedIn = !!(state.auth && state.auth.session);
+  root.style.display = loggedIn ? '' : 'none';
+  if (!loggedIn) return;
+  TL_RESULTS = [];
+  const fab = `<button type="button" class="tl-fab" data-tl="toggle" title="แปลภาษา (Gemini)">${TL.open ? '✕' : '🌐'}</button>`;
+  if (!TL.open) { root.innerHTML = fab; return; }
+
+  let body = '';
+  if (TL.tab === 'chat') {
+    const msgs = TL.messages.map((m) => {
+      if (m.error) return `<div class="tl-pair"><div class="tl-src">${escH(m.src)}</div><div class="tl-err">แปลไม่สำเร็จ: ${escH(m.error)}</div></div>`;
+      if (m.pending) return `<div class="tl-pair"><div class="tl-src">${escH(m.src)}</div><div class="tl-dim">กำลังแปล...</div></div>`;
+      TL_RESULTS.push(m.dst);
+      return tlPairHtml(m.src, m.dst, langLabel(m.from), langLabel(m.to), m.warn, TL_RESULTS.length - 1);
+    }).join('');
+    body = `
+      <div class="tl-row">
+        <select id="tlFrom">${tlLangOptions(TL.from, true)}</select>
+        <button type="button" class="tl-swap" data-tl="swap" title="สลับภาษา">⇄</button>
+        <select id="tlTo">${tlLangOptions(TL.to, false)}</select>
+      </div>
+      <div class="tl-row"><select id="tlPage" style="flex:1;">${tlPageOptions(TL.pageId, 'ไม่ระบุเพจ (ประวัติเห็นแค่เรา)')}</select></div>
+      <div class="tl-msgs" id="tlMsgs">${msgs || '<div class="tl-dim" style="padding:14px 4px;">พิมพ์ข้อความแล้วกด Enter — ระบบแปลตรงตามที่พิมพ์ ไม่แต่งคำเพิ่ม คงชื่อเฉพาะ/ตัวเลขไว้ และไม่ส่งอะไรออกไปเอง</div>'}</div>
+      <div class="tl-input">
+        <textarea id="tlText" rows="2" placeholder="พิมพ์ข้อความที่จะแปล (Shift+Enter ขึ้นบรรทัดใหม่)"></textarea>
+        <button type="button" class="btn primary" data-tl="send" ${TL.busy ? 'disabled' : ''}>แปล</button>
+      </div>`;
+  } else if (TL.tab === 'hist') {
+    const h = TL.hist;
+    let list = '';
+    if (h.loading) list = '<div class="tl-dim">กำลังค้นหา...</div>';
+    else if (h.error) list = `<div class="tl-err">${escH(h.error)}</div>`;
+    else if (h.rows && !h.rows.length) list = '<div class="tl-dim">ไม่พบคำแปลที่ตรงกัน</div>';
+    else if (h.rows) list = h.rows.map((r) => {
+      TL_RESULTS.push(r.translated_text);
+      const pg = r.page_id ? pageById(r.page_id) : null;
+      return `<div class="tl-meta">${escH(new Date(r.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }))} · ${escH(r.user_name || '')}${pg ? ' · ' + escH(pg.name) : ''}</div>` +
+        tlPairHtml(r.source_text, r.translated_text, langLabel(r.source_lang || 'auto'), langLabel(r.target_lang), '', TL_RESULTS.length - 1);
+    }).join('');
+    body = `
+      <form class="tl-row" data-tlform="hist">
+        <input id="tlHistQ" placeholder="ค้นคำ/ประโยคที่เคยแปล (ไทยหรือภาษาอื่น)" value="${escH(h.q)}" style="flex:1;" />
+        <button class="btn" type="submit">ค้นหา</button>
+      </form>
+      <div class="tl-row"><select id="tlHistPage" style="flex:1;">${tlPageOptions(h.pageId, 'ทุกเพจ')}</select></div>
+      <div class="tl-msgs">${list || '<div class="tl-dim">เว้นว่างแล้วกดค้นหา = ดูล่าสุด 30 รายการ</div>'}</div>`;
+  } else {
+    const r0 = TL.replies;
+    let list = '';
+    if (r0.loading) list = '<div class="tl-dim">กำลังค้นหา...</div>';
+    else if (r0.error) list = `<div class="tl-err">${escH(r0.error)}</div>`;
+    else if (r0.rows && !r0.rows.length) list = '<div class="tl-dim">ไม่พบคำตอบที่ตรงกัน</div>';
+    else if (r0.rows) list = r0.rows.map((r) => {
+      TL_RESULTS.push(r.admin_reply);
+      const pg = pageById(r.page_id);
+      return `<div class="tl-meta">${pg ? escH(pg.emoji + ' ' + pg.name) : ''} · ${escH(langLabel(pg && pg.replyLang || 'th'))}${r.replied_at ? ' · ' + escH(new Date(r.replied_at).toLocaleDateString('th-TH')) : ''}${r.admin_reply_by ? ' · ' + escH(r.admin_reply_by) : ''}</div>
+        <div class="tl-pair">
+          <div class="tl-src"><span class="tl-lbl">ลูกค้า</span>${escH(r.message || '(ไม่มีข้อความ)')}</div>
+          <div class="tl-dst"><span class="tl-lbl">คำตอบ</span>${escH(r.admin_reply)}</div>
+          <div class="tl-acts">
+            <button type="button" data-tl="copy" data-idx="${TL_RESULTS.length - 1}">คัดลอกคำตอบ</button>
+            <button type="button" data-tl="insert" data-idx="${TL_RESULTS.length - 1}">ใส่ในกล่องตอบ</button>
+          </div>
+        </div>`;
+    }).join('');
+    body = `
+      <form class="tl-row" data-tlform="replies">
+        <input id="tlRepQ" placeholder="ค้นในคำตอบหรือคอมเมนต์ลูกค้า" value="${escH(r0.q)}" style="flex:1;" />
+        <button class="btn" type="submit">ค้นหา</button>
+      </form>
+      <div class="tl-row">
+        <select id="tlRepPage" style="flex:1; min-width:0;">${tlPageOptions(r0.pageId, 'ทุกเพจ')}</select>
+        <select id="tlRepLang"><option value="">ทุกภาษา</option>${TL_LANGS.filter((c) => PAGES.some((p) => p.replyLang === c)).map((c) => `<option value="${c}"${r0.lang === c ? ' selected' : ''}>${langLabel(c)}</option>`).join('')}</select>
+      </div>
+      <div class="tl-msgs">${list || '<div class="tl-dim">เลือกเพจ/ภาษา แล้วกดค้นหา</div>'}</div>`;
+  }
+
+  root.innerHTML = `
+    <div class="tl-panel" role="dialog" aria-label="แปลภาษา">
+      <div class="tl-head">
+        <b>🌐 แปลภาษา</b><span class="tl-dim" style="margin-left:6px;">Gemini</span>
+        <button type="button" class="tl-x" data-tl="toggle" title="ปิด">✕</button>
+      </div>
+      <div class="tl-tabs">
+        <button type="button" data-tl="tab" data-tab="chat" class="${TL.tab === 'chat' ? 'on' : ''}">แปล</button>
+        <button type="button" data-tl="tab" data-tab="hist" class="${TL.tab === 'hist' ? 'on' : ''}">ประวัติแปล</button>
+        <button type="button" data-tl="tab" data-tab="replies" class="${TL.tab === 'replies' ? 'on' : ''}">คำตอบเก่า</button>
+      </div>
+      <div class="tl-body">${body}</div>
+    </div>${fab}`;
+  const msgsEl = document.getElementById('tlMsgs');
+  if (msgsEl) msgsEl.scrollTop = msgsEl.scrollHeight;
+}
+
+async function tlSend(){
+  const box = document.getElementById('tlText');
+  const text = box ? box.value.trim() : '';
+  if (!text || TL.busy) return;
+  if (TL.from !== 'auto' && TL.from === TL.to) { showToast('ภาษาต้นทางกับปลายทางเหมือนกัน', 'error'); return; }
+  const msg = { src: text, from: TL.from, to: TL.to, pending: true };
+  TL.messages.push(msg);
+  TL.busy = true;
+  tlRender();
+  const r = await callTranslateApi(text, TL.to, TL.from);
+  TL.busy = false;
+  msg.pending = false;
+  if (r.ok) {
+    msg.dst = r.translated; msg.from = r.detectedSource || TL.from;
+    msg.warn = (r.missingNumbers || []).join(', ');
+    saveTranslationHistory({ context: 'chat', page_id: TL.pageId || null, source_lang: msg.from, target_lang: TL.to, source_text: text, translated_text: r.translated, provider: r.provider });
+  } else msg.error = r.error;
+  if (TL.messages.length > 40) TL.messages.splice(0, TL.messages.length - 40);
+  tlRender();
+  const nb = document.getElementById('tlText'); if (nb) nb.focus();
+}
+
+async function tlSearchHistory(){
+  const h = TL.hist;
+  h.loading = true; h.error = ''; tlRender();
+  let url = `${SUPABASE_URL}/rest/v1/translation_history?select=*&order=created_at.desc&limit=30`;
+  if (h.q.trim()) url += `&or=${encodeURIComponent(`(source_text.ilike.${pgLike(h.q)},translated_text.ilike.${pgLike(h.q)})`)}`;
+  if (h.pageId) url += `&page_id=eq.${h.pageId}`;
+  try {
+    await ensureFreshSession();
+    const res = await fetch(url, { headers: sbAuthHeaders() });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    h.rows = await res.json();
+  } catch (err) { h.error = 'ค้นประวัติไม่สำเร็จ (' + err.message + ')'; h.rows = null; }
+  h.loading = false; tlRender();
+}
+
+async function tlSearchReplies(){
+  const r0 = TL.replies;
+  let pageIds = PAGES.map((p) => p.id);
+  if (r0.pageId) pageIds = [r0.pageId];
+  if (r0.lang) pageIds = pageIds.filter((id) => (pageById(id) || {}).replyLang === r0.lang);
+  if (!pageIds.length) { r0.rows = []; tlRender(); return; }
+  r0.loading = true; r0.error = ''; tlRender();
+  let url = `${SUPABASE_URL}/rest/v1/feed_items?select=id,page_id,message,admin_reply,admin_reply_by,replied_at&admin_reply=not.is.null&page_id=in.(${pageIds.join(',')})&order=replied_at.desc.nullslast&limit=30`;
+  if (r0.q.trim()) url += `&or=${encodeURIComponent(`(admin_reply.ilike.${pgLike(r0.q)},message.ilike.${pgLike(r0.q)})`)}`;
+  try {
+    await ensureFreshSession();
+    const res = await fetch(url, { headers: sbAuthHeaders() });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    r0.rows = (await res.json()).filter((r) => r.admin_reply && r.admin_reply.trim());
+  } catch (err) { r0.error = 'ค้นคำตอบเก่าไม่สำเร็จ (' + err.message + ')'; r0.rows = null; }
+  r0.loading = false; tlRender();
+}
+
+// เปิดหน้าต่างแปลที่แท็บ "คำตอบเก่า" กรองเพจไว้ให้ (เรียกจากปุ่มในกล่องตอบ)
+function tlOpenReplies(pageId, q){
+  TL.open = true; TL.tab = 'replies';
+  TL.replies.pageId = pageId || ''; TL.replies.lang = '';
+  if (typeof q === 'string') TL.replies.q = q;
+  tlSearchReplies();
+}
+
+function tlInit(){
+  const root = document.getElementById('tlWidget');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  root.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-tl]');
+    if (!el) return;
+    const a = el.dataset.tl;
+    if (a === 'toggle') { TL.open = !TL.open; tlRender(); if (TL.open && TL.tab === 'chat') { const b = document.getElementById('tlText'); if (b) b.focus(); } }
+    else if (a === 'tab') { TL.tab = el.dataset.tab; tlRender(); if (TL.tab === 'replies' && !TL.replies.rows) tlSearchReplies(); if (TL.tab === 'hist' && !TL.hist.rows) tlSearchHistory(); }
+    else if (a === 'swap') { if (TL.from === 'auto') TL.from = TL.to === 'th' ? 'en' : 'th'; const f = TL.from; TL.from = TL.to; TL.to = f; tlSavePrefs(); tlRender(); }
+    else if (a === 'send') tlSend();
+    else if (a === 'copy') tlCopy(TL_RESULTS[+el.dataset.idx] || '');
+    else if (a === 'insert') {
+      if (insertIntoOpenReplyBox(TL_RESULTS[+el.dataset.idx] || '')) showToast('ใส่ในกล่องตอบแล้ว — ตรวจแล้วกดส่งเอง', 'success');
+      else showToast('ยังไม่ได้เปิดกล่องตอบคอมเมนต์ไหนอยู่ — คัดลอกไปวางแทนได้', 'error');
+    }
+  });
+  root.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.id === 'tlFrom') { TL.from = t.value; tlSavePrefs(); }
+    else if (t.id === 'tlTo') { TL.to = t.value; tlSavePrefs(); }
+    else if (t.id === 'tlPage') {
+      TL.pageId = t.value;
+      const pg = pageById(t.value);
+      if (pg && pg.replyLang && pg.replyLang !== 'th') { TL.from = 'th'; TL.to = pg.replyLang; tlSavePrefs(); tlRender(); }
+    }
+    else if (t.id === 'tlHistPage') { TL.hist.pageId = t.value; tlSearchHistory(); }
+    else if (t.id === 'tlRepPage') { TL.replies.pageId = t.value; tlSearchReplies(); }
+    else if (t.id === 'tlRepLang') { TL.replies.lang = t.value; tlSearchReplies(); }
+  });
+  root.addEventListener('input', (e) => {
+    if (e.target.id === 'tlHistQ') TL.hist.q = e.target.value;
+    if (e.target.id === 'tlRepQ') TL.replies.q = e.target.value;
+  });
+  root.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target.dataset.tlform;
+    if (f === 'hist') tlSearchHistory();
+    if (f === 'replies') tlSearchReplies();
+  });
+  root.addEventListener('keydown', (e) => {
+    if (e.target.id === 'tlText' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); tlSend(); }
+  });
 }
 
 // ---------- ใครออนไลน์ (team_presence) ----------
@@ -1502,7 +1822,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '04/12 18:05';
+const APP_VERSION = '04/12 18:40';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -1677,7 +1997,7 @@ function categorizeComment(item){
 function mapPage(row){
   return { id: row.id, name: row.page_name, tag: row.tag || '', color: row.color_hex || '#2563eb',
     emoji: row.emoji || '🙂', pronoun: row.pronoun || '', ending: row.ending || 'ค่ะ', hashtag: row.hashtag || '',
-    logoUrl: row.logo_url || null, ...pageRegionInfo(row.page_name, row.game_name) };
+    logoUrl: row.logo_url || null, replyLang: (row.reply_lang || 'th').toLowerCase(), ...pageRegionInfo(row.page_name, row.game_name) };
 }
 // แยก "ประเทศ" ออกจากท้ายชื่อเพจ (เช่น "Cabal : Infinite Combo - EN") ไม่มีต่อท้าย = TH
 // ใช้ทำป้ายประเทศบนการ์ด/ชิปเพจ และจัดกลุ่มเพจของเกมเดียวกันไว้แถวเดียวกัน (เพจ SEA ใช้รูปเดียวกับเพจไทย)
@@ -3659,19 +3979,31 @@ function rowActions(item){
 function renderReplyTranslatePreview(item){
   const p = state.replyTranslatePreview[item.id];
   if (!p) return '';
-  if (p.loading) return `<div class="opt" style="margin:4px 0;">กำลังแปล...</div>`;
-  if (p.error) return `<div class="opt" style="margin:4px 0; color:var(--red-text);">แปลไม่สำเร็จ: ${p.error}</div>`;
+  if (p.loading) return `<div class="opt" style="margin:4px 0;">กำลังแปลด้วย Gemini...</div>`;
+  if (p.error) return `<div class="opt" style="margin:4px 0; color:var(--red-text);">แปลไม่สำเร็จ: ${escH(p.error)}</div>`;
   if (!p.text) return '';
   return `
-    <div style="margin:4px 0; padding:8px 10px; background:var(--hover-bg); border-radius:8px;">
-      <div class="opt" style="margin-bottom:4px;">ตัวอย่างคำแปล (${langLabel(p.lang)}):</div>
-      <div style="font-size:13px; white-space:pre-wrap;">${p.text}</div>
-      <div style="display:flex; gap:8px; margin-top:6px;">
-        <span class="btn" style="padding:3px 8px; font-size:11px;" data-action="use-translated-reply" data-id="${item.id}">✓ ใช้คำแปลนี้</span>
+    <div style="margin:6px 0; padding:8px 10px; background:var(--hover-bg); border-radius:8px;">
+      <div class="tl-compare">
+        <div><div class="opt" style="margin-bottom:3px;">ต้นฉบับ (${langLabel(p.from || 'th')})</div><div style="font-size:13px; white-space:pre-wrap; color:var(--text-dim);">${escH(p.src || '')}</div></div>
+        <div><div class="opt" style="margin-bottom:3px;">คำแปล (${langLabel(p.lang)})${p.provider && !String(p.provider).startsWith('gemini') ? ' · ตัวสำรอง' : ''}</div><div style="font-size:13px; white-space:pre-wrap;">${escH(p.text)}</div></div>
+      </div>
+      ${p.warn ? `<div style="margin-top:6px; font-size:11.5px; color:var(--red-text);">⚠ ตัวเลขในต้นฉบับหายไปจากคำแปล: ${escH(p.warn)} — ตรวจก่อนใช้</div>` : ''}
+      <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+        <span class="btn" style="padding:3px 8px; font-size:11px;" data-action="use-translated-reply" data-id="${item.id}">✓ ใช้คำแปลนี้ (ยังไม่ส่ง)</span>
+        <span class="btn" style="padding:3px 8px; font-size:11px;" data-action="copy-translated-reply" data-id="${item.id}">คัดลอกคำแปล</span>
         <span class="btn" style="padding:3px 8px; font-size:11px;" data-action="dismiss-translate-preview" data-id="${item.id}">ปิด</span>
       </div>
     </div>
   `;
+}
+
+// ภาษาที่จะแปลคำตอบไป: เพจที่ตั้ง reply_lang เป็นภาษาอื่น (EN/PH/ID) → ภาษานั้นเลย,
+// เพจไทยที่เปิดไว้ใน TRANSLATE_ENABLED_PAGE_IDS → อังกฤษ (เฉพาะคอมเมนต์ที่ไม่ใช่ภาษาไทย) — null = ไม่โชว์ปุ่ม
+function replyTranslateTarget(item, page){
+  if (page && page.replyLang && page.replyLang !== 'th') return page.replyLang;
+  if (page && TRANSLATE_ENABLED_PAGE_IDS.has(page.id) && item.text && item.text.trim()) return 'en';
+  return null;
 }
 
 function renderExpandPanel(item){
@@ -3708,7 +4040,8 @@ function renderExpandPanel(item){
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="toggle-emoji-picker" data-id="${item.id}">${ICONS.smile} อิโมจิ</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="pick-image" data-id="${item.id}">${ICONS.image} แนบรูป</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="insert-signature" data-id="${item.id}">${ICONS.copy} แทรกลายเซ็น</span>
-          ${item.text && item.text.trim() && TRANSLATE_ENABLED_PAGE_IDS.has(page.id) ? `<span class="btn" style="padding:4px 9px; font-size:11px;" data-action="translate-reply-draft" data-id="${item.id}">🌐 แปลก่อนส่ง</span>` : ''}
+          ${replyTranslateTarget(item, page) ? `<span class="btn" style="padding:4px 9px; font-size:11px;" data-action="translate-reply-draft" data-id="${item.id}" title="แปลข้อความที่พิมพ์ด้วย Gemini — แสดงต้นฉบับคู่คำแปลก่อน ไม่ส่งเอง">🌐 แปลก่อนส่ง${page.replyLang && page.replyLang !== 'th' ? ' (' + langLabel(page.replyLang) + ')' : ''}</span>` : ''}
+          <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="search-old-replies" data-id="${item.id}" title="ค้นคำตอบที่เคยตอบลูกค้าในเพจนี้">🔎 คำตอบเก่า</span>
         </span>
       </div>
       ${state.openEmojiPicker === item.id ? `
@@ -4932,6 +5265,9 @@ var bodyScrollLockY = { locked: false, y: 0 };
 
 function render(){
   const app = document.getElementById('app');
+  tlInit();
+  const tlLogged = !!(state.auth && state.auth.session);
+  if (TL.lastLogged !== tlLogged) { TL.lastLogged = tlLogged; if (!tlLogged) TL.open = false; tlRender(); }
   updateBodyScrollLock();
   updateClockinUI();
 
@@ -6132,6 +6468,9 @@ document.getElementById('app').addEventListener('click', (e) => {
         state.commentTranslations[id] = result.ok
           ? { text: result.translated, detectedSource: result.detectedSource }
           : { error: result.error };
+        if (result.ok && result.detectedSource !== 'th') {
+          saveTranslationHistory({ context: 'comment', page_id: item.pageId, source_lang: result.detectedSource, target_lang: 'th', source_text: item.text, translated_text: result.translated, provider: result.provider });
+        }
         render();
       });
       break;
@@ -6146,45 +6485,62 @@ document.getElementById('app').addEventListener('click', (e) => {
     // renderReplyTranslatePreview)
     case 'translate-reply-draft': {
       if (!item) break;
+      const page = pageById(item.pageId);
       const box = document.getElementById('replyBox-' + id);
       const draftText = (box ? box.value : state.replyDrafts[id]) || '';
+      if (box) state.replyDrafts[id] = box.value;
       if (!draftText.trim()) { showToast('พิมพ์ข้อความที่จะตอบก่อนถึงจะแปลได้', 'error'); break; }
-      if (!item.text || !item.text.trim()) { showToast('คอมเมนต์นี้ไม่มีข้อความต้นฉบับให้ตรวจจับภาษา', 'error'); break; }
+      const targetLang = replyTranslateTarget(item, page);
+      if (!targetLang) break;
 
-      state.replyTranslatePreview[id] = { loading: true, lang: null };
+      state.replyTranslatePreview[id] = { loading: true, lang: targetLang };
       render();
 
+      // เพจไทย (Cabal : Revolution): ถ้าคอมเมนต์ลูกค้าเป็นไทยอยู่แล้วไม่ต้องแปล — เช็คภาษาจากแคช/แปลคอมเมนต์ก่อน
+      const needDetect = page.replyLang === 'th' || !page.replyLang;
       const cachedLang = state.commentTranslations[id] && state.commentTranslations[id].detectedSource;
-      const detectLangStep = cachedLang
-        ? Promise.resolve({ ok: true, detectedSource: cachedLang })
+      const detectStep = !needDetect || cachedLang
+        ? Promise.resolve({ ok: true, detectedSource: cachedLang || 'x' })
         : callTranslateApi(item.text, 'th').then((r) => {
             if (r.ok) state.commentTranslations[id] = { text: r.translated, detectedSource: r.detectedSource };
             return r;
           });
 
-      detectLangStep.then((detectResult) => {
-        if (!detectResult.ok) {
-          state.replyTranslatePreview[id] = { error: detectResult.error, lang: null };
-          render();
-          return;
-        }
-        const detectedLang = detectResult.detectedSource;
-        if (!detectedLang || detectedLang === 'th') {
+      detectStep.then((d) => {
+        if (!d.ok) { state.replyTranslatePreview[id] = { error: d.error, lang: targetLang }; render(); return; }
+        if (needDetect && (!d.detectedSource || d.detectedSource === 'th')) {
           delete state.replyTranslatePreview[id];
           showToast('คอมเมนต์นี้เป็นภาษาไทยอยู่แล้ว ส่งข้อความที่พิมพ์ไว้ได้เลยไม่ต้องแปล', 'success');
           render();
           return;
         }
-        const targetLang = 'en'; // แปลข้อความตอบเป็นอังกฤษเสมอ ไม่ตามภาษาคอมเมนต์ต้นฉบับ
-        state.replyTranslatePreview[id] = { loading: true, lang: targetLang };
-        render();
-        callTranslateApi(draftText, targetLang, 'th').then((result) => {
-          state.replyTranslatePreview[id] = result.ok
-            ? { text: result.translated, lang: targetLang }
-            : { error: result.error, lang: targetLang };
+        callTranslateApi(draftText, targetLang, 'auto').then((result) => {
+          if (result.ok) {
+            state.replyTranslatePreview[id] = {
+              text: result.translated, lang: targetLang, src: draftText, from: result.detectedSource || 'th',
+              provider: result.provider, warn: (result.missingNumbers || []).join(', '),
+            };
+            saveTranslationHistory({ context: 'reply', page_id: item.pageId, source_lang: result.detectedSource, target_lang: targetLang, source_text: draftText, translated_text: result.translated, provider: result.provider });
+          } else {
+            state.replyTranslatePreview[id] = { error: result.error, lang: targetLang };
+          }
           render();
         });
       });
+      break;
+    }
+
+    case 'copy-translated-reply': {
+      const p = state.replyTranslatePreview[id];
+      if (p && p.text) tlCopy(p.text);
+      break;
+    }
+
+    case 'search-old-replies': {
+      if (!item) break;
+      const box = document.getElementById('replyBox-' + id);
+      if (box) state.replyDrafts[id] = box.value;
+      tlOpenReplies(item.pageId, '');
       break;
     }
 

@@ -37,7 +37,7 @@ export default {
     if (m && m[1] === 'health') {
       // ตรวจสุขภาพ: บอกแค่ "มี/ไม่มี" ค่าลับแต่ละตัว (ไม่เปิดเผยค่า)
       const has = (k) => typeof (env || {})[k] === 'string' && env[k].length > 0;
-      return new Response(JSON.stringify({ ok: true, build: '2026-11-14b', envKeys: Object.keys(env || {}), serviceKey: has('SUPABASE_SERVICE_ROLE_KEY') }), { headers: { 'content-type': 'application/json' } });
+      return new Response(JSON.stringify({ ok: true, build: '2026-12-04', envKeys: Object.keys(env || {}), serviceKey: has('SUPABASE_SERVICE_ROLE_KEY'), gemini: has('GEMINI_API_KEY') }), { headers: { 'content-type': 'application/json' } });
     }
     if (m) {
       try {

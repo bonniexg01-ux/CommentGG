@@ -16,3 +16,10 @@
 - แก้ logic ที่ `api/*` ตามเดิม ใช้ได้ทั้ง Vercel และ Cloudflare; ถ้าเพิ่ม endpoint ใหม่ต้องเพิ่มใน `worker.js` ด้วย
 - `lib/push.cjs` ส่ง Web Push เองด้วย Web Crypto (ไม่ใช้ไลบรารี web-push แล้ว); `lib/node-adapter.mjs` แปลง Request ให้ฟังก์ชันแบบ (req,res)
 - ตั้งค่าใน `wrangler.toml` (nodejs_compat, assets) + `.assetsignore` — ค่าลับตั้งใน Cloudflare dashboard: SUPABASE_SERVICE_ROLE_KEY, META_VERIFY_TOKEN/META_APP_SECRET (ไม่บังคับ)
+
+## ระบบแปล Gemini (ตั้งแต่ 04/12/2026)
+- `api/translate.mjs` ใช้ Gemini เป็นตัวหลัก (ค่าลับ `GEMINI_API_KEY` ใน Cloudflare, บังคับรุ่นได้ด้วย `GEMINI_MODEL`) บริการแปลฟรีเดิมเหลือเป็นตัวสำรอง — prompt บังคับแปลตรงตามที่พิมพ์ คงชื่อเฉพาะ/ตัวเลข; ตอบ `missingNumbers` ให้หน้าเว็บเตือนถ้าตัวเลขหาย
+- เช็คว่าตั้งคีย์แล้วหรือยังที่ `/api/health` (ช่อง `gemini`)
+- หน้าเว็บ: หน้าต่างแชตแปลมุมซ้ายล่าง (`#tlWidget`, ฟังก์ชัน `tl*`) มีแท็บ แปล / ประวัติแปล / คำตอบเก่า — ไม่มีปุ่มไหนส่งข้อความเอง แค่คัดลอกหรือใส่ลงกล่องตอบ
+- ปุ่ม "แปลก่อนส่ง" โชว์ทุกเพจที่ `pages.reply_lang` ไม่ใช่ th (แปลเป็นภาษานั้น) + เพจใน `TRANSLATE_ENABLED_PAGE_IDS` (แปลเป็นอังกฤษ)
+- ประวัติแปลอยู่ในตาราง Supabase `translation_history` (RLS: เห็นตามสิทธิ์เพจ, แปลแบบไม่ระบุเพจเห็นเฉพาะตัวเอง); ค้นคำตอบเก่าค้นจาก `feed_items.admin_reply` (มี index pg_trgm)
