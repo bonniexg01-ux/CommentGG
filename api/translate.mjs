@@ -119,7 +119,8 @@ async function translateViaGoogleDict(text, target, source) {
 // กติกาที่ขอ: แปลตรงตามที่พิมพ์เท่านั้น ห้ามแต่ง/เติม/ตัดคำ, คงชื่อเฉพาะ ชื่อไอเทม ตัวเลข ลิงก์ อิโมจิ แฮชแท็กไว้เหมือนเดิม
 // temperature 0 + ให้ตอบเป็น JSON ตาม schema ตายตัว (ได้ทั้งคำแปลและภาษาต้นฉบับที่ตรวจพบในครั้งเดียว)
 // ลองหลายรุ่นตามลำดับ เผื่อรุ่นใดรุ่นหนึ่งถูกปลดระวาง — ตั้ง GEMINI_MODEL เพื่อบังคับรุ่นที่ต้องการได้
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+// 04/12: รุ่น 2.x ปลดแล้ว (404) — Google แนะนำ 3.5-flash-lite / 3.8-flash; ตัว lite เร็วและพอสำหรับงานแปล เลยลองก่อน
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
 const LANG_NAMES = {
   th: 'Thai', en: 'English', id: 'Indonesian', tl: 'Filipino (Tagalog)', fil: 'Filipino (Tagalog)', vi: 'Vietnamese',
   ms: 'Malay', zh: 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)', ja: 'Japanese', ko: 'Korean',
@@ -148,7 +149,8 @@ async function callGeminiModel(model, key, text, target, source, withThinkingOff
       required: ['translation', 'source_lang'],
     },
   };
-  if (withThinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  // ปิด/ลดการ "คิด" ให้ตอบเร็ว — รุ่น 3.x ใช้ thinkingLevel, รุ่นเก่าใช้ thinkingBudget (ถ้ารุ่นไหนไม่รับ จะลองใหม่แบบไม่ส่งค่านี้)
+  if (withThinkingOff) generationConfig.thinkingConfig = /gemini-3|latest/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
   const r = await fetchWithTimeout(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
