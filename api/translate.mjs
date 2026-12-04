@@ -120,7 +120,8 @@ async function translateViaGoogleDict(text, target, source) {
 // temperature 0 + ให้ตอบเป็น JSON ตาม schema ตายตัว (ได้ทั้งคำแปลและภาษาต้นฉบับที่ตรวจพบในครั้งเดียว)
 // ลองหลายรุ่นตามลำดับ เผื่อรุ่นใดรุ่นหนึ่งถูกปลดระวาง — ตั้ง GEMINI_MODEL เพื่อบังคับรุ่นที่ต้องการได้
 // 04/12: รุ่น 2.x ปลดแล้ว (404) — Google แนะนำ 3.5-flash-lite / 3.8-flash; ตัว lite เร็วและพอสำหรับงานแปล เลยลองก่อน
-const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+// วัดจริง 04/12: flash-lite-latest ~1.8 วิ, 3.5-flash-lite ~6.5 วิ → เอาตัวเร็วขึ้นก่อน
+const GEMINI_MODELS = ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
 const LANG_NAMES = {
   th: 'Thai', en: 'English', id: 'Indonesian', tl: 'Filipino (Tagalog)', fil: 'Filipino (Tagalog)', vi: 'Vietnamese',
   ms: 'Malay', zh: 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)', ja: 'Japanese', ko: 'Korean',
@@ -230,6 +231,9 @@ async function translateText(text, target, source, engine) {
   throw firstErr;
 }
 
+// แคชคำแปลในหน่วยความจำของ Worker (ข้อความเดิมเป๊ะ = ตอบทันที ไม่เรียก Gemini ซ้ำ) — หายไปเองเมื่อ Worker รีสตาร์ต
+const TRANSLATE_CACHE = new Map();
+
 export default async function handler(request) {
   // ตรวจ Gemini: เปิด /api/translate?diag=1 ในเบราว์เซอร์ → บอกว่าเรียก Gemini ผ่านไหม ใช้เวลาเท่าไร error อะไร (ไม่เปิดเผยคีย์)
   if (request.method === 'GET' && new URL(request.url).searchParams.get('diag') === '1') {
@@ -249,8 +253,10 @@ export default async function handler(request) {
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  const user = await requireAuth(request);
-  if (!user) return json({ error: 'กรุณาเข้าสู่ระบบก่อนใช้งาน' }, 401);
+  // เช็คล็อกอินไปพร้อมกับเรียก Gemini (เดิมรอเช็คเสร็จก่อน เสียเวลาเพิ่ม ~0.3-0.5 วิ) — ไม่มี token เลยตัดทิ้งทันที
+  // และยังรอผลเช็คล็อกอินก่อนตอบเสมอ คนที่ไม่ได้ล็อกอินจะไม่ได้คำแปลกลับไป
+  if (!/^Bearer\s+\S+/i.test(request.headers.get('Authorization') || '')) return json({ error: 'กรุณาเข้าสู่ระบบก่อนใช้งาน' }, 401);
+  const authPromise = requireAuth(request);
 
   let body;
   try {
@@ -268,8 +274,19 @@ export default async function handler(request) {
   if (!target) return json({ error: 'ไม่ได้ระบุภาษาปลายทาง' }, 400);
   if (text.length > 4000) return json({ error: 'ข้อความยาวเกินไป (จำกัด 4000 ตัวอักษรต่อครั้ง)' }, 400);
 
+  const cacheKey = `${engine}|${source}|${target}|${text}`;
+  const cached = TRANSLATE_CACHE.get(cacheKey);
+  const workPromise = cached ? Promise.resolve(cached) : translateText(text, target, source, engine);
+  workPromise.catch(() => {});
+  const user = await authPromise;
+  if (!user) return json({ error: 'กรุณาเข้าสู่ระบบก่อนใช้งาน' }, 401);
+
   try {
-    const result = await translateText(text, target, source, engine);
+    const result = await workPromise;
+    if (!cached) {
+      TRANSLATE_CACHE.set(cacheKey, result);
+      if (TRANSLATE_CACHE.size > 300) TRANSLATE_CACHE.delete(TRANSLATE_CACHE.keys().next().value);
+    }
     return json({
       ok: true,
       translated: result.translated,
