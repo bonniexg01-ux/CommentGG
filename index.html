@@ -1822,7 +1822,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '04/12 18:40';
+const APP_VERSION = '04/12 18:55';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -6497,14 +6497,11 @@ document.getElementById('app').addEventListener('click', (e) => {
       render();
 
       // เพจไทย (Cabal : Revolution): ถ้าคอมเมนต์ลูกค้าเป็นไทยอยู่แล้วไม่ต้องแปล — เช็คภาษาจากแคช/แปลคอมเมนต์ก่อน
+      // (04/12) เช็คภาษาไทยจากตัวอักษรในเครื่องเลย ไม่ต้องยิงแปลคอมเมนต์ก่อนอีกรอบ — เร็วขึ้นเท่าตัว
       const needDetect = page.replyLang === 'th' || !page.replyLang;
       const cachedLang = state.commentTranslations[id] && state.commentTranslations[id].detectedSource;
-      const detectStep = !needDetect || cachedLang
-        ? Promise.resolve({ ok: true, detectedSource: cachedLang || 'x' })
-        : callTranslateApi(item.text, 'th').then((r) => {
-            if (r.ok) state.commentTranslations[id] = { text: r.translated, detectedSource: r.detectedSource };
-            return r;
-          });
+      const looksThai = /[\u0E00-\u0E7F]/.test(item.text || '');
+      const detectStep = Promise.resolve({ ok: true, detectedSource: cachedLang || (looksThai ? 'th' : 'x') });
 
       detectStep.then((d) => {
         if (!d.ok) { state.replyTranslatePreview[id] = { error: d.error, lang: targetLang }; render(); return; }
