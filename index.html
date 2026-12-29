@@ -7,7 +7,7 @@
 <!-- ติดตั้งเป็นแอปบนมือถือ/คอม (PWA) — ไม่กระทบการเปิดผ่านเบราว์เซอร์ปกติ -->
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#2F2721" />
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="CommentGG" />
@@ -85,7 +85,9 @@
     width:46px; height:46px; border-radius:13px; background:var(--green); display:flex; align-items:center; justify-content:center;
     flex:none; cursor:pointer; transform-origin:50% 85%;
   }
-  .topbar-brand .mark svg{width:34px; height:34px;}
+  .topbar-brand .mark .logo-img{width:42px; height:42px;}
+  /* โลโก้ฝังในหน้าเลย — render() สร้างปุ่มใหม่ทุกครั้ง ถ้าเป็นไฟล์แยกจะต้องโหลดซ้ำ เน็ตสะดุดแล้วรูปหาย */
+  .logo-img{ display:block; flex:none; background:url("data:image/webp;base64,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") center/contain no-repeat; pointer-events:none; user-select:none; -webkit-user-select:none; }
   .topbar-brand .mark:hover{ animation: catPoke .5s ease-in-out infinite; }
   @keyframes catPoke{
     0%,100%{ transform: rotate(0deg) scale(1); }
@@ -682,7 +684,7 @@
     display:flex; align-items:center; justify-content:center; margin-bottom:18px;
     box-shadow: inset 4px 4px 9px rgba(124,85,73,.10), inset -4px -4px 9px rgba(255,255,255,.85);
   }
-  .login-mark svg{width:40px; height:40px;}
+  .login-mark .logo-img{width:66px; height:66px;}
   .login-title{font-size:27px; font-weight:800; color:var(--navy); margin-bottom:5px;}
   .login-sub{font-size:14px; color:var(--text-dim); margin-bottom:32px;}
 
@@ -726,7 +728,7 @@
     .topbar{ height:auto; min-height:60px; padding:8px 12px; flex-wrap:wrap; row-gap:8px; }
     .topbar-brand{ font-size:17px; gap:8px; }
     .topbar-brand .mark{ width:36px; height:36px; border-radius:10px; }
-    .topbar-brand .mark svg{ width:24px; height:24px; }
+    .topbar-brand .mark .logo-img{ width:32px; height:32px; }
     /* จอมือถือ: แถวบน = โลโก้ (ซ้าย) + เมนูผู้ใช้ (ขวา), แถวล่าง = ปุ่มเมนูทั้งหมดกว้างเท่ากันเต็มแถว
        ไอคอนอยู่บน ชื่อเมนูตัวเล็กอยู่ล่าง — เดิมปุ่มขนาดไม่เท่ากันห่อบรรทัดมั่ว ดูไม่เป็นระเบียบ */
     .topbar-brand{ order:1; }
@@ -1884,6 +1886,179 @@
   html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .gs-spark path{ stroke:var(--green); }
   html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .modal-backdrop{ background:rgba(40,36,40,.34); }
   /* ================================================================
+     แถบเมนูบน + เลนส์แก้ว (Liquid Glass Lens) — ดู renderLensNav / lensFrame
+     3 ชั้น: .lens-vis = ภาพเมนูปกติ (เจาะช่องตรงเลนส์) · .lens = เลนส์ที่มีเมนูชุดขยายอยู่ข้างใน · .lens-tab = ปุ่มจริงที่กด
+     สีทั้งหมดดึงจากธีม ตำแหน่ง/ความเร็วมาจาก JS ผ่าน --lx --lw --ch
+  ================================================================ */
+  .lens-nav{ --lh:42px; --lr:999px; position:relative; flex:none; height:var(--lh); margin-right:10px; padding:0 4px; border-radius:var(--lr);
+    background:var(--surface); border:1px solid var(--glass-line); box-shadow:inset 0 2px 6px rgba(0,0,0,.07), inset 0 -1px 0 rgba(255,255,255,.25);
+    user-select:none; -webkit-user-select:none; }
+  .lens-row{ display:flex; align-items:center; height:100%; }
+  .lens-item{ display:flex; align-items:center; justify-content:center; gap:7px; height:100%; padding:0 15px; box-sizing:border-box; white-space:nowrap; font-size:12.5px; font-weight:600; line-height:1; color:var(--text-dim); }
+  .lens-item .ic{ font-size:15px; line-height:1; }
+  .lens-vis .ic{ filter:saturate(.6); }
+  html[data-mode="dark"] .lens-vis .lens-item:nth-child(5) .ic{ filter:brightness(2.6) saturate(.5); } /* 👥 สีเข้มจมพื้นมืด */
+  .lens-vis, .lens-hit{ position:relative; }
+  .lens-vis{ pointer-events:none; }
+  .lens-nav.on .lens-vis{ -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--lx) + 5px),transparent calc(var(--lx) + 9px),transparent calc(var(--lx) + var(--lw) - 9px),#000 calc(var(--lx) + var(--lw) - 5px));
+    mask-image:linear-gradient(90deg,#000 calc(var(--lx) + 5px),transparent calc(var(--lx) + 9px),transparent calc(var(--lx) + var(--lw) - 9px),#000 calc(var(--lx) + var(--lw) - 5px)); }
+  .lens-hit{ position:absolute; inset:0 4px; z-index:3; }
+  .lens-tab{ position:relative; border:0; background:none; margin:0; font-family:inherit; cursor:pointer; border-radius:var(--lr); }
+  .lens-tab > span:not(.chip-pending-count){ opacity:0; }
+  .lens-tab .chip-pending-count{ position:absolute; top:-5px; right:2px; }
+  .lens-tab[aria-current]{ cursor:grab; touch-action:none; }
+  .lens-nav.drag .lens-tab{ cursor:grabbing; }
+  /* ตัวเลนส์ */
+  .lens{ display:none; position:absolute; z-index:2; left:4px; top:2px; bottom:2px; width:var(--lw); border-radius:var(--lr); pointer-events:none;
+    transform:translateX(var(--lx)) scale(var(--sx,1),var(--sy,1)); will-change:transform; transition:box-shadow .3s; 
+    box-shadow:0 5px 16px color-mix(in srgb,var(--green) 30%,transparent), 0 0 18px color-mix(in srgb,var(--green) 20%,transparent), 0 1px 3px rgba(0,0,0,.16); }
+  .lens-nav.on .lens{ display:block; }
+  .lens-nav.drag .lens{ box-shadow:0 10px 24px color-mix(in srgb,var(--green) 40%,transparent), 0 0 26px color-mix(in srgb,var(--green) 30%,transparent), 0 2px 5px rgba(0,0,0,.2); }
+  .lens-body{ position:absolute; inset:0; overflow:hidden; border-radius:inherit;
+    background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 46%,rgba(255,255,255,.12)),color-mix(in srgb,var(--green) 13%,var(--glass-solid)); }
+  html[data-mode="dark"] .lens-body{ background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 46%,rgba(255,255,255,.03)),color-mix(in srgb,var(--green) 15%,var(--glass-solid)); }
+  .lens-mag{ position:absolute; top:0; bottom:0; left:0; width:var(--nw); transform-origin:calc(var(--lx) + var(--lw) / 2) 50%; }
+  .lens-mag .lens-item{ color:var(--green-text); font-weight:600; }
+  .lens-mag.core{ transform:translateX(calc(var(--lx) * -1)) scale(1.05); }
+  .lens-mag.core .ic{ transform:scale(1.16); filter:saturate(1.25) drop-shadow(0 0 5px color-mix(in srgb,var(--green) 65%,transparent)); }
+  /* ขอบเลนส์: ภาพถูกหักเหแรงกว่า + สีเหลื่อมแดง/ฟ้า โผล่ตามความเร็ว (หยุดนิ่งแล้วใส อ่านง่าย) */
+  .lens-edge{ position:absolute; inset:0; -webkit-mask-image:linear-gradient(90deg,#000 3px,transparent 13px,transparent calc(100% - 13px),#000 calc(100% - 3px)); mask-image:linear-gradient(90deg,#000 3px,transparent 13px,transparent calc(100% - 13px),#000 calc(100% - 3px)); }
+  .lens-mag.rim{ transform:translateX(calc(var(--lx) * -1)) scale(1.34); opacity:min(.8, calc(var(--ch, 0) * .7)); filter:drop-shadow(-1.5px 0 rgba(255,40,100,.55)) drop-shadow(1.5px 0 rgba(0,190,255,.55)); }
+  .lens-nav.moving .lens-mag.core{ filter:drop-shadow(calc(var(--ch) * -1px) 0 rgba(255,40,100,.5)) drop-shadow(calc(var(--ch) * 1px) 0 rgba(0,190,255,.5)); }
+  .lens::before{ content:''; position:absolute; inset:0; z-index:1; border-radius:inherit;
+    box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.4), inset 2.5px 0 3px -1px rgba(255,70,130,.42), inset -2.5px 0 3px -1px rgba(0,180,255,.48), inset 0 0 0 1px color-mix(in srgb,var(--green) 34%,transparent), inset 0 -7px 12px -6px color-mix(in srgb,var(--green) 45%,transparent); }
+  html[data-mode="dark"] .lens::before{ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5), inset 0 -1px 1px rgba(255,255,255,.16), inset 2.5px 0 3px -1px rgba(255,70,130,.45), inset -2.5px 0 3px -1px rgba(0,190,255,.5), inset 0 0 0 1px color-mix(in srgb,var(--green) 42%,transparent), inset 0 -7px 12px -6px color-mix(in srgb,var(--green) 50%,transparent); }
+  .lens::after{ content:''; position:absolute; z-index:1; left:14%; right:38%; top:3px; height:5px; border-radius:99px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 30%,rgba(255,255,255,.3) 80%,transparent); filter:blur(1px); }
+  html[data-mode="dark"] .lens::after{ opacity:.45; }
+  .lens-tab:not([aria-current]):hover{ background:var(--hover-bg); }
+  html[data-style="cyber"] .lens-nav{ --lr:5px; }
+  html[data-style="neu"] .lens-nav{ background:var(--neu); border-color:transparent; box-shadow:var(--neu-in); }
+  @media (max-width:1180px) and (min-width:761px){ .lens-item .tx{ display:none; } .lens-item{ padding:0 14px; } .lens-item .ic{ font-size:17px; } }
+  @media (max-width:880px) and (min-width:761px){ .lens-item{ padding:0 8px; } }
+  @media (max-width:760px){
+    .topbar-actions{ grid-auto-flow:column !important; grid-template-columns:2fr 1fr; }
+    .lens-nav{ --lh:48px; --lr:18px; margin:0; }
+    .lens-item{ flex:1 1 0; min-width:0; flex-direction:column; gap:3px; padding:0 4px; font-size:10.5px; }
+    .lens-item .ic{ font-size:16px; }
+    .lens-item.admin{ display:none; }
+  }
+  /* ================================================================
+     สวิตช์โหมดเครื่องบิน — --p = ตำแหน่งปุ่ม 0..1 (สปริงจาก JS), --v = ความเร็ว ใช้ยืดเส้นลม/เอียงเครื่องบิน
+     ปิด = พื้นตามธีม · เปิด = ท้องฟ้า+เมฆลอยผ่าน+เส้นลม ทุกอย่างไล่ตาม --p จึงไม่มีการสลับแบบทันที
+  ================================================================ */
+  .plane{ --p:0; --v:0; position:relative; width:64px; height:30px; flex:none; margin-right:8px; padding:0; border:1px solid var(--glass-line); border-radius:999px; overflow:hidden; isolation:isolate; cursor:pointer;
+    background:color-mix(in srgb,var(--text) 13%,var(--glass-solid)); box-shadow:inset 0 2px 5px rgba(0,0,0,.16); touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+  .plane-sky{ position:absolute; inset:0; opacity:clamp(0,var(--p),1); background:linear-gradient(180deg,color-mix(in srgb,#4C72D8 82%,var(--green)),color-mix(in srgb,#A9D6F7 88%,var(--green))); }
+  html[data-mode="dark"] .plane-sky{ background:linear-gradient(180deg,color-mix(in srgb,#2B4694 82%,var(--green)),color-mix(in srgb,#6C9AD2 88%,var(--green))); }
+  .plane-cloud{ position:absolute; left:100%; width:22px; height:7px; border-radius:7px; background:#fff; opacity:.92; animation:planeCloud 5.5s linear infinite; animation-delay:var(--d); }
+  .plane-cloud::before{ content:''; position:absolute; left:5px; bottom:2px; width:10px; height:10px; border-radius:50%; background:inherit; }
+  .plane-cloud.b{ transform-origin:0 50%; width:14px; height:5px; opacity:.6; animation-duration:3.6s; }
+  .plane-cloud.b::before{ left:3px; width:7px; height:7px; }
+  @keyframes planeCloud{ to{ transform:translateX(-110px); } }
+  /* เส้นลมตามหลังเครื่องบิน ปลายขวาติดปุ่มเสมอ */
+  .plane-trail{ position:absolute; left:0; top:0; bottom:0; width:calc(3px + var(--p) * 34px + 4px); opacity:clamp(0,var(--p),1); pointer-events:none; }
+  .plane-trail i{ position:absolute; right:0; height:1.6px; border-radius:2px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.95)); width:calc(14px + var(--v) * 16px); transform-origin:100% 50%; animation:planeWind .9s ease-in-out infinite alternate; }
+  .plane-trail i:nth-child(1){ top:9px; } .plane-trail i:nth-child(2){ top:14px; width:calc(21px + var(--v) * 16px); animation-delay:-.35s; } .plane-trail i:nth-child(3){ top:19px; animation-delay:-.6s; }
+  @keyframes planeWind{ from{ transform:scaleX(.55); opacity:.55; } to{ transform:scaleX(1); opacity:1; } }
+  .plane-knob{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#fff; color:color-mix(in srgb,#3557B8 calc(var(--p) * 100%),#6B7280);
+    box-shadow:0 2px 6px rgba(0,0,0,.28); transform:translateX(calc(var(--p) * 34px)) scale(calc(1 + var(--v) * .12),calc(1 - var(--v) * .08)); will-change:transform; }
+  .plane-knob svg{ width:15px; height:15px; transform:rotate(calc(90deg - var(--tilt, 0) * 24deg)); }
+  .plane:not([data-fly]) :is(.plane-cloud,.plane-trail i){ animation-play-state:paused; }
+  .plane[data-fly="1"] .plane-knob svg{ animation:planeBob 1.8s ease-in-out infinite alternate; }
+  @keyframes planeBob{ from{ translate:0 -.7px; } to{ translate:0 .7px; } }
+  .plane:focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
+  /* โหมดเครื่องบิน: ชิปเพจหยุดกระพริบ เหลือแค่ตัวเลข */
+  html[data-airplane] .page-chip:is(.chip-flash,.chip-surge){ animation:none; }
+  @media (max-width:760px){ .plane{ order:2; margin-left:auto; margin-right:6px; } .topbar .day-night{ margin-left:0; } }
+  @media (max-width:420px){ .topbar-brand{ font-size:15px; letter-spacing:-.02em; } }
+  @media (max-width:350px){ .topbar-brand{ font-size:0; } }
+  @media (prefers-reduced-motion:reduce){ .plane *{ animation:none !important; } .plane-cloud{ left:14px; top:17px; } .plane-cloud.b{ left:30px; top:6px; } }
+  /* ================================================================
+     แบบแถบเมนู (NAV_LAYOUTS) — Side Rail = แถบซ้ายแนวตั้ง · Notch = แถบเว้าลงมาจากขอบบน · Capsule = แคปซูลบนแถบเดิม
+     เลนส์ตัวเดียวกันทุกแบบ (.lens-nav.v = เลื่อนแนวตั้ง) · จอมือถือ/จอเตี้ยใช้ Capsule เสมอ (navNow)
+  ================================================================ */
+  .lens-item .ic svg{ width:19px; height:19px; }
+  html[data-nav="rail"] #app{ padding-left:80px; }
+  html[data-nav="rail"][data-theme][data-mode] .topbar::before, html[data-nav="notch"][data-theme][data-mode] .topbar::before{ display:none; }
+  .rail, .notch{ --nav-bg:var(--neu, var(--glass-solid)); --rr:999px; }
+  html[data-style="cyber"] :is(.rail,.notch){ --rr:7px; }
+  .rail{ --ri:46px; --rg:6px; position:fixed; left:0; top:0; bottom:0; z-index:60; display:flex; flex-direction:column; justify-content:center; padding:16px 0 80px; pointer-events:none; }
+  .rail.up{ z-index:75; }
+  .rail-panel{ position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; width:70px; padding:12px 0; box-sizing:border-box; pointer-events:auto; }
+  /* พื้นแถบ + มุมเว้าโค้งต่อเข้ากับขอบจอ */
+  .nav-shape{ position:absolute; inset:0; z-index:-1; background:var(--nav-bg); pointer-events:none; filter:drop-shadow(0 6px 14px rgba(0,0,0,.13)) drop-shadow(0 0 1px color-mix(in srgb,var(--green) 60%,transparent)); }
+  .rail .nav-shape{ border-radius:0 34px 34px 0; }
+  .nav-shape::before, .nav-shape::after{ content:''; position:absolute; width:30px; height:30px; }
+  .rail .nav-shape::before{ left:0; bottom:calc(100% - .5px); background:radial-gradient(circle at 100% 0,transparent 29.5px,var(--nav-bg) 30px); }
+  .rail .nav-shape::after{ left:0; top:calc(100% - .5px); background:radial-gradient(circle at 100% 100%,transparent 29.5px,var(--nav-bg) 30px); }
+  /* เมนูแนวตั้ง */
+  html .lens-nav.v{ --lr:var(--rr); width:var(--ri); height:auto; margin:0; padding:0; background:none; border:0; box-shadow:none; }
+  .lens-nav.v .lens-row{ flex-direction:column; gap:var(--rg); height:auto; }
+  .lens-nav.v .lens-item{ width:var(--ri); height:var(--ri); padding:0; flex:none; border-radius:var(--rr); }
+  .lens-nav.v .lens-vis .lens-item{ background:color-mix(in srgb,var(--green) 11%,transparent); }
+  .lens-nav.v .lens-item .tx{ display:none; }
+  .lens-nav.v .lens-vis .ic{ filter:none !important; }
+  .lens-nav.v .lens-hit{ inset:0; }
+  .lens-nav.v.on .lens-vis{ -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--lx) - 2px),transparent var(--lx),transparent calc(var(--lx) + var(--lw)),#000 calc(var(--lx) + var(--lw) + 2px)); mask-image:linear-gradient(180deg,#000 calc(var(--lx) - 2px),transparent var(--lx),transparent calc(var(--lx) + var(--lw)),#000 calc(var(--lx) + var(--lw) + 2px)); }
+  .lens-nav.v .lens{ left:0; top:0; bottom:auto; width:100%; height:var(--lw); transform:translateY(var(--lx)) scale(var(--sy,1),var(--sx,1)); }
+  .lens-nav.v .lens-mag{ right:0; bottom:auto; width:100%; height:var(--nw); transform-origin:50% calc(var(--lx) + var(--lw) / 2); }
+  .lens-nav.v .lens-mag.core{ transform:translateY(calc(var(--lx) * -1)) scale(1.05); }
+  .lens-nav.v .lens-mag.rim{ transform:translateY(calc(var(--lx) * -1)) scale(1.34); }
+  .lens-nav.v .lens-edge{ -webkit-mask-image:linear-gradient(180deg,#000 3px,transparent 13px,transparent calc(100% - 13px),#000 calc(100% - 3px)); mask-image:linear-gradient(180deg,#000 3px,transparent 13px,transparent calc(100% - 13px),#000 calc(100% - 3px)); }
+  .lens-nav.v .lens-tab .chip-pending-count{ top:-3px; right:-5px; }
+  /* ชื่อเมนูโผล่ข้างไอคอนตอนชี้ */
+  .rail [data-tip]::after{ content:attr(data-tip); position:absolute; left:calc(100% + 18px); top:50%; z-index:5; padding:7px 12px; border-radius:99px; background:var(--nav-bg); color:var(--text); border:1px solid var(--glass-line); box-shadow:0 6px 18px rgba(0,0,0,.16);
+    font-size:12.5px; font-weight:600; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translate(-8px,-50%); transition:opacity .16s, transform .3s var(--spring); }
+  .rail [data-tip]:focus-visible::after{ opacity:1; transform:translate(0,-50%); }
+  @media (hover:hover){ .rail [data-tip]:hover::after{ opacity:1; transform:translate(0,-50%); } }
+  .rail.up [data-tip]::after, .lens-nav.drag [data-tip]::after{ opacity:0 !important; }
+  /* ก้อนล่าง: มาสคอต+เสียง / พระจันทร์+พระอาทิตย์ */
+  .rail-blobs{ display:flex; flex-direction:column; align-items:center; }
+  .rail-blob{ display:flex; flex-direction:column; align-items:center; gap:4px; width:calc(var(--ri) + 10px); padding:5px 0; border-radius:min(var(--rr),29px); background:color-mix(in srgb,var(--green) 13%,transparent); }
+  html[data-nav] .rail .mark{ width:var(--ri); height:var(--ri); display:flex; align-items:center; justify-content:center; box-sizing:border-box; cursor:pointer; border-radius:var(--rr); background:rgba(255,255,255,.88); box-shadow:0 3px 10px rgba(0,0,0,.14); }
+  .rail .mark .logo-img{ width:40px; height:40px; }
+  .rail .mark:hover .logo-img{ animation:catPoke .5s ease-in-out infinite; }
+  html[data-nav][data-theme][data-mode] .rail .topbar-icon-btn.tb-btn.tb-btn{ position:relative; width:var(--ri); height:var(--ri); border-radius:var(--rr); background:transparent; border-color:transparent; box-shadow:none; color:var(--text-dim); transform:none; }
+  html[data-nav][data-theme][data-mode] .rail .topbar-icon-btn.tb-btn.tb-btn:hover{ background:var(--hover-bg); }
+  .rail .sound-menu-wrap{ margin:0 !important; }
+  .rail .topbar-icon-btn svg{ width:19px; height:19px; }
+  .rail .presence-panel, .rail .sound-dropdown{ left:calc(100% + 18px); right:auto; top:auto; bottom:0; }
+  .rail .presence-panel{ max-height:calc(50vh - 60px); }
+  .rail .presence-panel::after{ content:''; position:absolute; right:100%; top:0; bottom:0; width:20px; }
+  .dn-rail{ position:relative; width:var(--ri); height:calc(var(--ri) * 2 - 6px); padding:0; border:0; border-radius:min(var(--rr),24px); background:color-mix(in srgb,var(--green) 13%,transparent); cursor:pointer; display:flex; flex-direction:column; -webkit-tap-highlight-color:transparent; }
+  .dn-rail i{ position:absolute; left:4px; top:4px; width:calc(var(--ri) - 8px); height:calc(var(--ri) - 8px); border-radius:var(--rr); background:color-mix(in srgb,var(--green) 13%,var(--nav-bg)); box-shadow:0 2px 8px rgba(0,0,0,.2), inset 0 1px 1px rgba(255,255,255,.5), inset 0 0 0 1px color-mix(in srgb,var(--green) 30%,transparent); transform:translateY(calc(var(--ri) - 6px)); transition:transform .5s var(--spring); }
+  html[data-mode="dark"] .dn-rail i{ box-shadow:0 2px 8px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.18), inset 0 0 0 1px color-mix(in srgb,var(--green) 42%,transparent); }
+  .dn-rail[aria-checked="true"] i{ transform:none; }
+  .dn-rail span{ position:relative; flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-dim); transition:color .3s, transform .5s var(--spring); }
+  .dn-rail span svg{ width:18px; height:18px; }
+  .dn-rail[aria-checked="true"] .mo, .dn-rail[aria-checked="false"] .su{ color:var(--green-text); }
+  .dn-rail[aria-checked="false"] .su{ transform:rotate(90deg); }
+  .rail :is(.dn-rail,.lens-tab):focus-visible, .notch .lens-tab:focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
+  @media (max-height:700px){ .rail{ --ri:39px; --rg:4px; padding-bottom:70px; } .rail-panel{ gap:8px; padding:8px 0; width:62px; } .rail .mark .logo-img{ width:34px; height:34px; } html[data-nav="rail"] #app{ padding-left:70px; } }
+  /* Notch: แถบเว้าลงมาจากขอบบน */
+  .notch{ position:absolute; left:50%; top:0; z-index:2; height:62px; padding:4px 16px 6px; box-sizing:border-box; transform:translateX(-50%); }
+  .notch .nav-shape{ border-radius:0 0 30px 30px; }
+  .notch .nav-shape::before{ top:0; right:calc(100% - .5px); background:radial-gradient(circle at 0 100%,transparent 29.5px,var(--nav-bg) 30px); }
+  .notch .nav-shape::after{ top:0; left:calc(100% - .5px); background:radial-gradient(circle at 100% 100%,transparent 29.5px,var(--nav-bg) 30px); }
+  html .notch .lens-nav{ --lh:52px; --lr:min(var(--rr),20px); margin:0; padding:0; background:none; border:0; box-shadow:none; }
+  .notch .lens-hit{ inset:0; }
+  .notch .lens{ left:0; }
+  .notch .lens-item{ flex-direction:column; gap:5px; min-width:76px; padding:0 10px; font-size:11px; }
+  .notch .lens-vis .ic{ filter:none !important; }
+  .notch .lens-tab .chip-pending-count{ top:0; right:10px; }
+  html[data-nav="notch"] .topbar-user-name{ max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  @media (max-width:1180px){ .notch .lens-item .tx{ display:none; } .notch .lens-item{ min-width:50px; padding:0; } }
+  @media (max-width:960px){ .notch{ left:35%; } html[data-nav="notch"] .topbar-brand{ font-size:0; } html[data-nav="notch"] .topbar-user-name{ max-width:80px; } }
+  /* ตัวเลือกแบบแถบในเมนูผู้ใช้ */
+  .nav-pick{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .nav-pick button{ display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 2px 7px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--text-dim); font:600 11px/1.2 inherit; font-family:inherit; cursor:pointer; transition:border-color .2s, transform .35s var(--spring); }
+  .nav-pick button:hover{ background:var(--hover-bg); }
+  .nav-pick button:active{ transform:scale(.95); }
+  .nav-pick button[aria-checked="true"]{ color:var(--text); border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green); }
+  .nav-pick svg{ width:46px; height:31px; }
+  html[data-style="cyber"] .nav-pick button{ border-radius:5px; }
+  @media (prefers-reduced-motion:reduce){ .dn-rail i, .dn-rail span, .rail [data-tip]::after, .nav-pick button{ transition:none; } .rail .mark:hover .logo-img{ animation:none; } }
+  /* ================================================================
      รูปแบบ (data-style) — คุมแค่ทรง เงา และพื้นผิว ส่วนสีทั้งหมดมาจากการ์ดธีมที่เลือก (ทุกคู่ใช้ร่วมกันได้)
      ห้ามใส่รหัสสีตายตัวตรงนี้ ยกเว้นขาว/ดำที่ใช้ทำแสงเงา ให้ดึงจาก --green / --glass-solid / --bg ของธีม
   ================================================================ */
@@ -2064,24 +2239,6 @@ const ICONS = {
       <line x1="16" y1="22" x2="9" y2="29"/>
     </g>
   </svg>`,
-  // มาสคอตหมี (แทนแมวโกรธเดิม) หน้ากลม หูสองข้าง แก้มปัดชมพู — ปรับดวงตาให้เอียงแบบติ๊งต๊อง/กวนๆ
-  // (ลากเส้นคิ้ว/ตาเฉียงแบบเดียวกับ catAngry ด้านบน) ตามที่ขอให้ตัวสีฟ้าดูกวนๆ เหมือนตัวสีชมพู
-  bear: `<svg viewBox="0 0 64 64" fill="none">
-    <circle cx="16" cy="15" r="9" fill="#fff" stroke="#111318" stroke-width="3.5"/>
-    <circle cx="48" cy="15" r="9" fill="#fff" stroke="#111318" stroke-width="3.5"/>
-    <circle cx="16" cy="16" r="4" fill="#F3C9CE"/>
-    <circle cx="48" cy="16" r="4" fill="#F3C9CE"/>
-    <circle cx="32" cy="35" r="23" fill="#fff" stroke="#111318" stroke-width="3.5"/>
-    <circle cx="17" cy="39" r="4.2" fill="#F3C9CE" opacity="0.9"/>
-    <circle cx="47" cy="39" r="4.2" fill="#F3C9CE" opacity="0.9"/>
-    <line x1="19" y1="27" x2="27" y2="32" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="45" y1="27" x2="37" y2="32" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="24" cy="34.5" r="2.6" fill="#111318"/>
-    <circle cx="40" cy="34.5" r="2.6" fill="#111318"/>
-    <ellipse cx="32" cy="42" rx="7.5" ry="5.5" fill="#fff" stroke="#111318" stroke-width="3"/>
-    <circle cx="32" cy="39.5" r="2.2" fill="#111318"/>
-    <path d="M27.5 45 Q32 48.5 36.5 45" stroke="#111318" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  </svg>`,
   // มาสคอตน้องหมาดุ๊กดิ๊กกวนๆ (ธีมลาเวนเดอร์คุโรมิ) สีครีมอุ่น ขยิบตาข้างเดียว แลบลิ้นสีชมพู ยกอุ้งเท้าทักทาย
   // สไตล์ doodle เส้นขอบหนา — ตามภาพอ้างอิงที่ส่งมา
   dog: `<svg viewBox="0 0 64 64" fill="none">
@@ -2207,6 +2364,20 @@ function setThemeStyle(v){
   localStorage.setItem(THEME_STYLE_KEY, v);
   applyThemeStyle();
 }
+// แบบแถบเมนู — แต่ละคนเลือกเองในเมนูผู้ใช้ จำแยกตามเครื่อง
+const NAV_LAYOUT_KEY = 'commentgg_nav_layout';
+const NAV_LAYOUTS = { rail: 'Side Rail', notch: 'Notch', capsule: 'Capsule' };
+function getNavLayout(){
+  const v = localStorage.getItem(NAV_LAYOUT_KEY);
+  return Object.prototype.hasOwnProperty.call(NAV_LAYOUTS, v || '') ? v : 'rail';
+}
+// จอมือถือ/หน้าต่างเตี้ยไม่มีที่พอสำหรับ rail กับ notch จึงใช้แถบเดิม
+function navFits(){
+  return window.innerWidth >= 761 && window.innerHeight >= 560;
+}
+function navNow(){
+  return navFits() ? getNavLayout() : 'capsule';
+}
 function setThemeName(name){
   if (!THEMES[name]) return;
   localStorage.setItem(THEME_NAME_KEY, name);
@@ -2218,6 +2389,14 @@ function setThemeName(name){
    เสียงแจ้งเตือนคอมเมนต์ใหม่ — เก็บสถานะปิด/เปิดไว้ใน localStorage เหมือนธีม (แยกคนละเครื่อง)
    ปิดได้ผ่านปุ่มลำโพงที่ topbar ค่าเริ่มต้นเปิดเสียงไว้ก่อน
 ============================================================ */
+// โหมดเครื่องบิน: ปิดแจ้งเตือนบนหน้าจอ/เสียงทั้งหมด ยกเว้นประกาศสำคัญ (isImportantAnnouncement)
+// ข้อมูลยังโหลดเรียลไทม์ตามปกติ — อ่านจาก localStorage ทุกครั้ง ให้ทุกแท็บในเครื่องเดียวกันเงียบพร้อมกัน
+const AIRPLANE_KEY = 'commentgg_airplane';
+function getAirplane(){
+  return localStorage.getItem(AIRPLANE_KEY) === '1';
+}
+const plane = { p: getAirplane() ? 1 : 0, v: 0, raf: 0, t: 0, drag: null, endedAt: 0 };
+document.documentElement.toggleAttribute('data-airplane', getAirplane());
 const SOUND_MUTED_KEY = 'commentgg_sound_muted';
 function getSoundMuted(){
   return localStorage.getItem(SOUND_MUTED_KEY) === '1';
@@ -2245,7 +2424,7 @@ function setSoundType(t){
 }
 // ไอคอน CommentGG เปลี่ยนไปตามธีมที่เลือก (หมี ↔ แมว ธีมเดิม)
 function iconForTheme(){
-  return ICONS.bear;
+  return '<span class="logo-img" role="img" aria-label="CommentGG"></span>';
 }
 // จำนวนคอมเมนต์ "ต้องตอบกลับ" จริงๆ (ยัง pending, อยู่ใน inbox, ไม่ได้ถูกบล็อกไว้) นับรวมทุกเพจ
 // ทุกแท็บ ไม่ผูกกับตัวกรอง/เพจที่กำลังดูอยู่ตอนนี้ — ใช้เกณฑ์เดียวกับป้าย "ต้องตอบกลับ" ใน tagFor()
@@ -2257,16 +2436,13 @@ function pendingBadgeCount(){
 // (ลองแล้วแต่ไอคอนแท็บเล็กเกินไป ตัวเลขที่วาดทับมองไม่เห็น) เปลี่ยนไปโชว์ตัวเลขที่ชื่อแท็บแทน
 // (ดู updateTabTitle ด้านล่าง) ซึ่งอ่านออกชัดเจนกว่า
 function setFavicon(){
-  const svg = iconForTheme().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
-  let link = document.getElementById('dynamicFavicon');
-  if (!link) {
-    link = document.createElement('link');
-    link.id = 'dynamicFavicon';
-    link.rel = 'icon';
-    link.type = 'image/svg+xml';
-    document.head.appendChild(link);
-  }
-  link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  if (document.getElementById('dynamicFavicon')) return; // โลโก้เดียวทุกธีม ใส่ครั้งเดียวพอ
+  const link = document.createElement('link');
+  link.id = 'dynamicFavicon';
+  link.rel = 'icon';
+  link.type = 'image/png';
+  link.href = '/icons/logo-96.png';
+  document.head.appendChild(link);
 }
 // ตัวเลขแจ้งเตือนบนชื่อแท็บ เช่น "(3) CommentGG" คล้ายอีเมล/แชทอื่นๆ — เขียนตรงนี้แยกจาก setFavicon()
 // เพราะครอบ try/catch กันเคสเดียวกัน (เรียกตอนสคริปต์เพิ่งโหลด ก่อน state/ITEMS จะถูกประกาศจริง
@@ -2888,7 +3064,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 14:11';
+const APP_VERSION = '29/12 14:58';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -3439,7 +3615,8 @@ function applyFreshPagePosts(rows){
   PAGE_POSTS = rows.map(mapPagePost).filter((p) => isPageVisible(p.pageId));
   const freshPostIds = new Set(PAGE_POSTS.map((p) => p.id));
   if (knownPagePostIds !== null) {
-    const newPosts = PAGE_POSTS.filter((p) => !knownPagePostIds.has(p.id));
+    // โหมดเครื่องบิน: ปล่อยผ่านเฉพาะประกาศสำคัญ (ปิดเซิร์ฟ/ปิดปรับปรุง) โพสต์อื่นยังเข้ามาในแท็บแต่ไม่เตือน
+    const newPosts = PAGE_POSTS.filter((p) => !knownPagePostIds.has(p.id) && (!getAirplane() || isImportantAnnouncement(p)));
     if (newPosts.length) {
       playNewPostAlertSound();
       const byPage = {};
@@ -3469,7 +3646,7 @@ async function checkNewPagePostsOnly(){
 }
 
 // โพสต์ที่น่าจะเป็นประกาศสำคัญ (ปิดเซิร์ฟ/ปิดปรับปรุง/ยุติบริการ ฯลฯ) — ขึ้นเป็น "⚠️ ประกาศสำคัญ" ให้เด่นกว่าโพสต์ทั่วไป
-const IMPORTANT_POST_RE = /(ปิดเซิร์ฟ|ปิดเซิฟ|ปิดเซริฟ|ปิดให้บริการ|ยุติการให้บริการ|ยุติให้บริการ|ปิดปรับปรุง|ปิดระบบ|ปิดเกม|ปิดตัว|server\s*close|shut\s*down|maintenance|เซิร์ฟเวอร์มีปัญหา|เซิฟล่ม|เซิร์ฟล่ม)/i;
+const IMPORTANT_POST_RE = /(ปิดเซิร์ฟ|ปิดเซิฟ|ปิดเซริฟ|ปิดให้บริการ|ยุติการให้บริการ|ยุติให้บริการ|ปิดปรับปรุง|ปิดระบบ|ปิดเกม|ปิดตัว|server\s*close|shut\s*down|maintenance|เซิร์ฟเวอร์มีปัญหา|เซิฟล่ม|เซิร์ฟล่ม|ปิดฉุกเฉิน|ปิด(?:เพื่อ|ทำการ|การ)ปรับปรุง|ปรับปรุง(?:เซิร์ฟ|เซิฟ)|เซิร์ฟเวอร์ปิด|บำรุงรักษา)/i;
 function isImportantAnnouncement(post){
   return IMPORTANT_POST_RE.test(post.message || '');
 }
@@ -3484,8 +3661,8 @@ function showNewPostDesktopNotification(post){
   const title = `${important ? '⚠️ ประกาศสำคัญ' : '📰 โพสต์ใหม่'} — ${page ? page.name : 'เพจ'}`;
   const options = {
     body: (post.message || '(โพสต์นี้ไม่มีข้อความ)').slice(0, 180),
-    icon: (page && page.logoUrl) || post.imageUrl || '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: (page && page.logoUrl) || post.imageUrl || '/icons/icon-192.png?v=2',
+    badge: '/icons/icon-192.png?v=2',
     tag: 'page-post-' + post.id,
     requireInteraction: true,
     data: { postId: post.id },
@@ -3882,7 +4059,7 @@ async function loadData(){
         }
       }
       if (hasNew) {
-        playNotificationSound();
+        if (!getAirplane()) playNotificationSound();
         // หมายเหตุ: ไฟกระพริบพื้นฐานของชิป (chip-flash) ไม่ได้ผูกกับ state.pageFlash แล้ว — ย้ายไปยึด
         // จากข้อมูลจริงใน renderPageChips() แทน (มีคอมเมนต์ค้างตอบใน inbox ของเพจนั้นหรือไม่) ตรงนี้
         // เหลือหน้าที่แค่ตรวจจับ "โดนถล่ม" (คอมเมนต์เข้ารัวๆ ถึงเกณฑ์ในช่วงเวลาสั้นๆ) เพื่อขึ้น
@@ -3895,7 +4072,7 @@ async function loadData(){
           const alreadyToasted = !!(prevFresh && prev.toastShown);
           const since = prevFresh ? prev.since : Date.now();
           state.pageFlash[pid] = { surge, count: totalCount, toastShown: alreadyToasted || surge, since };
-          if (surge && !alreadyToasted) {
+          if (surge && !alreadyToasted && !getAirplane()) {
             const pageName = (PAGES.find((p) => p.id === pid) || {}).name || 'เพจนี้';
             showToast(`🔥 คอมเมนต์ถล่มเข้ามาที่ "${pageName}" ${totalCount} รายการรวด!`, 'error');
           }
@@ -4468,6 +4645,56 @@ function signatureFor(page){
 /* ============================================================
    RENDER: TOP BAR
 ============================================================ */
+function planeTitle(on){
+  return on ? 'โหมดเครื่องบินเปิดอยู่ — เตือนเฉพาะประกาศปิดเซิร์ฟ/ปิดปรับปรุง' : 'โหมดเครื่องบิน — ปิดแจ้งเตือนบนหน้าจอและเสียง';
+}
+function renderPlaneToggle(){
+  const on = getAirplane();
+  const now = performance.now(); // เมฆลอยต่อจากจุดเดิมแม้ render() สร้างปุ่มใหม่
+  return `
+      <button type="button" class="plane" role="switch" aria-checked="${on}" data-action="toggle-airplane" aria-label="โหมดเครื่องบิน" title="${planeTitle(on)}" ${on ? 'data-fly="1"' : ''} style="--p:${plane.p.toFixed(3)}">
+        <span class="plane-sky">
+          <span class="plane-cloud" style="top:18px; --d:-${Math.round(now % 5500)}ms"></span><span class="plane-cloud b" style="top:7px; --d:-${Math.round((now + 1500) % 3600)}ms"></span>
+        </span>
+        <span class="plane-trail"><i></i><i></i><i></i></span>
+        <span class="plane-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+      </button>`;
+}
+const NAV_ICONS = {
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8 8 0 0 1-11.7 7.1L4 20.2l1.5-4.6a8 8 0 1 1 15-4z"/><path d="M9 10h7M9 13.5h4.5"/></svg>',
+  'page-posts': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12.5v12.5a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M16.500 9.500H20.500v8a2 2 0 0 1-2 2"/><path d="M7.500 8.500h5.500v3.500H7.500zM7.500 15.500h5.500"/></svg>',
+  analytics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16.500v-5M12 16.500v-10M17 16.500v-7.500"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>',
+};
+// เมนูบนแถบ: view = หน้าใน state.view, admin = บนมือถือย้ายไปอยู่ในเมนูผู้ใช้แทน
+function lensTabs(){
+  return [
+    { view: 'inbox', action: 'close-page-posts', icon: '💬', label: 'คอมเมนต์' },
+    { view: 'page-posts', action: 'open-page-posts', icon: '📰', label: 'โพสต์เพจ', badge: unseenPagePostsCount() },
+    canViewAnalytics() && { view: 'analytics', action: 'open-analytics', icon: '📊', label: 'รายงาน', admin: true },
+    canManagePages() && { view: 'pages-admin', action: 'open-pages-admin', icon: '⚙️', label: 'จัดการเพจ', admin: true },
+    canManageTeam() && { view: 'team-admin', action: 'open-team-admin', icon: '👥', label: 'จัดการทีม', admin: true },
+  ].filter(Boolean);
+}
+function renderLensNav(){
+  const tabs = lensTabs();
+  const nav = navNow();
+  const icon = (t) => (nav === 'capsule' ? t.icon : NAV_ICONS[t.view] || (t.view === 'team-admin' ? ICONS.users : ICONS.gear));
+  const inner = (t) => `<span class="ic">${icon(t)}</span><span class="tx">${t.label}</span>`;
+  const row = tabs.map((t) => `<div class="lens-item ${t.admin ? 'admin' : ''}">${inner(t)}</div>`).join('');
+  return `
+    <nav class="lens-nav ${nav === 'rail' ? 'v' : ''}" aria-label="เมนูหลัก">
+      <div class="lens-row lens-vis" aria-hidden="true">${row}</div>
+      <div class="lens" aria-hidden="true"><div class="lens-body">
+        <div class="lens-row lens-mag core">${row}</div>
+        <div class="lens-edge"><div class="lens-row lens-mag rim">${row}</div></div>
+      </div></div>
+      <div class="lens-row lens-hit">
+        ${tabs.map((t) => `<button type="button" class="lens-item lens-tab ${t.admin ? 'admin' : ''}" data-action="${t.action}" ${nav === 'rail' ? 'data-tip' : 'title'}="${t.label}" aria-label="${t.label}" ${state.view === t.view ? 'aria-current="page"' : ''}>${inner(t)}${t.badge ? `<span class="chip-pending-count">${t.badge}</span>` : ''}</button>`).join('')}
+      </div>
+    </nav>`;
+}
 function renderTopbar(){
   // แสดงชื่อโปรไฟล์ของผู้ใช้ที่ล็อกอินอยู่จริง (เก็บไว้ใน user_metadata ของบัญชี Supabase Auth
   // เอง — ตั้งได้จากเมนู Profile > Account settings) ถ้ายังไม่เคยตั้งชื่อไว้เลย ค่อย fallback
@@ -4476,9 +4703,8 @@ function renderTopbar(){
   const metaName = `${meta.first_name || ''} ${meta.last_name || ''}`.trim();
   const authEmail = state.auth.session && state.auth.session.user && state.auth.session.user.email;
   const displayName = metaName || authEmail || `${state.profile.firstName} ${state.profile.lastName}`.trim();
-  return `
-    <div class="topbar">
-      <div class="topbar-brand">
+  const nav = navNow();
+  const presence = `
         <div class="presence-wrap ${state.presenceOpen ? 'open' : ''}">
           <div class="mark" data-action="toggle-presence" title="ใครออนไลน์อยู่บ้าง">${iconForTheme()}</div>
           <div class="presence-panel" data-action="stop-propagation">
@@ -4486,28 +4712,8 @@ function renderTopbar(){
             <div id="presenceBody">${renderPresenceList()}</div>
           </div>
         </div>
-        CommentGG
-      </div>
-      <div class="topbar-actions">
-      <div class="topbar-icon-btn tb-btn" data-action="open-page-posts" title="โพสต์เพจ" style="margin-right:10px; width:auto; padding:0 12px; gap:6px; display:flex; align-items:center; position:relative;">
-        <span class="tb-icon">📰</span> <span class="tb-label" style="font-size:12.5px;">โพสต์เพจ</span>
-        ${unseenPagePostsCount() > 0 ? `<span class="chip-pending-count" style="position:absolute; top:-6px; right:-6px;">${unseenPagePostsCount()}</span>` : ''}
-      </div>
-      ${canViewAnalytics() ? `
-        <div class="topbar-icon-btn tb-btn" data-action="open-analytics" title="รายงานสถิติ" style="margin-right:10px; width:auto; padding:0 12px; gap:6px; display:flex; align-items:center;">
-          <span class="tb-icon">📊</span> <span class="tb-label" style="font-size:12.5px;">รายงาน</span>
-        </div>
-      ` : ''}
-      ${canManagePages() ? `
-        <div class="topbar-icon-btn tb-btn" data-action="open-pages-admin" title="จัดการเพจ" style="margin-right:10px; width:auto; padding:0 12px; gap:6px; display:flex; align-items:center;">
-          <span class="tb-icon">⚙️</span> <span class="tb-label" style="font-size:12.5px;">จัดการเพจ</span>
-        </div>
-      ` : ''}
-      ${canManageTeam() ? `
-        <div class="topbar-icon-btn tb-btn" data-action="open-team-admin" title="จัดการทีม" style="margin-right:10px; width:auto; padding:0 12px; gap:6px; display:flex; align-items:center;">
-          <span class="tb-icon">👥</span> <span class="tb-label" style="font-size:12.5px;">จัดการทีม</span>
-        </div>
-      ` : ''}
+`;
+  const sound = `
       <div class="sound-menu-wrap" style="margin-right:10px;">
         <div class="topbar-icon-btn tb-btn" data-action="toggle-sound-menu" title="ตั้งค่าเสียงแจ้งเตือน">
           <span class="tb-icon">${state.soundMuted || state.soundVolume <= 0 ? ICONS.volumeOff : ICONS.volumeOn}</span>
@@ -4515,13 +4721,40 @@ function renderTopbar(){
         </div>
         ${state.soundMenuOpen ? renderSoundDropdown() : ''}
       </div>
-      </div>
+`;
+  const dark = getThemeMode() === 'dark';
+  const dayNight = `
       <button type="button" class="day-night" role="switch" aria-checked="${getThemeMode() === 'dark'}" data-action="toggle-day-night" aria-label="โหมดมืด" title="สลับโหมดสว่าง/มืด">
         <span class="dn-night"></span>
         <span class="dn-star" style="left:9px; top:7px;"></span><span class="dn-star" style="left:18px; top:18px;"></span><span class="dn-star" style="left:25px; top:8px;"></span>
         <span class="dn-cloud"></span>
         <span class="dn-orb"><i style="left:5px; top:5px; width:6px; height:6px;"></i><i style="left:12px; top:12px; width:5px; height:5px;"></i><i style="left:13px; top:4px; width:3px; height:3px;"></i></span>
       </button>
+`;
+  const rail = nav !== 'rail' ? '' : `
+      <aside class="rail ${state.soundMenuOpen || state.presenceOpen ? 'up' : ''}"><div class="rail-panel">
+        <span class="nav-shape"></span>
+        ${renderLensNav()}
+        <div class="rail-blobs">
+          <div class="rail-blob">${presence}${sound}</div>
+          <div class="rail-blob">
+            <button type="button" class="dn-rail" role="switch" aria-checked="${dark}" data-action="toggle-day-night" data-tip="สว่าง / มืด" aria-label="โหมดมืด"><i></i><span class="mo">${NAV_ICONS.moon}</span><span class="su">${NAV_ICONS.sun}</span></button>
+          </div>
+        </div>
+      </div></aside>`;
+  return `
+    <div class="topbar" data-nav="${nav}">
+      <div class="topbar-brand">
+        ${nav === 'rail' ? '' : presence}
+        CommentGG
+      </div>
+      <div class="topbar-actions">
+      ${nav === 'capsule' ? renderLensNav() : nav === 'notch' ? `<div class="notch"><span class="nav-shape"></span>${renderLensNav()}</div>` : ''}
+      ${nav === 'rail' ? '' : sound}
+      </div>
+      ${renderPlaneToggle()}
+      ${nav === 'rail' ? '' : dayNight}
+      ${rail}
       <div class="user-menu-wrap">
         <button class="topbar-user" data-action="toggle-user-menu">
           ${ICONS.users} <span class="topbar-user-name">${displayName}</span>
@@ -4691,6 +4924,24 @@ function renderThemeStyles(){
     </div>
   `;
 }
+function renderNavPicker(){
+  if (!navFits()) return ''; // จอมือถือใช้แถบเดียว ไม่ต้องมีให้เลือก
+  const cur = getNavLayout();
+  const frame = '<rect x="1" y="1" width="44" height="29" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>';
+  const art = {
+    rail: '<path d="M1.500 6h3.500a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H1.500z" fill="var(--green)"/>',
+    notch: '<path d="M10 1.500c3 0 3 7 7 7h12c4 0 4-7 7-7z" fill="var(--green)"/>',
+    capsule: '<rect x="15" y="4.500" width="26" height="6" rx="3" fill="var(--green)"/>',
+  };
+  return `
+    <div class="theme-styles">
+      <div class="theme-styles-head"><span>แถบเมนู</span></div>
+      <div class="nav-pick" role="radiogroup" aria-label="แบบแถบเมนู">
+        ${Object.keys(NAV_LAYOUTS).map((k) => `<button type="button" role="radio" aria-checked="${k === cur}" data-action="set-nav-layout" data-nav-layout="${k}"><svg viewBox="0 0 46 31" aria-hidden="true">${frame}${art[k]}</svg>${NAV_LAYOUTS[k]}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
 function renderUserDropdown(){
   return `
     <div class="user-dropdown">
@@ -4699,6 +4950,7 @@ function renderUserDropdown(){
       <div class="user-dropdown-sep"></div>
       ${renderThemeDeck()}
       ${renderThemeStyles()}
+      ${renderNavPicker()}
       ${(canViewAnalytics() || canManagePages() || canManageTeam()) ? `
         <!-- จอมือถือเท่านั้น: ย้ายเมนูผู้ดูแลมาไว้ตรงนี้แทนแถวปุ่มด้านบน กันแถบรก (จอคอมยังอยู่บนแถบเหมือนเดิม) -->
         <div class="user-dropdown-sep mobile-only"></div>
@@ -6497,6 +6749,202 @@ function placeSegments(){
 }
 window.addEventListener('resize', placeSegments);
 
+/* ---------- สวิตช์โหมดเครื่องบิน ---------- */
+const PLANE_TRAVEL = 34;
+function planePaint(){
+  const el = document.querySelector('.plane');
+  if (!el) return;
+  const speed = Math.min(1, Math.abs(plane.v) / 9);
+  el.style.setProperty('--p', plane.p.toFixed(4));
+  el.style.setProperty('--v', speed.toFixed(3));
+  el.style.setProperty('--tilt', (Math.sign(plane.v) * speed).toFixed(3)); // บินขึ้นตอนเปิด เชิดลงตอนปิด
+  if (plane.p > 0.02) el.dataset.fly = getAirplane() && !plane.drag ? '1' : '0'; else delete el.dataset.fly;
+}
+function planeFrame(now){
+  plane.raf = 0;
+  const target = plane.drag && plane.drag.on ? plane.drag.p : getAirplane() ? 1 : 0;
+  const stiff = plane.drag && plane.drag.on;
+  let dt = Math.min(0.064, Math.max(0.001, (now - plane.t) / 1000));
+  plane.t = now;
+  for (; dt > 0; dt -= 0.004) {
+    const h = Math.min(dt, 0.004);
+    plane.v += ((stiff ? 1100 : 210) * (target - plane.p) - (stiff ? 60 : 18) * plane.v) * h;
+    plane.p += plane.v * h;
+  }
+  const rest = Math.abs(target - plane.p) < 0.002 && Math.abs(plane.v) < 0.03;
+  if (rest) { plane.p = target; plane.v = 0; }
+  planePaint();
+  if (!rest) planeRun();
+}
+function planeRun(){
+  if (lensStill.matches) { plane.p = plane.drag && plane.drag.on ? plane.drag.p : getAirplane() ? 1 : 0; plane.v = 0; planePaint(); return; }
+  if (plane.raf) return;
+  if (performance.now() - plane.t > 100) plane.t = performance.now();
+  plane.raf = requestAnimationFrame(planeFrame);
+}
+function planeSync(){
+  const on = getAirplane();
+  document.documentElement.toggleAttribute('data-airplane', on);
+  const el = document.querySelector('.plane');
+  if (el) { el.setAttribute('aria-checked', String(on)); el.title = planeTitle(on); }
+  planeRun();
+}
+function setAirplane(on){
+  if (on !== getAirplane()) {
+    localStorage.setItem(AIRPLANE_KEY, on ? '1' : '0');
+    if (on) stopTitleFlash();
+    showToast(on ? '✈️ เปิดโหมดเครื่องบินแล้ว — คอมเมนต์ยังเข้าตามปกติ จะเตือนเฉพาะประกาศปิดเซิร์ฟ/ปิดปรับปรุง' : '🔔 ปิดโหมดเครื่องบินแล้ว — แจ้งเตือนกลับมาตามปกติ', 'success');
+  }
+  planeSync();
+}
+window.addEventListener('storage', (e) => { if (e.key === AIRPLANE_KEY) planeSync(); });
+document.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary || e.button !== 0 || !e.target.closest || !e.target.closest('.plane')) return;
+  plane.drag = { id: e.pointerId, x: e.clientX, base: plane.p, p: plane.p, on: false };
+});
+document.addEventListener('pointermove', (e) => {
+  const d = plane.drag;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x;
+  if (!d.on && Math.abs(dx) < 4) return;
+  d.on = true;
+  let p = d.base + dx / PLANE_TRAVEL;
+  if (p < 0) p *= 0.12; else if (p > 1) p = 1 + (p - 1) * 0.12;
+  d.p = Math.max(-0.07, Math.min(1.07, p));
+  planeRun();
+});
+function endPlaneDrag(e){
+  const d = plane.drag;
+  if (!d || e.pointerId !== d.id) return;
+  plane.drag = null;
+  if (!d.on) return;
+  plane.endedAt = Date.now();
+  if (e.type === 'pointercancel') planeSync(); else setAirplane(d.p > 0.5);
+}
+document.addEventListener('pointerup', endPlaneDrag);
+document.addEventListener('pointercancel', endPlaneDrag);
+document.addEventListener('click', (e) => {
+  if (Date.now() - plane.endedAt < 300 && e.target.closest && e.target.closest('.plane')) { e.stopPropagation(); e.preventDefault(); plane.endedAt = 0; }
+}, true);
+
+/* ---------- เลนส์แก้วบนแถบเมนู ----------
+   ตำแหน่งเลนส์เก็บไว้นอก DOM (render() สร้าง DOM ใหม่ทุกครั้ง) เลนส์จึงเลื่อนต่อจากจุดเดิมเสมอ ไม่หายแล้วโผล่ใหม่
+   ขยับด้วยสปริงจริง (x = ตำแหน่ง, w = ความกว้าง) ยืดตามความเร็ว · ลากได้โดยจับที่เมนูที่เลือกอยู่ */
+const lens = { v: false, x: null, w: 0, vx: 0, vw: 0, tx: 0, tw: 0, raf: 0, t: 0, drag: null, endedAt: 0 };
+const lensStill = window.matchMedia('(prefers-reduced-motion: reduce)');
+const lensPos = (el) => (lens.v ? el.offsetTop : el.offsetLeft);
+const lensSize = (el) => (lens.v ? el.offsetHeight : el.offsetWidth);
+const lensPoint = (e) => (lens.v ? e.clientY : e.clientX);
+function lensPaint(nav){
+  const speed = Math.min(1, Math.abs(lens.vx) / 1600);
+  const lift = lens.drag && lens.drag.on ? 0.05 : 0;
+  const s = nav.style;
+  s.setProperty('--lx', lens.x.toFixed(2) + 'px');
+  s.setProperty('--lw', lens.w.toFixed(2) + 'px');
+  s.setProperty('--sx', (1 + speed * 0.12 + lift).toFixed(4));
+  s.setProperty('--sy', (1 - speed * 0.1 + lift).toFixed(4));
+  s.setProperty('--ch', (speed * 2.4).toFixed(2));
+  nav.classList.toggle('moving', speed > 0.04);
+  nav.classList.toggle('drag', !!(lens.drag && lens.drag.on));
+}
+function lensFrame(now){
+  lens.raf = 0;
+  const nav = document.querySelector('.lens-nav.on');
+  if (!nav) return;
+  let dt = Math.min(0.064, Math.max(0.001, (now - lens.t) / 1000));
+  lens.t = now;
+  const k = lens.drag && lens.drag.on ? 900 : 260; // ระหว่างลากให้ตามนิ้วไวกว่า
+  const c = lens.drag && lens.drag.on ? 52 : 23;
+  for (; dt > 0; dt -= 0.004) {
+    const h = Math.min(dt, 0.004);
+    lens.vx += (k * (lens.tx - lens.x) - c * lens.vx) * h; lens.x += lens.vx * h;
+    lens.vw += (k * (lens.tw - lens.w) - c * lens.vw) * h; lens.w += lens.vw * h;
+  }
+  const rest = Math.abs(lens.tx - lens.x) < 0.1 && Math.abs(lens.vx) < 4 && Math.abs(lens.tw - lens.w) < 0.1 && Math.abs(lens.vw) < 4;
+  if (rest) { lens.x = lens.tx; lens.w = lens.tw; lens.vx = lens.vw = 0; }
+  lensPaint(nav);
+  if (!rest || lens.drag) lensRun();
+}
+function lensRun(){
+  if (lens.raf) return;
+  lens.raf = requestAnimationFrame(lensFrame);
+}
+function placeLens(jump){
+  const nav = document.querySelector('.lens-nav');
+  if (!nav) { lens.x = null; lens.drag = null; return; }
+  const v = nav.classList.contains('v');
+  if (v !== lens.v) { lens.v = v; lens.x = null; lens.drag = null; } // สลับแบบแถบ แกนเปลี่ยน เริ่มวางใหม่
+  const cur = nav.querySelector('.lens-tab[aria-current]');
+  if (!cur || !cur.offsetWidth) { nav.classList.remove('on'); lens.x = null; return; } // มือถือ: หน้าที่ปุ่มถูกซ่อน
+  nav.style.setProperty('--nw', lensSize(nav.querySelector('.lens-hit')) + 'px');
+  nav.classList.add('on');
+  if (!(lens.drag && lens.drag.on)) { lens.tx = lensPos(cur); lens.tw = lensSize(cur); }
+  if (lens.x === null || jump === true || lensStill.matches) { lens.x = lens.tx; lens.w = lens.tw; lens.vx = lens.vw = 0; }
+  lensPaint(nav);
+  if (lens.x !== lens.tx || lens.w !== lens.tw || lens.drag) { if (!lens.raf) lens.t = performance.now(); lensRun(); }
+}
+// ย่อ/ขยายหน้าต่างข้ามขนาด: เปลี่ยนเฉพาะแถบเมนู ไม่ render ทั้งหน้า (กันข้อความที่พิมพ์ค้างหาย)
+window.addEventListener('resize', () => {
+  const bar = document.querySelector('.topbar');
+  if (bar && bar.dataset.nav !== navNow()) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = renderTopbar();
+    bar.replaceWith(tpl.content.querySelector('.topbar'));
+    syncNav();
+  }
+  placeLens(true);
+});
+function syncNav(){
+  const bar = document.querySelector('.topbar');
+  if (bar) document.documentElement.dataset.nav = bar.dataset.nav; else delete document.documentElement.dataset.nav;
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeLens(true));
+const lensVisibleTabs = () => [...document.querySelectorAll('.lens-tab')].filter((t) => t.offsetWidth);
+function lensNearest(x){
+  return lensVisibleTabs().reduce((best, t) => (!best || Math.abs(lensPos(t) + lensSize(t) / 2 - x) < Math.abs(lensPos(best) + lensSize(best) / 2 - x) ? t : best), null);
+}
+document.addEventListener('pointerdown', (e) => {
+  const cur = e.target.closest && e.target.closest('.lens-tab[aria-current]');
+  if (!cur || !e.isPrimary || e.button !== 0 || lens.x === null) return;
+  lens.drag = { id: e.pointerId, x: lensPoint(e), base: lens.x, w: lens.w, on: false };
+});
+document.addEventListener('pointermove', (e) => {
+  const d = lens.drag;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = lensPoint(e) - d.x;
+  if (!d.on) {
+    if (Math.abs(dx) < 5) return;
+    d.on = true;
+  }
+  const tabs = lensVisibleTabs();
+  if (!tabs.length) return;
+  const near = lensNearest(d.base + d.w / 2 + dx);
+  lens.tw = lensSize(near);
+  const last = tabs[tabs.length - 1];
+  const max = lensPos(last) + lensSize(last) - lens.tw;
+  let x = d.base + d.w / 2 + dx - lens.tw / 2;
+  if (x < 0) x *= 0.25; else if (x > max) x = max + (x - max) * 0.25; // ดึงเกินขอบแล้วหนืด
+  lens.tx = x;
+  if (!lens.raf) lens.t = performance.now();
+  lensRun();
+});
+function endLensDrag(e){
+  const d = lens.drag;
+  if (!d || e.pointerId !== d.id) return;
+  lens.drag = null;
+  if (!d.on) return;
+  lens.endedAt = Date.now();
+  const to = e.type === 'pointercancel' ? null : lensNearest(lens.tx + lens.tw / 2 + Math.max(-60, Math.min(60, lens.vx * 0.06)));
+  placeLens(); // ตั้งเป้ากลับที่เมนูเดิมก่อน ถ้าเปลี่ยนหน้า render() จะตั้งเป้าใหม่ให้เอง
+  if (to && !to.hasAttribute('aria-current')) { lens.endedAt = 0; to.click(); lens.endedAt = Date.now(); }
+}
+document.addEventListener('pointerup', endLensDrag);
+document.addEventListener('pointercancel', endLensDrag);
+// กัน click ที่เบราว์เซอร์ยิงตามหลังลากเสร็จ
+document.addEventListener('click', (e) => {
+  if (Date.now() - lens.endedAt < 300 && e.target.closest && e.target.closest('.lens-nav')) { e.stopPropagation(); e.preventDefault(); lens.endedAt = 0; }
+}, true);
+
 // ตัวเลขระดับเสียงลอยตามนิ้วระหว่างลาก
 document.addEventListener('pointerdown', (e) => { const v = e.target.closest && e.target.closest('.vol'); if (v) v.classList.add('dragging'); });
 ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => document.querySelectorAll('.vol.dragging').forEach((v) => v.classList.remove('dragging'))));
@@ -6570,7 +7018,9 @@ document.addEventListener('click', (e) => {
 
 function render(){
   renderView();
+  syncNav();
   placeSegments();
+  placeLens();
 }
 function renderView(){
   const app = document.getElementById('app');
@@ -7531,6 +7981,21 @@ document.getElementById('app').addEventListener('click', (e) => {
       state.filters = { status: 'all', blocked: 'all', dateRange: 'all', dateFrom: '', dateTo: '' };
       state.page = 1;
       render(); break;
+
+    case 'set-nav-layout': {
+      localStorage.setItem(NAV_LAYOUT_KEY, el.dataset.navLayout);
+      const scroll = el.closest('.user-dropdown').scrollTop;
+      render();
+      const menu = document.querySelector('.user-dropdown');
+      if (menu) menu.scrollTop = scroll;
+      const btn = document.querySelector('.nav-pick [aria-checked="true"]');
+      if (btn) btn.focus({ preventScroll: true });
+      break;
+    }
+
+    case 'toggle-airplane':
+      setAirplane(!getAirplane());
+      break;
 
     case 'toggle-day-night': {
       const mode = getThemeMode() === 'dark' ? 'light' : 'dark';

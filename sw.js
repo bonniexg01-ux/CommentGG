@@ -10,8 +10,8 @@ self.addEventListener('push', (event) => {
   try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data ? event.data.text() : '' }; }
   event.waitUntil(self.registration.showNotification(data.title || '⚠️ ประกาศสำคัญ', {
     body: data.body || '',
-    icon: data.icon || '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: data.icon || '/icons/icon-192.png?v=2',
+    badge: '/icons/icon-192.png?v=2',
     tag: data.tag || undefined,
     requireInteraction: true,
     data: { postId: data.postId || null },
