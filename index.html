@@ -769,6 +769,7 @@
   #tlFrom, #tlTo{flex:1;}
   .tl-swap{border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:5px 8px; cursor:pointer; color:var(--text);}
   .tl-msgs{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:2px;}
+  .tl-msgs > *{flex-shrink:0;} /* ไม่งั้นพอมีหลายรายการ การ์ดจะโดนบีบจนไม่เห็นข้อความ */
   .tl-pair{border:1px solid var(--border); border-radius:10px; overflow:hidden;}
   .tl-src{padding:7px 9px; color:var(--text-dim); white-space:pre-wrap; word-break:break-word;}
   .tl-dst{padding:7px 9px; background:var(--hover-bg); white-space:pre-wrap; word-break:break-word; font-weight:500;}
@@ -2752,6 +2753,7 @@ async function tlSend(){
 
 async function tlSearchHistory(){
   const h = TL.hist;
+  const seq = h.seq = (h.seq || 0) + 1; // เปลี่ยนตัวกรองระหว่างโหลด: ใช้เฉพาะผลค้นล่าสุด
   h.loading = true; h.error = ''; tlRender();
   let url = `${SUPABASE_URL}/rest/v1/translation_history?select=*&order=created_at.desc&limit=30`;
   if (h.q.trim()) url += `&or=${encodeURIComponent(`(source_text.ilike.${pgLike(h.q)},translated_text.ilike.${pgLike(h.q)})`)}`;
@@ -2760,17 +2762,20 @@ async function tlSearchHistory(){
     await ensureFreshSession();
     const res = await fetch(url, { headers: sbAuthHeaders() });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    h.rows = await res.json();
-  } catch (err) { h.error = 'ค้นประวัติไม่สำเร็จ (' + err.message + ')'; h.rows = null; }
+    const got = await res.json();
+    if (seq !== h.seq) return;
+    h.rows = got;
+  } catch (err) { if (seq !== h.seq) return; h.error = 'ค้นประวัติไม่สำเร็จ (' + err.message + ')'; h.rows = null; }
   h.loading = false; tlRender();
 }
 
 async function tlSearchReplies(){
   const r0 = TL.replies;
+  const seq = r0.seq = (r0.seq || 0) + 1; // เปลี่ยนตัวกรองระหว่างโหลด: ใช้เฉพาะผลค้นล่าสุด
   let pageIds = PAGES.map((p) => p.id);
   if (r0.pageId) pageIds = [r0.pageId];
   if (r0.lang) pageIds = pageIds.filter((id) => (pageById(id) || {}).replyLang === r0.lang);
-  if (!pageIds.length) { r0.rows = []; tlRender(); return; }
+  if (!pageIds.length) { r0.rows = []; r0.loading = false; r0.error = ''; tlRender(); return; }
   r0.loading = true; r0.error = ''; tlRender();
   let url = `${SUPABASE_URL}/rest/v1/feed_items?select=id,page_id,message,admin_reply,admin_reply_by,replied_at&admin_reply=not.is.null&page_id=in.(${pageIds.join(',')})&order=replied_at.desc.nullslast&limit=30`;
   if (r0.q.trim()) url += `&or=${encodeURIComponent(`(admin_reply.ilike.${pgLike(r0.q)},message.ilike.${pgLike(r0.q)})`)}`;
@@ -2778,8 +2783,10 @@ async function tlSearchReplies(){
     await ensureFreshSession();
     const res = await fetch(url, { headers: sbAuthHeaders() });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    r0.rows = (await res.json()).filter((r) => r.admin_reply && r.admin_reply.trim());
-  } catch (err) { r0.error = 'ค้นคำตอบเก่าไม่สำเร็จ (' + err.message + ')'; r0.rows = null; }
+    const got = (await res.json()).filter((r) => r.admin_reply && r.admin_reply.trim());
+    if (seq !== r0.seq) return;
+    r0.rows = got;
+  } catch (err) { if (seq !== r0.seq) return; r0.error = 'ค้นคำตอบเก่าไม่สำเร็จ (' + err.message + ')'; r0.rows = null; }
   r0.loading = false; tlRender();
 }
 
@@ -3261,7 +3268,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 15:57';
+const APP_VERSION = '29/12 16:44';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
