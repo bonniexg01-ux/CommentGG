@@ -993,7 +993,7 @@
   @media (max-width:640px){ .tl-compare{grid-template-columns:1fr;} #tlWidget{left:10px; bottom:10px;} }
   /* ================================================================
      ธีม "กลาสมอร์ฟ" (glass) — การ์ดกระจกฝ้าบนพื้นไล่สี (เพิ่มเมื่อ 29/12/2026)
-     ทุกกฎอยู่ใต้ html[data-theme="glass"] ทั้งหมด ธีมเดิมไม่ถูกแตะ
+     กฎโครงสร้างใช้ html[data-theme^="glass"] ร่วมกับธีม glassDusk ส่วนสี/พื้นหลังแยกกัน ธีมเดิมไม่ถูกแตะ
 
      ข้อควรระวัง: ห้ามใส่ backdrop-filter/transform ตรงๆ ที่ .content-card หรือ .topbar — ป๊อบอัพ
      (position:fixed) ถูก render อยู่ข้างใน จะเพี้ยนตำแหน่งทันที จึงวาดแผ่นกระจกไว้ที่ ::before แทน
@@ -1030,8 +1030,8 @@
     --tag-urgent-soft:rgba(255,200,95,.24); --tag-urgent-text:#FFDD97;
     color-scheme:dark;
   }
-  html[data-theme="glass"] body{ background-image:none; }
-  html[data-theme="glass"] body::before{
+  html[data-theme^="glass"] body{ background-image:none; }
+  html[data-theme^="glass"] body::before{
     content:''; position:fixed; inset:0; z-index:-3; pointer-events:none;
     background:
       radial-gradient(46vw 46vw at 6% 4%, rgba(150,184,255,.75), transparent 70%),
@@ -1047,74 +1047,74 @@
       radial-gradient(46vw 46vw at 0% 90%, rgba(98,88,156,.55), transparent 70%),
       linear-gradient(160deg,#53669A 0%,#43537A 50%,#4B4A72 100%);
   }
-  html[data-theme="glass"] body:not(.needs-clockin) .wake-cat{ z-index:-2; }
+  html[data-theme^="glass"] body:not(.needs-clockin) .wake-cat{ z-index:-2; }
 
   /* แผ่นกระจกหลัก */
-  html[data-theme="glass"] .topbar{ background:none; color:var(--text); position:relative; }
-  html[data-theme="glass"] .content-card{ background:none; border-color:transparent; box-shadow:none; position:relative; }
-  html[data-theme="glass"] .topbar::before, html[data-theme="glass"] .content-card::before{
+  html[data-theme^="glass"] .topbar{ background:none; color:var(--text); position:relative; }
+  html[data-theme^="glass"] .content-card{ background:none; border-color:transparent; box-shadow:none; position:relative; }
+  html[data-theme^="glass"] .topbar::before, html[data-theme^="glass"] .content-card::before{
     content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit;
     background:var(--glass-card); border:1px solid var(--glass-line); box-shadow:var(--glass-shadow);
     -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
   }
-  html[data-theme="glass"] .topbar::before{ border-width:0 0 1px; }
+  html[data-theme^="glass"] .topbar::before{ border-width:0 0 1px; }
 
   /* เมนู/ป๊อบอัพ ทึบกว่าการ์ดหลัก — ลอยทับเนื้อหา ต้องอ่านออกเสมอ */
-  html[data-theme="glass"] :is(.user-dropdown,.sound-dropdown,.filters-panel,.presence-panel,.tl-panel,.post-panel,.modal-card){
+  html[data-theme^="glass"] :is(.user-dropdown,.sound-dropdown,.filters-panel,.presence-panel,.tl-panel,.post-panel,.modal-card){
     background:var(--glass-solid); border:1px solid var(--glass-line); box-shadow:0 20px 54px rgba(18,26,50,.32);
   }
-  html[data-theme="glass"] .modal-backdrop{ background:rgba(28,38,70,.42); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); }
-  html[data-theme="glass"] .presence-dot{ border-color:var(--glass-solid); }
+  html[data-theme^="glass"] .modal-backdrop{ background:rgba(28,38,70,.42); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); }
+  html[data-theme^="glass"] .presence-dot{ border-color:var(--glass-solid); }
   html[data-theme="glass"] select option{ background:#fff; color:#1E2A44; }
   html[data-theme="glass"][data-mode="dark"] select option{ background:#38476C; color:#F6F8FD; }
-  html[data-theme="glass"] ::placeholder{ color:var(--text-faint); opacity:1; }
+  html[data-theme^="glass"] ::placeholder{ color:var(--text-faint); opacity:1; }
 
   /* แถบบน + ปุ่ม */
-  html[data-theme="glass"] .topbar-brand .mark{ background:rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(30,42,80,.18); }
-  html[data-theme="glass"] :is(.topbar-icon-btn,.topbar-user){
+  html[data-theme^="glass"] .topbar-brand .mark{ background:rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(30,42,80,.18); }
+  html[data-theme^="glass"] :is(.topbar-icon-btn,.topbar-user){
     background:var(--surface); color:var(--text); border:1px solid var(--glass-line); border-radius:12px; transition:background-color .15s ease, transform .15s ease;
   }
-  html[data-theme="glass"] :is(.topbar-icon-btn,.topbar-user):hover{ filter:none; background:var(--hover-bg); transform:translateY(-1px); }
-  html[data-theme="glass"] :is(.btn,.icon-btn,.search-box,.modal-close){ border-radius:10px; transition:background-color .15s ease, border-color .15s ease; }
-  html[data-theme="glass"] :is(.btn.ghost-green,.icon-btn.active-like){ border-color:var(--border); }
-  html[data-theme="glass"] .btn.primary:not(:disabled), html[data-theme="glass"] :is(.tl-fab,.tl-tabs button.on){
+  html[data-theme^="glass"] :is(.topbar-icon-btn,.topbar-user):hover{ filter:none; background:var(--hover-bg); transform:translateY(-1px); }
+  html[data-theme^="glass"] :is(.btn,.icon-btn,.search-box,.modal-close){ border-radius:10px; transition:background-color .15s ease, border-color .15s ease; }
+  html[data-theme^="glass"] :is(.btn.ghost-green,.icon-btn.active-like){ border-color:var(--border); }
+  html[data-theme^="glass"] .btn.primary:not(:disabled), html[data-theme^="glass"] :is(.tl-fab,.tl-tabs button.on){
     background:var(--glass-accent); border-color:transparent; color:#fff; box-shadow:0 5px 16px rgba(188,74,44,.32);
   }
-  html[data-theme="glass"] .btn.primary:not(:disabled):hover, html[data-theme="glass"] .tl-fab:hover{ filter:brightness(1.07); }
-  html[data-theme="glass"] .btn.primary:disabled{ background:var(--neutral-soft); border-color:transparent; color:var(--text-faint); }
-  html[data-theme="glass"] .chip-pending-count{ background:#C23440; color:#fff; }
-  html[data-theme="glass"] :is(button,a,input,textarea,select):focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
-  html[data-theme="glass"] :is(.form-row input,.composer textarea,.reply-edit-box,.filters-panel select,.filters-panel input):focus{ border-color:var(--glass-accent-line); }
+  html[data-theme^="glass"] .btn.primary:not(:disabled):hover, html[data-theme^="glass"] .tl-fab:hover{ filter:brightness(1.07); }
+  html[data-theme^="glass"] .btn.primary:disabled{ background:var(--neutral-soft); border-color:transparent; color:var(--text-faint); }
+  html[data-theme^="glass"] .chip-pending-count{ background:#C23440; color:#fff; }
+  html[data-theme^="glass"] :is(button,a,input,textarea,select):focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
+  html[data-theme^="glass"] :is(.form-row input,.composer textarea,.reply-edit-box,.filters-panel select,.filters-panel input):focus{ border-color:var(--glass-accent-line); }
 
-  html[data-theme="glass"] :is(.form-row textarea,.form-row select,.analytics-filters input[type=date]){
+  html[data-theme^="glass"] :is(.form-row textarea,.form-row select,.analytics-filters input[type=date]){
     background:var(--surface); color:var(--text); border:1.5px solid var(--border); border-radius:9px; padding:7px 10px; font-family:inherit;
   }
 
   /* ชิปเพจ แท็บ แถวคอมเมนต์ */
-  html[data-theme="glass"] .page-chip.active{ box-shadow:0 5px 16px rgba(30,42,80,.24); }
-  html[data-theme="glass"] .page-chip.active .chip-pending-count{ background:rgba(0,0,0,.3); }
-  html[data-theme="glass"] :is(.toprow-tab,.subnav-item,.modal-tab).active{ border-color:var(--glass-accent-line); }
-  html[data-theme="glass"] .toprow-tab.active .n{ color:var(--green-text); }
-  html[data-theme="glass"] :is(.pp-tile,.page-card).active{ border-color:var(--glass-accent-line); box-shadow:0 0 0 2px var(--glass-accent-line); }
-  html[data-theme="glass"] :is(.pp-tile,.page-card).all, html[data-theme="glass"] .page-card.all-card{ background:var(--glass-accent); }
-  html[data-theme="glass"] .row{ border-radius:14px; padding-left:12px; padding-right:12px; }
-  html[data-theme="glass"] .expand-panel{ border-radius:16px; }
-  html[data-theme="glass"] :is(.ai-banner,.composer-alert){ border-color:var(--border); }
-  html[data-theme="glass"] .page-post-card{ border-radius:18px !important; transition:transform .15s ease, box-shadow .15s ease; }
-  html[data-theme="glass"] .page-post-card:hover{ transform:translateY(-3px); box-shadow:var(--glass-shadow); }
+  html[data-theme^="glass"] .page-chip.active{ box-shadow:0 5px 16px rgba(30,42,80,.24); }
+  html[data-theme^="glass"] .page-chip.active .chip-pending-count{ background:rgba(0,0,0,.3); }
+  html[data-theme^="glass"] :is(.toprow-tab,.subnav-item,.modal-tab).active{ border-color:var(--glass-accent-line); }
+  html[data-theme^="glass"] .toprow-tab.active .n{ color:var(--green-text); }
+  html[data-theme^="glass"] :is(.pp-tile,.page-card).active{ border-color:var(--glass-accent-line); box-shadow:0 0 0 2px var(--glass-accent-line); }
+  html[data-theme^="glass"] :is(.pp-tile,.page-card).all, html[data-theme^="glass"] .page-card.all-card{ background:var(--glass-accent); }
+  html[data-theme^="glass"] .row{ border-radius:14px; padding-left:12px; padding-right:12px; }
+  html[data-theme^="glass"] .expand-panel{ border-radius:16px; }
+  html[data-theme^="glass"] :is(.ai-banner,.composer-alert){ border-color:var(--border); }
+  html[data-theme^="glass"] .page-post-card{ border-radius:18px !important; transition:transform .15s ease, box-shadow .15s ease; }
+  html[data-theme^="glass"] .page-post-card:hover{ transform:translateY(-3px); box-shadow:var(--glass-shadow); }
 
   /* หน้าล็อกอิน */
-  html[data-theme="glass"] .login-wrap{ background:none; }
-  html[data-theme="glass"] .login-stars{ display:none; }
-  html[data-theme="glass"] .login-card{
+  html[data-theme^="glass"] .login-wrap{ background:none; }
+  html[data-theme^="glass"] .login-stars{ display:none; }
+  html[data-theme^="glass"] .login-card{
     background:var(--glass-card); border:1px solid var(--glass-line); box-shadow:0 24px 60px rgba(28,38,70,.26);
     -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
   }
-  html[data-theme="glass"] .login-mark{ background:rgba(255,255,255,.85); box-shadow:0 8px 22px rgba(30,42,80,.18); }
-  html[data-theme="glass"] .login-title{ color:var(--text); }
-  html[data-theme="glass"] .login-input{ background:var(--surface); border:1px solid var(--glass-line); box-shadow:none; }
-  html[data-theme="glass"] .login-input:focus{ box-shadow:0 0 0 2px var(--glass-accent-line); }
-  html[data-theme="glass"] .login-btn{ background:var(--glass-accent); box-shadow:0 12px 26px rgba(188,74,44,.34); }
+  html[data-theme^="glass"] .login-mark{ background:rgba(255,255,255,.85); box-shadow:0 8px 22px rgba(30,42,80,.18); }
+  html[data-theme^="glass"] .login-title{ color:var(--text); }
+  html[data-theme^="glass"] .login-input{ background:var(--surface); border:1px solid var(--glass-line); box-shadow:none; }
+  html[data-theme^="glass"] .login-input:focus{ box-shadow:0 0 0 2px var(--glass-accent-line); }
+  html[data-theme^="glass"] .login-btn{ background:var(--glass-accent); box-shadow:0 12px 26px rgba(188,74,44,.34); }
 
   /* การ์ดสรุปตัวเลขด้านบน (มีเฉพาะธีม glass — ดู renderGlassStats) */
   .glass-stats{ display:grid; grid-template-columns:repeat(4,1fr) 1.15fr; gap:14px; margin-bottom:18px; }
@@ -1139,6 +1139,80 @@
     .gs-card.ring{ display:none; }
     .gs-label{ font-size:10.5px; } .gs-num{ font-size:20px; } .gs-num small{ display:none; }
   }
+  /* ================================================================
+     ธีม "กลาสพลบค่ำ" (glassDusk) — กระจกใสบนท้องฟ้าพลบค่ำ ตัวหนังสือขาว (เพิ่มเมื่อ 29/12/2026)
+     ใช้กฎร่วมกับธีม glass ผ่าน html[data-theme^="glass"] ด้านบน ตรงนี้มีเฉพาะสี/พื้นหลัง/การ์ดตัวเลข
+     สองโหมดเป็นโทนเข้มทั้งคู่: สว่าง = ฟ้าพลบค่ำมีแสงชมพู, มืด = กลางคืน
+  ================================================================ */
+  html[data-theme="glassDusk"]{
+    --navy:#5B6FE0; --navy-2:#4C5FCB; --bg:#2B4A86;
+    --surface:rgba(255,255,255,.13); --glass-solid:rgba(38,58,112,.97);
+    --glass-card:linear-gradient(150deg,rgba(62,92,160,.56),rgba(34,54,112,.66)); --glass-line:rgba(255,255,255,.27);
+    --glass-shadow:0 8px 32px rgba(20,28,90,.34), inset 0 1px 0 rgba(255,255,255,.32);
+    --glass-accent:linear-gradient(135deg,#5B74EE,#6A5AE0); --glass-accent-line:#A9BEFF;
+    --border:rgba(255,255,255,.2);
+    --text:#FFFFFF; --text-dim:#DEE7F8; --text-faint:#C3D0EA;
+    --green:#A9BEFF; --green-soft:rgba(126,166,255,.26); --green-text:#D6E1FF;
+    --red:#FFB0C4; --red-soft:rgba(255,120,160,.24); --red-text:#FFD0DC;
+    --blue-soft:rgba(167,243,208,.2); --blue-text:#C4F7E0;
+    --peach-blue:#7EA6FF; --peach-cream:rgba(255,255,255,.09);
+    --hover-bg:rgba(255,255,255,.12); --neutral-soft:rgba(255,255,255,.17); --neutral-text:#E2E8F0;
+    --reply-soft:rgba(167,139,250,.24); --reply-text:#F1EDFF;
+    --tag-urgent-soft:rgba(255,205,112,.25); --tag-urgent-text:#FFE0A3;
+    color-scheme:dark;
+  }
+  html[data-theme="glassDusk"][data-mode="dark"]{
+    --bg:#101B3C; --glass-solid:rgba(24,36,76,.97);
+    --glass-card:linear-gradient(150deg,rgba(44,64,122,.56),rgba(20,32,74,.68)); --glass-line:rgba(255,255,255,.2);
+    --glass-shadow:0 8px 32px rgba(4,8,30,.46), inset 0 1px 0 rgba(255,255,255,.22);
+    --surface:rgba(255,255,255,.1); --border:rgba(255,255,255,.16);
+  }
+  html[data-theme="glassDusk"] body::before{
+    background:
+      radial-gradient(60vw 26vh at 14% 64%, rgba(255,186,160,.62), transparent 72%),
+      radial-gradient(56vw 24vh at 62% 72%, rgba(214,150,196,.5), transparent 72%),
+      radial-gradient(50vw 44vh at 22% 8%, rgba(132,184,250,.6), transparent 72%),
+      linear-gradient(180deg,#2A62B4 0%,#4A7AC4 30%,#8C8CC4 58%,#7D6EA8 72%,#2F4482 88%,#1B2E63 100%);
+  }
+  html[data-theme="glassDusk"][data-mode="dark"] body::before{
+    background:
+      radial-gradient(60vw 24vh at 16% 74%, rgba(150,110,180,.4), transparent 72%),
+      radial-gradient(50vw 44vh at 78% 6%, rgba(66,104,190,.5), transparent 72%),
+      linear-gradient(180deg,#12234F 0%,#1D3266 42%,#372F63 72%,#131E42 100%);
+  }
+  /* แนวเขาไกลๆ ด้านล่างจอ */
+  html[data-theme="glassDusk"] body::after{
+    content:''; position:fixed; left:0; right:0; bottom:0; height:26vh; z-index:-3; pointer-events:none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L110 84 L210 112 L340 58 L450 98 L570 74 L700 116 L830 50 L940 92 L1060 40 L1200 88 V200 H0Z' fill='%23283C78' fill-opacity='.55'/%3E%3Cpath d='M0 158 L150 124 L290 150 L430 112 L600 154 L760 120 L900 146 L1050 98 L1200 136 V200 H0Z' fill='%23142450' fill-opacity='.8'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  }
+  html[data-theme="glassDusk"] .topbar::before, html[data-theme="glassDusk"] .content-card::before{
+    -webkit-backdrop-filter:blur(20px) saturate(1.2); backdrop-filter:blur(20px) saturate(1.2);
+  }
+  html[data-theme="glassDusk"] select option{ background:#26386F; color:#fff; }
+  html[data-theme="glassDusk"] .btn.primary:not(:disabled), html[data-theme="glassDusk"] :is(.tl-fab,.tl-tabs button.on){
+    border:1px solid rgba(255,255,255,.3); box-shadow:0 6px 18px rgba(60,70,190,.42), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  html[data-theme="glassDusk"] .login-btn{ box-shadow:0 12px 26px rgba(60,70,190,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+  html[data-theme="glassDusk"] input:is([type=checkbox],[type=radio]){
+    -webkit-appearance:none; appearance:none; width:16px !important; height:16px !important; flex:none; margin:0; cursor:pointer; vertical-align:middle;
+    background:rgba(255,255,255,.12) center / 12px 12px no-repeat; border:1.5px solid rgba(255,255,255,.6) !important; border-radius:5px;
+  }
+  html[data-theme="glassDusk"] input[type=radio]{ border-radius:50%; }
+  html[data-theme="glassDusk"] input[type=checkbox]:checked{
+    background-color:#6A7FF0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3 5 8.8 9.6 3.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  html[data-theme="glassDusk"] input[type=radio]:checked{ background:radial-gradient(circle,#fff 0 3px,#6A7FF0 3.5px); }
+  html[data-theme="glassDusk"] .btn.danger{ border-color:rgba(255,150,180,.45); }
+  /* การ์ดตัวเลข: กระจกใสเหมือนกันทุกใบ + กราฟเล็กจากข้อมูลวันนี้ */
+  html[data-theme="glassDusk"] .gs-card{
+    position:relative; background:var(--glass-card); color:var(--text); border-color:var(--glass-line);
+    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  }
+  html[data-theme="glassDusk"] .gs-label{ color:var(--text-dim); }
+  html[data-theme="glassDusk"] .gs-ring{ background:conic-gradient(#7EA6FF 0, #A78BFA calc(var(--p) * 1%), rgba(255,255,255,.2) 0); }
+  .gs-spark{ display:block; width:100%; height:34px; margin-top:6px; overflow:visible; }
+  @media (max-width:760px){ .gs-spark{ display:none; } }
   .theme-swatch{ gap:8px; font-size:12.5px; font-weight:600; color:var(--text-dim); }
 </style>
 </head>
@@ -1276,6 +1350,7 @@ const THEMES = {
   peachHazelnut: { label: 'พีชเฮเซลนัท (ธีมเดิม)', swatch: ['#7C5549', '#DDA4B4', '#78A5CE'] },
   kuromiLavender: { label: 'ลาเวนเดอร์คุโรมิ', swatch: ['#CFBCF6', '#FAFAB4', '#5F4B6F'] },
   glass: { label: 'กลาส (กระจกใส)', swatch: ['#53669A', '#D9653A', '#FFCDAA'] },
+  glassDusk: { label: 'กลาสพลบค่ำ (ฟ้า-ม่วง)', swatch: ['#2A62B4', '#A78BFA', '#FF9BD6'] },
 };
 function getThemeMode(){
   const v = localStorage.getItem(THEME_MODE_KEY);
@@ -1972,7 +2047,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 12:04';
+const APP_VERSION = '29/12 12:41';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -3859,26 +3934,41 @@ function hexToRgbTriplet(hex){
 ============================================================ */
 // การ์ดสรุปตัวเลขเหนือ Inbox — โชว์เฉพาะธีม "glass" (ธีมเดิมหน้าตาเหมือนเดิมทุกอย่าง) นับตามเพจที่กรองอยู่
 // หน่วยความจำมี Archive/Bin แค่ 1000 แถวล่าสุด ถ้าวันไหนเกินนั้นตัวเลข "วันนี้" จะขึ้น + ต่อท้ายว่ามากกว่านี้
+// กราฟเล็กในการ์ดตัวเลข (ธีม glassDusk) — จำนวนรายการวันนี้แยกเป็น 8 ช่วง ช่วงละ 3 ชม. ตามเวลาไทย
+function glassSpark(isoList, kind){
+  const n = Array(8).fill(0);
+  isoList.forEach((iso) => { n[Math.floor(((new Date(iso).getUTCHours() + 7) % 24) / 3)]++; });
+  const nowSlot = Math.floor(((new Date().getUTCHours() + 7) % 24) / 3); // เส้นหยุดที่ช่วงปัจจุบัน ไม่ลากไปเวลาที่ยังมาไม่ถึง
+  const max = Math.max(1, ...n);
+  const y = (v) => 32 - v / max * 28;
+  const body = kind === 'bars'
+    ? n.map((v, i) => `<rect x="${i * 15 + 1}" y="${y(v)}" width="11" height="${33 - y(v)}" rx="2" fill="#8FB0FF"/>`).join('')
+    : `<path d="M${n.slice(0, nowSlot + 1).map((v, i) => `${i * 17} ${y(v)}`).join(' L')}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  return `<svg class="gs-spark" viewBox="0 0 119 34" preserveAspectRatio="none" aria-hidden="true">${body}</svg>`;
+}
+
 function renderGlassStats(){
-  if (getThemeName() !== 'glass') return '';
+  if (!getThemeName().startsWith('glass')) return '';
+  const dusk = getThemeName() === 'glassDusk';
   const today = todayThaiStr();
   const isToday = (iso) => !!iso && toThaiDateStr(iso) === today;
   const items = itemsByTypeAndPage('comment');
   const pending = items.filter((i) => i.folder === 'inbox' && i.status === 'pending' && !i.blocked).length;
   const inToday = items.filter((i) => isToday(i.createdAt));
-  const repliedToday = items.filter((i) => isToday(i.repliedAt)).length;
+  const repliedItems = items.filter((i) => isToday(i.repliedAt));
+  const repliedToday = repliedItems.length;
   // อัตราการตอบ: ไม่นับคอมเมนต์ร่วมกิจกรรมที่ระบบเก็บให้เอง (ไม่ต้องตอบอยู่แล้ว) และรายการที่ซ่อน/ลบ/บล็อก
   const needReply = inToday.filter((i) => !i.autoArchiveReason && i.folder !== 'bin' && i.status !== 'spam_hidden' && !i.blocked);
   const done = needReply.filter((i) => i.status === 'replied').length;
   const pct = needReply.length ? Math.round(done / needReply.length * 100) : 0;
   const archived = [...RAW_ITEMS.values()].filter((r) => r.folder !== 'inbox');
   const more = archived.length >= FEED_PAGE_SIZE && archived.every((r) => isToday(r.created_at)) ? '+' : '';
-  const card = (cls, label, num, unit, attrs = '') => `<div class="gs-card ${cls}" ${attrs}><div class="gs-label">${label}</div><div class="gs-num">${num}<small>${unit}</small></div></div>`;
+  const card = (cls, label, num, unit, attrs = '', extra = '') => `<div class="gs-card ${cls}" ${attrs}><div class="gs-label">${label}</div><div class="gs-num">${num}<small>${unit}</small></div>${dusk ? extra : ''}</div>`;
   return `
     <div class="glass-stats">
       ${card('c1', 'ต้องตอบกลับ', pending, 'รายการ')}
-      ${card('c2', 'เข้าวันนี้', inToday.length + more, 'รายการ')}
-      ${card('c3', 'ตอบแล้ววันนี้', repliedToday + more, 'รายการ')}
+      ${card('c2', 'เข้าวันนี้', inToday.length + more, 'รายการ', '', glassSpark(inToday.map((i) => i.createdAt), 'bars'))}
+      ${card('c3', 'ตอบแล้ววันนี้', repliedToday + more, 'รายการ', '', glassSpark(repliedItems.map((i) => i.repliedAt), 'line'))}
       ${card('c4', 'โพสต์ใหม่', unseenPagePostsCount(), 'โพสต์', 'data-action="open-page-posts" title="เปิดหน้าโพสต์เพจ"')}
       <div class="gs-card ring">
         <div class="gs-ring" style="--p:${pct}">${needReply.length ? pct + '%' : '–'}</div>
@@ -4589,9 +4679,9 @@ function renderAnalyticsView(data){
 let analyticsDailyChartInstance = null;
 let analyticsCategoryChartInstance = null;
 function drawAnalyticsCharts(data){
-  // ธีม glass โหมดมืด: ตัวหนังสือ/เส้นกราฟต้องสว่างขึ้น ธีมอื่นใช้ค่าเริ่มต้นของ Chart.js เหมือนเดิม
+  // ธีม glassDusk และ glass โหมดมืด: ตัวหนังสือ/เส้นกราฟต้องสว่างขึ้น ธีมอื่นใช้ค่าเริ่มต้นของ Chart.js เหมือนเดิม
   if (window.Chart) {
-    const glassDark = getThemeName() === 'glass' && getThemeMode() === 'dark';
+    const glassDark = getThemeName() === 'glassDusk' || (getThemeName() === 'glass' && getThemeMode() === 'dark');
     Chart.defaults.color = glassDark ? '#D5DDEE' : '#666';
     Chart.defaults.borderColor = glassDark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,0.1)';
   }
