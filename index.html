@@ -2600,10 +2600,12 @@ async function callTranslateApi(text, target, source){
     const res = await fetch('/api/translate', {
       method: 'POST',
       headers: apiAuthHeaders(),
-      body: JSON.stringify({ text, target, source: source || 'auto' }),
+      body: JSON.stringify({ text, target, source: source || 'auto', ...(target === 'th' ? { purpose: 'read' } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
+      if (data.status === 'names_only') return { ok: false, note: true, error: 'ไม่มีข้อความให้แปล' };
+      if (data.status === 'unclear') return { ok: false, note: true, error: 'แปลไม่ได้' };
       return { ok: true, translated: data.translated, detectedSource: data.detectedSource, provider: data.provider || '', missingNumbers: data.missingNumbers || [] };
     }
     serverErr = data.error || serverErr;
@@ -2611,6 +2613,9 @@ async function callTranslateApi(text, target, source){
     serverErr = 'เชื่อมต่อเซิร์ฟเวอร์แปลภาษาไม่สำเร็จ';
   }
   const direct = await translateInBrowser(text, target, source);
+  // ตัวสำรองบางทีส่งข้อความเดิมกลับมา — บอกตรงๆ ว่าแปลไม่ได้ ดีกว่าโชว์เหมือนแปลแล้ว
+  const thai = /[\u0E01-\u0E5B]/;
+  if (direct && target === 'th' && !thai.test(text) && !thai.test(direct.translated)) return { ok: false, note: true, error: 'แปลไม่ได้' };
   if (direct) return { ...direct, provider: 'google-free', missingNumbers: [] };
   return { ok: false, error: serverErr };
 }
@@ -2620,6 +2625,8 @@ async function callTranslateApi(text, target, source){
 // และไม่มีปุ่มไหนส่งข้อความออกไปเอง — แค่คัดลอก/ใส่ลงกล่องตอบ ให้คนตรวจแล้วกดส่งเอง
 const TL_LANGS = ['th','en','id','tl','vi','ms','zh','ja','ko'];
 function escH(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+// ลิงก์/รูปจากภายนอก: ยอมเฉพาะ http(s) กัน javascript: แล้วหนีอักขระก่อนใส่ใน attribute
+function safeUrl(u){ return /^https?:\/\//i.test(String(u || '').trim()) ? escH(String(u).trim()) : ''; }
 function tlLangOptions(selected, withAuto){
   return (withAuto ? [`<option value="auto"${selected === 'auto' ? ' selected' : ''}>ตรวจอัตโนมัติ</option>`] : [])
     .concat(TL_LANGS.map((c) => `<option value="${c}"${selected === c ? ' selected' : ''}>${langLabel(c)}</option>`)).join('');
@@ -2714,9 +2721,9 @@ function tlRender(){
         <select id="tlTo">${tlLangOptions(TL.to, false)}</select>
       </div>
       <div class="tl-row"><select id="tlPage" style="flex:1;">${tlPageOptions(TL.pageId, 'ไม่ระบุเพจ (ประวัติเห็นแค่เรา)')}</select></div>
-      <div class="tl-msgs" id="tlMsgs">${msgs || '<div class="tl-dim" style="padding:14px 4px;">พิมพ์ข้อความแล้วกด Enter — ระบบแปลตรงตามที่พิมพ์ ไม่แต่งคำเพิ่ม คงชื่อเฉพาะ/ตัวเลขไว้ และไม่ส่งอะไรออกไปเอง</div>'}</div>
+      <div class="tl-msgs" id="tlMsgs">${msgs}</div>
       <div class="tl-input">
-        <textarea id="tlText" rows="2" placeholder="พิมพ์ข้อความที่จะแปล (Shift+Enter ขึ้นบรรทัดใหม่)"></textarea>
+        <textarea id="tlText" rows="2" placeholder="พิมพ์ข้อความที่จะแปล"></textarea>
         <button type="button" class="btn primary" data-tl="send" ${TL.busy ? 'disabled' : ''}>แปล</button>
       </div>`;
   } else if (TL.tab === 'hist') {
@@ -3032,9 +3039,9 @@ function ansNoteHtml(id){
   const d = ANS.draft[id];
   if (!d) return '';
   if (d.busy) return 'กำลังหาคำตอบที่ตรงกับคอมเมนต์นี้...';
-  if (!d.row) return 'ไม่มีคำตอบเก่าที่ตรงพอ ลองค้นด้วยคีย์เวิร์ด หรือพิมพ์ตอบเอง';
+  if (!d.row) return 'ไม่มีคำตอบเก่าที่ตรง';
   if (!d.used) return '';
-  return `<b>พิมพ์รอไว้ให้แล้ว ยังไม่ได้ส่ง</b> · จาก${d.row.faq ? ' FAQ' : 'คำตอบที่ทีมเคยใช้'} · อ่านให้ตรงกับคำถามก่อนกดส่ง <button type="button" class="ans-clear" data-ans-clear="${escH(id)}">ล้างข้อความ</button>`;
+  return `<b>พิมพ์รอไว้ให้แล้ว ยังไม่ได้ส่ง</b> <button type="button" class="ans-clear" data-ans-clear="${escH(id)}">ล้างข้อความ</button>`;
 }
 function ansNotePaint(id){ const n = document.getElementById('ansNote-' + id); if (n) n.innerHTML = ansNoteHtml(id); }
 // เปิดกล่องตอบแล้วพิมพ์คำตอบรอไว้ให้ พนักงานอ่านแล้วกดส่งเอง — ฟังก์ชันนี้ห้ามเรียกส่งทุกกรณี
@@ -3255,7 +3262,7 @@ function renderPresenceList(){
     const sub = r.online ? `ออนไลน์อยู่${inAt ? ` · เข้างาน ${inAt} น.` : ''}` : (r.seen ? `ออฟไลน์ · ${timeAgo(r.last_seen_at)}` : 'ยังไม่เคยเข้าใช้');
     return `
       <div class="presence-row">
-        <div class="presence-avatar" style="background:${r.avatar_color || PRESENCE_COLORS[h % PRESENCE_COLORS.length]};">
+        <div class="presence-avatar" style="background:${escH(r.avatar_color || PRESENCE_COLORS[h % PRESENCE_COLORS.length])};">
           ${avatarHtml(r.avatar_emoji)}
           <span class="presence-dot ${r.online ? 'on' : 'off'}"></span>
         </div>
@@ -3532,7 +3539,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 17:12';
+const APP_VERSION = '29/12 17:42';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -3727,7 +3734,7 @@ function pageRegionInfo(pageName, gameName){
 }
 function regionBadge(region, cls = 'region-badge'){
   const st = REGION_STYLE[region] || { bg:'#F1EFE8', fg:'#444441' };
-  return `<span class="${cls}" style="background:${st.bg}; color:${st.fg};">${region}</span>`;
+  return `<span class="${cls}" style="background:${st.bg}; color:${st.fg};">${escH(region)}</span>`;
 }
 // เกมที่มีหลายประเทศ (มีเพจมากกว่า 1 เพจในเกมเดียวกัน) — ใช้ตัดสินว่าจะโชว์ป้ายประเทศในชิป Inbox ไหม
 function isMultiRegionGame(game){
@@ -4823,7 +4830,7 @@ function showToast(msg, type){
   el.style.pointerEvents = 'none'; // ไม่บังปุ่มที่อยู่ข้างใต้
   el.className = 'toast' + (type ? ' ' + type : '');
   const icon = type === 'error' ? ICONS.alert : type === 'success' ? ICONS.checkCircle : ICONS.check;
-  el.innerHTML = icon + `<span>${msg}</span>`;
+  el.innerHTML = icon + `<span>${escH(msg)}</span>`;
   wrap.appendChild(el);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 250); }, 2600);
 }
@@ -4955,13 +4962,13 @@ function renderPagePostsFilterCards(){
   const order = buildPageGroups(PAGES);
   const tile = (p, showName) => {
     const active = filterId === p.id;
-    const bgStyle = p.logoUrl ? `background-image:url('${p.logoUrl.replace(/'/g, "%27")}');` : `background-color:${p.color};`;
+    const bgStyle = p.logoUrl ? `background-image:url('${safeUrl(p.logoUrl.replace(/'/g, "%27"))}');` : `background-color:${escH(p.color)};`;
     return `
       <div class="pp-item">
-        <div class="pp-tile ${active ? 'active' : ''}" data-action="page-posts-select-page" data-page="${p.id}" style="${bgStyle}" title="${p.name}">
-          ${!p.logoUrl ? p.emoji : ''}${regionBadge(p.region)}
+        <div class="pp-tile ${active ? 'active' : ''}" data-action="page-posts-select-page" data-page="${p.id}" style="${bgStyle}" title="${escH(p.name)}">
+          ${!p.logoUrl ? escH(p.emoji) : ''}${regionBadge(p.region)}
         </div>
-        ${showName ? `<div class="pp-name">${p.shortName}</div>` : ''}
+        ${showName ? `<div class="pp-name">${escH(p.shortName)}</div>` : ''}
       </div>`;
   };
   return `
@@ -4976,7 +4983,7 @@ function renderPagePostsFilterCards(){
         const showName = g.showName;
         return `
         <div class="pp-group">
-          <div class="pp-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label} ${g.emoji}</div>
+          <div class="pp-group-head"><span class="pp-group-bar" style="background:${escH(g.color)};"></span>${escH(g.label)} ${escH(g.emoji)}</div>
           <div class="pp-tiles">${g.pages.map((p) => tile(p, showName)).join('')}</div>
         </div>`;
       }).join('')}
@@ -5014,16 +5021,16 @@ function renderPagePostsView(){
           <div class="page-post-card" data-action="open-page-post-detail" data-id="${p.id}" style="border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); position:relative; cursor:pointer;">
             ${isNew ? `<span style="position:absolute; top:8px; left:8px; background:var(--red); color:#fff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; z-index:1;">ใหม่</span>` : ''}
             ${looksLikeVideoPost(p) ? `<span style="position:absolute; top:58px; left:50%; transform:translateX(-50%); width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; z-index:1; pointer-events:none;">▶</span>` : ''}
-            ${p.imageUrl ? `<img src="${p.imageUrl}" alt="" loading="lazy" decoding="async" style="width:100%; height:160px; object-fit:cover; display:block; background:var(--hover-bg);" />` : `<div style="width:100%; height:160px; display:flex; align-items:center; justify-content:center; background:var(--hover-bg); color:var(--text-faint); font-size:28px;">📰</div>`}
+            ${p.imageUrl ? `<img src="${safeUrl(p.imageUrl)}" alt="" loading="lazy" decoding="async" style="width:100%; height:160px; object-fit:cover; display:block; background:var(--hover-bg);" />` : `<div style="width:100%; height:160px; display:flex; align-items:center; justify-content:center; background:var(--hover-bg); color:var(--text-faint); font-size:28px;">📰</div>`}
             <div style="padding:12px;">
               <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-                <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${page ? page.color : '#999'}; display:inline-block;"></span>
-                <span style="font-size:12px; font-weight:600; color:var(--text-dim);">${page ? `${page.emoji} ${page.name}` : 'ไม่ทราบเพจ'}</span>
+                <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${page ? escH(page.color) : '#999'}; display:inline-block;"></span>
+                <span style="font-size:12px; font-weight:600; color:var(--text-dim);">${page ? `${escH(page.emoji)} ${escH(page.name)}` : 'ไม่ทราบเพจ'}</span>
               </div>
-              <div style="font-size:13.5px; line-height:1.5; white-space:pre-wrap; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; margin-bottom:8px;">${p.message ? p.message : '<span style="color:var(--text-faint);">(โพสต์นี้ไม่มีข้อความ)</span>'}</div>
+              <div style="font-size:13.5px; line-height:1.5; white-space:pre-wrap; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; margin-bottom:8px;">${p.message ? escH(p.message) : '<span style="color:var(--text-faint);">(โพสต์นี้ไม่มีข้อความ)</span>'}</div>
               <div style="display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--text-faint);">
                 <span title="${formatThaiDateTime(p.postedAt)}">${timeAgo(p.postedAt)}</span>
-                ${p.permalinkUrl ? `<a href="${p.permalinkUrl}" target="_blank" rel="noopener noreferrer" data-action="stop-propagation" style="color:var(--text-dim);" onclick="event.stopPropagation()">ดูบน Facebook ↗</a>` : ''}
+                ${p.permalinkUrl ? `<a href="${safeUrl(p.permalinkUrl)}" target="_blank" rel="noopener noreferrer" data-action="stop-propagation" style="color:var(--text-dim);" onclick="event.stopPropagation()">ดูบน Facebook ↗</a>` : ''}
               </div>
             </div>
           </div>
@@ -5062,12 +5069,12 @@ const POST_MEDIA_STYLE = 'width:100%; max-height:70vh; border-radius:10px; backg
 
 function renderPagePostMedia(post){
   const v = state.pagePosts.video;
-  const img = post.imageUrl ? `<img src="${post.imageUrl}" alt="" style="width:100%; max-height:420px; object-fit:contain; border-radius:10px; background:var(--hover-bg); display:block; margin-bottom:14px;" />` : '';
+  const img = post.imageUrl ? `<img src="${safeUrl(post.imageUrl)}" alt="" style="width:100%; max-height:420px; object-fit:contain; border-radius:10px; background:var(--hover-bg); display:block; margin-bottom:14px;" />` : '';
   if (v && v.isVideo && v.videoUrl) {
-    return `<video src="${v.videoUrl}" ${post.imageUrl ? `poster="${post.imageUrl}"` : ''} controls autoplay playsinline style="${POST_MEDIA_STYLE} object-fit:contain;"></video>`;
+    return `<video src="${safeUrl(v.videoUrl)}" ${post.imageUrl ? `poster="${safeUrl(post.imageUrl)}"` : ''} controls autoplay playsinline style="${POST_MEDIA_STYLE} object-fit:contain;"></video>`;
   }
   if (v && v.isVideo && v.embedUrl) {
-    return `<iframe src="${v.embedUrl}" style="${POST_MEDIA_STYLE} height:70vh; border:0;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    return `<iframe src="${safeUrl(v.embedUrl)}" style="${POST_MEDIA_STYLE} height:70vh; border:0;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   }
   if (!v && looksLikeVideoPost(post)) {
     return `<div style="position:relative;">${img}<div style="position:absolute; inset:0 0 14px 0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; background:rgba(0,0,0,.35); border-radius:10px;">กำลังโหลดวิดีโอ…</div></div>`;
@@ -5086,20 +5093,20 @@ function renderPagePostDetailModal(){
       <div class="modal-card" data-action="stop-propagation" style="max-width:640px; max-height:92vh;">
         <div class="modal-head" style="gap:12px;">
           <h2 style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; gap:8px;">
-            <span class="dot" style="width:9px;height:9px;border-radius:50%;background:${page ? page.color : '#999'}; display:inline-block; flex:none;"></span>
-            ${page ? `${page.emoji} ${page.name}` : 'ไม่ทราบเพจ'}
+            <span class="dot" style="width:9px;height:9px;border-radius:50%;background:${page ? escH(page.color) : '#999'}; display:inline-block; flex:none;"></span>
+            ${page ? `${escH(page.emoji)} ${escH(page.name)}` : 'ไม่ทราบเพจ'}
           </h2>
           <div class="modal-close" data-action="close-page-post-detail" style="flex:none;">${ICONS.x}</div>
         </div>
         <div class="modal-scroll">
           <div class="modal-body">
             ${renderPagePostMedia(post)}
-            <div style="font-size:14.5px; line-height:1.7; white-space:pre-wrap; margin-bottom:14px;">${post.message ? post.message : '<span style="color:var(--text-faint);">(โพสต์นี้ไม่มีข้อความ)</span>'}</div>
+            <div style="font-size:14.5px; line-height:1.7; white-space:pre-wrap; margin-bottom:14px;">${post.message ? escH(post.message) : '<span style="color:var(--text-faint);">(โพสต์นี้ไม่มีข้อความ)</span>'}</div>
             <div style="font-size:12.5px; color:var(--text-faint);">โพสต์เมื่อ ${formatThaiDateTime(post.postedAt)} (${timeAgo(post.postedAt)})</div>
           </div>
         </div>
         <div class="modal-foot">
-          ${post.permalinkUrl ? `<a class="btn" href="${post.permalinkUrl}" target="_blank" rel="noopener noreferrer" data-action="open-fb-close-detail">ดูบน Facebook ↗</a>` : ''}
+          ${post.permalinkUrl ? `<a class="btn" href="${safeUrl(post.permalinkUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-fb-close-detail">ดูบน Facebook ↗</a>` : ''}
           <button class="btn primary" data-action="close-page-post-detail">ปิด</button>
         </div>
       </div>
@@ -5229,7 +5236,7 @@ function renderTopbar(){
       ${rail}
       <div class="user-menu-wrap">
         <button class="topbar-user" data-action="toggle-user-menu">
-          ${ICONS.users} <span class="topbar-user-name">${displayName}</span>
+          ${ICONS.users} <span class="topbar-user-name">${escH(displayName)}</span>
           <span class="chev ${state.userMenuOpen ? 'open' : ''}">${ICONS.chevronDown}</span>
         </button>
         ${state.userMenuOpen ? renderUserDropdown() : ''}
@@ -5263,8 +5270,8 @@ function renderPagePickerModal(){
               ${ALL_PAGES.map((p) => `
                 <label style="display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; cursor:pointer;">
                   <input type="checkbox" id="pp-page-${p.id}" ${hidden.has(p.id) ? '' : 'checked'} />
-                  ${p.logoUrl ? `<img src="${p.logoUrl}" alt="" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />` : `<span class="dot" style="width:10px;height:10px;border-radius:50%;background:${p.color};display:inline-block;"></span>`}
-                  <span style="font-weight:600;">${p.emoji} ${p.name}</span>
+                  ${p.logoUrl ? `<img src="${safeUrl(p.logoUrl)}" alt="" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />` : `<span class="dot" style="width:10px;height:10px;border-radius:50%;background:${escH(p.color)};display:inline-block;"></span>`}
+                  <span style="font-weight:600;">${escH(p.emoji)} ${escH(p.name)}</span>
                 </label>
               `).join('')}
             </div>
@@ -5485,15 +5492,15 @@ function renderProfileModal(){
     <div class="modal-desc">จัดการข้อมูลผู้ใช้และชื่อที่ใช้แสดงในระบบของคุณ</div>
     <div class="form-row">
       <label>First name</label>
-      <input id="pf-firstName" type="text" value="${firstNameVal}" />
+      <input id="pf-firstName" type="text" value="${escH(firstNameVal)}" />
     </div>
     <div class="form-row">
       <label>Last name</label>
-      <input id="pf-lastName" type="text" value="${lastNameVal}" />
+      <input id="pf-lastName" type="text" value="${escH(lastNameVal)}" />
     </div>
     <div class="form-row">
       <label>Email <span class="opt">(login username)</span></label>
-      <input id="pf-email" type="email" value="${emailVal}" disabled />
+      <input id="pf-email" type="email" value="${escH(emailVal)}" disabled />
     </div>
     ${renderAvatarPicker()}
     <div class="form-row">
@@ -5501,9 +5508,9 @@ function renderProfileModal(){
       ${PAGES.map(page => `
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
           <span style="width:170px; flex:none; font-size:12.5px; color:var(--text-dim); display:flex; align-items:center; gap:6px;">
-            <span class="dot" style="width:7px;height:7px;border-radius:50%;background:${page.color};display:inline-block;"></span>${page.emoji} ${page.name}
+            <span class="dot" style="width:7px;height:7px;border-radius:50%;background:${escH(page.color)};display:inline-block;"></span>${escH(page.emoji)} ${escH(page.name)}
           </span>
-          <input id="pf-hashtag-${page.id}" type="text" placeholder="เช่น #${page.name}" value="${myHashtagFor(page.id)}" />
+          <input id="pf-hashtag-${page.id}" type="text" placeholder="เช่น #${escH(page.name)}" value="${escH(myHashtagFor(page.id))}" />
         </div>
       `).join('')}
       <div class="form-hint">แก้แล้วกด Save จะใช้แฮชแท็กนี้เฉพาะตอนคุณตอบกลับจากบัญชีนี้เท่านั้น</div>
@@ -5648,10 +5655,10 @@ function renderPageChips(){
     // ตรงๆ — เข้ากันได้กว้างกว่า color-mix() ที่เบราว์เซอร์บางตัวยังไม่รองรับ)
     const flashClass = isSurging ? 'chip-surge' : (pendingCount > 0 ? 'chip-flash' : '');
     const flashRgb = hexToRgbTriplet(p.color);
-    const label = showName ? `${p.shortName}${isMultiRegionGame(p.game) ? ` ${regionBadge(p.region, 'region-badge-sm')}` : ''}` : regionBadge(p.region, 'region-badge-sm');
+    const label = showName ? `${escH(p.shortName)}${isMultiRegionGame(p.game) ? ` ${regionBadge(p.region, 'region-badge-sm')}` : ''}` : regionBadge(p.region, 'region-badge-sm');
     return `
-    <div class="page-chip ${showName ? '' : 'page-chip-compact'} ${active ? 'active' : ''} ${flashClass}" data-action="select-page" data-page="${p.id}" title="${p.name}" style="${active ? `background:${p.color};` : ''} --flash-color:${p.color}; --flash-rgb:${flashRgb};">
-      <span class="dot" style="background:${active ? '#fff' : p.color}"></span>${label}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
+    <div class="page-chip ${showName ? '' : 'page-chip-compact'} ${active ? 'active' : ''} ${flashClass}" data-action="select-page" data-page="${p.id}" title="${escH(p.name)}" style="${active ? `background:${escH(p.color)};` : ''} --flash-color:${escH(p.color)}; --flash-rgb:${flashRgb};">
+      <span class="dot" style="background:${active ? '#fff' : escH(p.color)}"></span>${label}${pendingCount > 0 ? ` <span class="chip-pending-count">${pendingCount}</span>` : ''}
     </div>`;
   };
   // จัดชิปเป็นกลุ่มตามเกม (ลำดับเดียวกับหน้าโพสต์เพจ) คั่นด้วยเส้นแนวตั้ง — เกมเดียวหลายประเทศโชว์แค่ป้ายประเทศ
@@ -5667,7 +5674,7 @@ function renderPageChips(){
       </div>
       ${buildPageGroups(PAGES).map((g) => `
       <div class="chip-group">
-        <div class="chip-group-head"><span class="pp-group-bar" style="background:${g.color};"></span>${g.label} ${g.emoji}</div>
+        <div class="chip-group-head"><span class="pp-group-bar" style="background:${escH(g.color)};"></span>${escH(g.label)} ${escH(g.emoji)}</div>
         <div class="chip-group-row">${g.pages.map((p) => chip(p, g.showName)).join('')}</div>
       </div>`).join('')}
     </div>
@@ -5753,11 +5760,11 @@ function renderFiltersPanel(){
         <div class="f-row" style="display:flex; gap:8px;">
           <div style="flex:1;">
             <label>จากวันที่</label>
-            <input type="date" data-action="set-filter" data-key="dateFrom" value="${f.dateFrom}" />
+            <input type="date" data-action="set-filter" data-key="dateFrom" value="${escH(f.dateFrom)}" />
           </div>
           <div style="flex:1;">
             <label>ถึงวันที่</label>
-            <input type="date" data-action="set-filter" data-key="dateTo" value="${f.dateTo}" />
+            <input type="date" data-action="set-filter" data-key="dateTo" value="${escH(f.dateTo)}" />
           </div>
         </div>
       ` : ''}
@@ -5797,7 +5804,7 @@ function renderToolbar(){
       ${state.filtersOpen ? `<div class="menu-backdrop" data-action="close-filters"></div>` : ''}
       <div class="icon-btn" data-action="toggle-sort" title="Sort">${ICONS.sort}</div>
       ${state.searchOpen
-        ? `<div class="search-box">${ICONS.search}<input id="searchInput" type="text" placeholder="ค้นหาชื่อหรือข้อความ..." value="${state.search}" /></div>`
+        ? `<div class="search-box">${ICONS.search}<input id="searchInput" type="text" placeholder="ค้นหาชื่อหรือข้อความ..." value="${escH(state.search)}" /></div>`
         : `<div class="icon-btn" data-action="toggle-search" title="Search">${ICONS.search}</div>`
       }
       <div class="icon-btn ${state.refreshing ? 'spin-icon' : ''}" data-action="manual-refresh" title="รีเฟรชคอมเมนต์" style="${state.refreshing ? 'pointer-events:none; opacity:.6;' : ''}">${ICONS.refresh}</div>
@@ -5832,7 +5839,7 @@ function renderReplyQuote(item){
   if (state.editingReplyId === item.id) {
     return `
       <div class="reply-quote inline editing">
-        <textarea class="reply-edit-box" id="replyEditBox-${item.id}">${item.adminReply}</textarea>
+        <textarea class="reply-edit-box" id="replyEditBox-${item.id}">${escH(item.adminReply)}</textarea>
         <div class="reply-edit-actions">
           <button class="btn" data-action="cancel-edit-reply">ยกเลิก</button>
           <button class="btn primary" data-action="save-edit-reply" data-id="${item.id}">บันทึก</button>
@@ -5842,9 +5849,9 @@ function renderReplyQuote(item){
   }
   return `
     <div class="reply-quote inline">
-      <div class="reply-quote-text">${item.adminReply}</div>
+      <div class="reply-quote-text">${escH(item.adminReply)}</div>
       <div class="reply-quote-foot">
-        ${item.adminReplyBy ? `<div class="reply-by">ตอบโดย: ${item.adminReplyBy}</div>` : ''}
+        ${item.adminReplyBy ? `<div class="reply-by">ตอบโดย: ${escH(item.adminReplyBy)}</div>` : ''}
         ${item.adminReplyFbId ? `
           <div class="reply-quote-actions">
             <span data-action="start-edit-reply" data-id="${item.id}" title="แก้ไขคำตอบ">${ICONS.pencil}</span>
@@ -5905,8 +5912,8 @@ function renderReplyTranslatePreview(item){
   return `
     <div style="margin:6px 0; padding:8px 10px; background:var(--hover-bg); border-radius:8px;">
       <div class="tl-compare">
-        <div><div class="opt" style="margin-bottom:3px;">ต้นฉบับ (${langLabel(p.from || 'th')})</div><div style="font-size:13px; white-space:pre-wrap; color:var(--text-dim);">${escH(p.src || '')}</div></div>
-        <div><div class="opt" style="margin-bottom:3px;">คำแปล (${langLabel(p.lang)})${p.provider && !String(p.provider).startsWith('gemini') ? ' · ตัวสำรอง' : ''}</div><div style="font-size:13px; white-space:pre-wrap;">${escH(p.text)}</div></div>
+        <div><div class="opt" style="margin-bottom:3px;">ต้นฉบับ (${escH(langLabel(p.from || 'th'))})</div><div style="font-size:13px; white-space:pre-wrap; color:var(--text-dim);">${escH(p.src || '')}</div></div>
+        <div><div class="opt" style="margin-bottom:3px;">คำแปล (${escH(langLabel(p.lang))})${p.provider && !String(p.provider).startsWith('gemini') ? ' · ตัวสำรอง' : ''}</div><div style="font-size:13px; white-space:pre-wrap;">${escH(p.text)}</div></div>
       </div>
       ${p.warn ? `<div style="margin-top:6px; font-size:11.5px; color:var(--red-text);">⚠ ตัวเลขในต้นฉบับหายไปจากคำแปล: ${escH(p.warn)} — ตรวจก่อนใช้</div>` : ''}
       <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
@@ -5936,7 +5943,7 @@ function renderExpandPanel(item){
         ${ICONS.eyeOff}
         <div>
           <div class="t">รายการนี้ถูกซ่อนไว้</div>
-          <div class="d">เหตุผล: ${item.aiReason || 'เข้าข่ายสแปม/มิจฉาชีพ'}</div>
+          <div class="d">เหตุผล: ${escH(item.aiReason || 'เข้าข่ายสแปม/มิจฉาชีพ')}</div>
           <div class="ai-actions">
             <button class="btn ghost-green" data-action="unhide" data-id="${item.id}">${ICONS.eye} เผยแพร่คืน</button>
             <button class="btn danger" data-action="bin" data-id="${item.id}">${ICONS.trash} ย้ายไปถังขยะ</button>
@@ -5947,7 +5954,7 @@ function renderExpandPanel(item){
     return `<div class="expand-panel">${inner}</div>`;
   }
 
-  if (item.postExcerpt) inner += `<div class="expand-post">${item.postExcerpt}</div>`;
+  if (item.postExcerpt) inner += `<div class="expand-post">${escH(item.postExcerpt)}</div>`;
   if (item.status === 'replied' && item.adminReply) {
     inner += renderReplyQuote(item);
   }
@@ -5955,13 +5962,13 @@ function renderExpandPanel(item){
   inner += `
     <div class="composer">
       <div class="composer-label" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
-        <span>ตอบกลับในนามเพจ ${page.emoji} ${page.name}</span>
+        <span>ตอบกลับในนามเพจ ${escH(page.emoji)} ${escH(page.name)}</span>
         ${ansFieldHtml(item)}
         <span style="display:flex; flex-wrap:wrap; gap:6px;">
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="toggle-emoji-picker" data-id="${item.id}">${ICONS.smile} อิโมจิ</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="pick-image" data-id="${item.id}">${ICONS.image} แนบรูป</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="insert-signature" data-id="${item.id}">${ICONS.copy} แทรกลายเซ็น</span>
-          ${replyTranslateTarget(item, page) ? `<span class="btn" style="padding:4px 9px; font-size:11px;" data-action="translate-reply-draft" data-id="${item.id}" title="แปลข้อความที่พิมพ์ด้วย Gemini — แสดงต้นฉบับคู่คำแปลก่อน ไม่ส่งเอง">🌐 แปลก่อนส่ง${page.replyLang && page.replyLang !== 'th' ? ' (' + langLabel(page.replyLang) + ')' : ''}</span>` : ''}
+          ${replyTranslateTarget(item, page) ? `<span class="btn" style="padding:4px 9px; font-size:11px;" data-action="translate-reply-draft" data-id="${item.id}" title="แปลข้อความที่พิมพ์ด้วย Gemini — แสดงต้นฉบับคู่คำแปลก่อน ไม่ส่งเอง">🌐 แปลก่อนส่ง${page.replyLang && page.replyLang !== 'th' ? ' (' + escH(langLabel(page.replyLang)) + ')' : ''}</span>` : ''}
         </span>
       </div>
       ${state.openEmojiPicker === item.id ? `
@@ -5969,7 +5976,7 @@ function renderExpandPanel(item){
           ${EMOJI_LIST.map(em => `<span data-action="insert-emoji" data-id="${item.id}" data-emoji="${em}" style="cursor:pointer; font-size:19px; padding:4px; border-radius:6px; line-height:1;" onmouseover="this.style.background='var(--hover-bg)'" onmouseout="this.style.background='transparent'">${em}</span>`).join('')}
         </div>
       ` : ''}
-      <textarea id="replyBox-${item.id}" placeholder="พิมพ์ข้อความตอบกลับ... (ต้องใช้สรรพนาม “${page.pronoun}” สำหรับเพจนี้ — วางลิงก์ในนี้ได้เลย ส่งเป็นข้อความปกติ, วางรูปด้วย Ctrl+V ได้เหมือนกัน)">${escH(state.replyDrafts[item.id] !== undefined ? state.replyDrafts[item.id] : signatureFor(page))}</textarea>
+      <textarea id="replyBox-${item.id}" placeholder="พิมพ์ข้อความตอบกลับ... (ต้องใช้สรรพนาม “${escH(page.pronoun)}” สำหรับเพจนี้ — วางลิงก์ในนี้ได้เลย ส่งเป็นข้อความปกติ, วางรูปด้วย Ctrl+V ได้เหมือนกัน)">${escH(state.replyDrafts[item.id] !== undefined ? state.replyDrafts[item.id] : signatureFor(page))}</textarea>
       <div class="ans-status" id="ansNote-${item.id}" role="status">${ansNoteHtml(item.id)}</div>
       ${renderReplyTranslatePreview(item)}
       <input type="file" id="imageInput-${item.id}" accept="image/*" style="display:none;" />
@@ -5983,7 +5990,7 @@ function renderExpandPanel(item){
       ` : ''}
       <div id="composerAlertZone-${item.id}"></div>
       <div class="composer-foot">
-        <div class="composer-rules">สรรพนาม: <b>${page.pronoun}</b> &nbsp;·&nbsp; คำลงท้าย: <b>${page.ending}</b> &nbsp;·&nbsp; แฮชแท็กของคุณ: <b>${myHashtagFor(page.id) || '(ยังไม่ตั้ง)'}</b></div>
+        <div class="composer-rules">สรรพนาม: <b>${escH(page.pronoun)}</b> &nbsp;·&nbsp; คำลงท้าย: <b>${escH(page.ending)}</b> &nbsp;·&nbsp; แฮชแท็กของคุณ: <b>${escH(myHashtagFor(page.id) || '(ยังไม่ตั้ง)')}</b></div>
         <div class="composer-actions">
           <button class="btn" data-action="collapse" data-id="${item.id}">ยกเลิก</button>
           <button class="btn" id="sendArchiveBtn-${item.id}" data-action="send-archive" data-id="${item.id}">${ICONS.archive} ตอบกลับและจัดเก็บ</button>
@@ -6002,9 +6009,10 @@ function renderCommentTranslate(item){
   if (!state.translateOpenIds.has(item.id)) return '';
   const cached = state.commentTranslations[item.id];
   if (cached && cached.loading) return `<div class="opt" style="margin-top:4px;">กำลังแปล...</div>`;
-  if (cached && cached.error) return `<div class="opt" style="margin-top:4px; color:var(--red-text);">แปลไม่สำเร็จ: ${cached.error}</div>`;
+  if (cached && cached.note) return `<div class="opt" style="margin-top:4px; font-size:13px;">${escH(cached.error)}</div>`;
+  if (cached && cached.error) return `<div class="opt" style="margin-top:4px; color:var(--red-text);">แปลไม่สำเร็จ: ${escH(cached.error)}</div>`;
   if (cached && cached.text) {
-    return `<div class="translated-text" style="margin-top:4px; padding:8px 10px; background:var(--hover-bg); border-radius:8px; font-size:13px; display:flex; align-items:flex-start; gap:6px;"><span style="flex:none; margin-top:1px; opacity:.6; display:flex;">${ICONS.globe}</span><span>${cached.text}</span></div>`;
+    return `<div class="translated-text" style="margin-top:4px; padding:8px 10px; background:var(--hover-bg); border-radius:8px; font-size:13px; display:flex; align-items:flex-start; gap:6px;"><span style="flex:none; margin-top:1px; opacity:.6; display:flex;">${ICONS.globe}</span><span>${escH(cached.text)}</span></div>`;
   }
   return '';
 }
@@ -6023,15 +6031,15 @@ function renderRow(item){
       <div class="row ${item.status === 'spam_hidden' ? 'dim' : ''}">
         <div class="row-check"><input type="checkbox" ${checked ? 'checked' : ''} data-action="toggle-select" data-id="${item.id}" /></div>
         <div class="row-meta">
-          <div class="name">${item.author}</div>
+          <div class="name">${escH(item.author)}</div>
           <div class="time">${item.time}</div>
-          <div class="page"><span class="dot" style="background:${page.color}"></span>${page.emoji} ${page.name}</div>
+          <div class="page"><span class="dot" style="background:${escH(page.color)}"></span>${escH(page.emoji)} ${escH(page.name)}</div>
         </div>
         <div class="row-content">
-          <div class="row-text">${item.text}${tagFor(item)}</div>
+          <div class="row-text">${escH(item.text)}${tagFor(item)}</div>
           ${renderCommentTranslate(item)}
           ${item.attachmentImageUrl ? `
-            <img src="${item.attachmentImageUrl}" alt="รูปที่แนบมากับคอมเมนต์" loading="lazy"
+            <img src="${safeUrl(item.attachmentImageUrl)}" alt="รูปที่แนบมากับคอมเมนต์" loading="lazy"
               data-action="view-post" data-id="${item.id}" title="คลิกเพื่อดูขนาดเต็ม"
               style="max-width:120px; max-height:120px; border-radius:8px; border:1px solid var(--border); display:block; margin-top:6px; cursor:pointer; object-fit:cover;" />
           ` : ''}
@@ -6214,7 +6222,7 @@ function renderAnalyticsView(data){
         ${PAGES.map(p => `
           <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;">
             <input type="checkbox" data-action="analytics-toggle-page" data-page-id="${p.id}" ${selectedSet.has(p.id) ? 'checked' : ''} />
-            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${p.color};display:inline-block;"></span>${p.emoji} ${p.name}
+            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${escH(p.color)};display:inline-block;"></span>${escH(p.emoji)} ${escH(p.name)}
           </label>
         `).join('')}
       </div>
@@ -6234,17 +6242,17 @@ function renderAnalyticsView(data){
     <div class="analytics-filters" style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; margin-bottom:20px; padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface);">
       <div>
         <label style="display:block; font-size:11.5px; color:var(--text-dim); margin-bottom:4px;">จากวันที่</label>
-        <input type="date" value="${startDate}" data-action="analytics-set-range" data-key="startDate" max="${endDate}" />
+        <input type="date" value="${escH(startDate)}" data-action="analytics-set-range" data-key="startDate" max="${escH(endDate)}" />
       </div>
       <div>
         <label style="display:block; font-size:11.5px; color:var(--text-dim); margin-bottom:4px;">ถึงวันที่</label>
-        <input type="date" value="${endDate}" data-action="analytics-set-range" data-key="endDate" min="${startDate}" />
+        <input type="date" value="${escH(endDate)}" data-action="analytics-set-range" data-key="endDate" min="${escH(startDate)}" />
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
         ${PAGES.map(p => `
           <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;">
             <input type="checkbox" data-action="analytics-toggle-page" data-page-id="${p.id}" ${selectedSet.has(p.id) ? 'checked' : ''} />
-            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${p.color};display:inline-block;"></span>${p.emoji} ${p.name}
+            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${escH(p.color)};display:inline-block;"></span>${escH(p.emoji)} ${escH(p.name)}
           </label>
         `).join('')}
       </div>
@@ -6254,7 +6262,7 @@ function renderAnalyticsView(data){
       ${totalsByPage.map(t => `
         <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--surface);">
           <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-dim); margin-bottom:8px;">
-            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${t.color};display:inline-block;"></span>${t.emoji} ${t.pageName}
+            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${escH(t.color)};display:inline-block;"></span>${escH(t.emoji)} ${escH(t.pageName)}
           </div>
           <div style="font-size:22px; font-weight:700; color:var(--text);">${t.commentsIn}</div>
           <div style="font-size:11.5px; color:var(--text-dim);">คอมเมนต์/ข้อความเข้ามา &middot; ตอบแล้ว ${t.replied} (${t.replyRate}%)</div>
@@ -6291,7 +6299,7 @@ function renderAnalyticsView(data){
               ${dailyRows.slice().reverse().map(r => `
                 <tr style="border-bottom:1px solid var(--border);">
                   <td style="padding:6px 8px;">${r.date}</td>
-                  <td style="padding:6px 8px;">${r.pageName}</td>
+                  <td style="padding:6px 8px;">${escH(r.pageName)}</td>
                   <td style="padding:6px 8px;">${r.commentsIn}</td>
                   <td style="padding:6px 8px;">${r.replied}</td>
                   <td style="padding:6px 8px;">${r.commentsIn ? Math.round((r.replied / r.commentsIn) * 100) : 0}%</td>
@@ -6315,8 +6323,8 @@ function renderAnalyticsView(data){
             <tbody>
               ${personRows.length ? personRows.map(r => `
                 <tr style="border-bottom:1px solid var(--border);">
-                  <td style="padding:6px 8px;">${r.person}</td>
-                  <td style="padding:6px 8px;">${r.pageName}</td>
+                  <td style="padding:6px 8px;">${escH(r.person)}</td>
+                  <td style="padding:6px 8px;">${escH(r.pageName)}</td>
                   <td style="padding:6px 8px;">${r.count}</td>
                 </tr>
               `).join('') : `<tr><td colspan="3" style="padding:12px 8px; color:var(--text-dim);">ยังไม่มีการตอบกลับในช่วงนี้</td></tr>`}
@@ -6710,44 +6718,44 @@ function renderPagesAdminForm(){
     <div class="modal-backdrop" data-action="pages-admin-close-form">
       <div class="modal-card" data-action="stop-propagation" style="max-width:680px; max-height:94vh;">
         <div class="modal-head" style="gap:12px;">
-          <h2 style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${editing ? 'แก้ไขเพจ: ' + editing.page_name : 'เพิ่มเพจใหม่'}</h2>
+          <h2 style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${editing ? 'แก้ไขเพจ: ' + escH(editing.page_name) : 'เพิ่มเพจใหม่'}</h2>
           <div class="modal-close" data-action="pages-admin-close-form" style="flex:none;">${ICONS.x}</div>
         </div>
         <div class="modal-scroll">
         <div class="modal-body">
         <div class="form-row">
           <label>Page ID (Facebook) <span class="opt">(ตัวเลขจาก Meta Business Suite/Graph API)</span></label>
-          <input id="pa-pageId" type="text" value="${dv('pageId', editing ? editing.page_id : '')}" placeholder="เช่น 1060422630485711" />
+          <input id="pa-pageId" type="text" value="${escH(dv('pageId', editing ? editing.page_id : ''))}" placeholder="เช่น 1060422630485711" />
         </div>
         <div class="form-row">
           <label>ชื่อเพจ (โชว์ในแดชบอร์ด)</label>
-          <input id="pa-pageName" type="text" value="${dv('pageName', editing ? editing.page_name : '')}" placeholder="เช่น WarZ TH" />
+          <input id="pa-pageName" type="text" value="${escH(dv('pageName', editing ? editing.page_name : ''))}" placeholder="เช่น WarZ TH" />
         </div>
         <div class="form-row">
           <label>ชื่อเกม <span class="opt">(ไม่บังคับ)</span></label>
-          <input id="pa-gameName" type="text" value="${dv('gameName', editing ? (editing.game_name || '') : '')}" />
+          <input id="pa-gameName" type="text" value="${escH(dv('gameName', editing ? (editing.game_name || '') : ''))}" />
         </div>
         <div class="form-row">
           <label>โลโก้เพจ <span class="opt">(ไม่บังคับ — ถ้าใส่ Access Token ด้านล่าง ระบบจะดึงรูปโปรไฟล์จาก Facebook มาใส่ให้อัตโนมัติตอนบันทึก ไม่ต้องกรอกช่องนี้เองก็ได้ ใส่ไว้เฉพาะถ้าอยากใช้รูปอื่นแทน)</span></label>
-          <input id="pa-logoUrl" type="text" value="${dv('logoUrl', editing ? (editing.logo_url || '') : '')}" placeholder="https://..." />
+          <input id="pa-logoUrl" type="text" value="${escH(dv('logoUrl', editing ? (editing.logo_url || '') : ''))}" placeholder="https://..." />
         </div>
         <div class="form-row" style="display:flex; gap:10px;">
           <div style="flex:1;">
             <label>อีโมจิ</label>
-            <input id="pa-emoji" type="text" value="${dv('emoji', editing ? editing.emoji : '🎮')}" maxlength="4" />
+            <input id="pa-emoji" type="text" value="${escH(dv('emoji', editing ? editing.emoji : '🎮'))}" maxlength="4" />
           </div>
           <div style="flex:1;">
             <label>สี</label>
             <div style="display:flex; gap:8px;">
-              <input id="pa-colorPicker" type="color" value="${dv('colorHex', editing ? editing.color_hex : '#2563eb')}" oninput="document.getElementById('pa-colorHex').value=this.value;" style="width:42px; height:38px; padding:2px; border:1.5px solid var(--border); border-radius:9px; cursor:pointer; background:var(--surface); flex:none;" title="เลือกสีจากจานสี" />
-              <input id="pa-colorHex" type="text" value="${dv('colorHex', editing ? editing.color_hex : '#2563eb')}" placeholder="#2563eb" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) document.getElementById('pa-colorPicker').value=this.value;" style="flex:1;" />
+              <input id="pa-colorPicker" type="color" value="${escH(dv('colorHex', editing ? editing.color_hex : '#2563eb'))}" oninput="document.getElementById('pa-colorHex').value=this.value;" style="width:42px; height:38px; padding:2px; border:1.5px solid var(--border); border-radius:9px; cursor:pointer; background:var(--surface); flex:none;" title="เลือกสีจากจานสี" />
+              <input id="pa-colorHex" type="text" value="${escH(dv('colorHex', editing ? editing.color_hex : '#2563eb'))}" placeholder="#2563eb" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) document.getElementById('pa-colorPicker').value=this.value;" style="flex:1;" />
             </div>
           </div>
         </div>
         <div class="form-row" style="display:flex; gap:10px;">
           <div style="flex:1;">
             <label>สรรพนามบังคับ <span class="opt">(เช่น แอดมิน)</span></label>
-            <input id="pa-pronoun" type="text" value="${dv('pronoun', editing ? (editing.pronoun || '') : '')}" />
+            <input id="pa-pronoun" type="text" value="${escH(dv('pronoun', editing ? (editing.pronoun || '') : ''))}" />
           </div>
           <div style="flex:1;">
             <label>คำลงท้ายบังคับ</label>
@@ -6759,33 +6767,33 @@ function renderPagesAdminForm(){
         </div>
         <div class="form-row">
           <label>Tag <span class="opt">(ไม่บังคับ)</span></label>
-          <input id="pa-tag" type="text" value="${dv('tag', editing ? (editing.tag || '') : '')}" />
+          <input id="pa-tag" type="text" value="${escH(dv('tag', editing ? (editing.tag || '') : ''))}" />
         </div>
         <div class="form-row">
           <label>แฮชแท็กหลักของเพจ <span class="opt">(ไม่บังคับ — แยกจากแฮชแท็กส่วนตัวของแต่ละคนในทีม)</span></label>
-          <input id="pa-hashtag" type="text" value="${dv('hashtag', editing ? (editing.hashtag || '') : '')}" />
+          <input id="pa-hashtag" type="text" value="${escH(dv('hashtag', editing ? (editing.hashtag || '') : ''))}" />
         </div>
         <div class="form-row">
           <label>Access Token <span class="opt">(วางได้ทั้ง token เพจหรือผู้ใช้ที่เป็นแอดมิน ระบบแปลงให้เอง${editing ? ' — เว้นว่างไว้ถ้าไม่เปลี่ยน Token เดิม' : ''})</span></label>
-          <textarea id="pa-accessToken" rows="3" placeholder="${editing ? (editing.has_token ? 'มี Token เดิมอยู่แล้ว — วางใหม่ตรงนี้ถ้าจะเปลี่ยน' : 'ยังไม่มี Token — ต้องใส่ก่อนเพจนี้ถึงจะตอบคอมเมนต์ได้') : 'วาง Access Token ของเพจที่นี่'}" style="width:100%; font-family:monospace; font-size:11.5px;">${dv('accessToken', '')}</textarea>
+          <textarea id="pa-accessToken" rows="3" placeholder="${editing ? (editing.has_token ? 'มี Token เดิมอยู่แล้ว — วางใหม่ตรงนี้ถ้าจะเปลี่ยน' : 'ยังไม่มี Token — ต้องใส่ก่อนเพจนี้ถึงจะตอบคอมเมนต์ได้') : 'วาง Access Token ของเพจที่นี่'}" style="width:100%; font-family:monospace; font-size:11.5px;">${escH(dv('accessToken', ''))}</textarea>
           <div style="display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap;">
             <button class="btn" type="button" data-action="pages-admin-test-token" ${state.pagesAdmin.testing ? 'disabled' : ''}>${state.pagesAdmin.testing ? 'กำลังทดสอบ...' : '🔎 ทดสอบ Token'}</button>
             ${tr ? (tr.ok
-              ? `<span style="color:var(--green-text); font-size:12.5px; display:flex; align-items:center; gap:4px;">${ICONS.checkCircle} ใช้ได้ (เพจ: ${tr.name})${tr.note ? ' — ' + tr.note : ''}</span>`
-              : `<span style="color:var(--red-text); font-size:12.5px;">✕ ${tr.error}</span>`
+              ? `<span style="color:var(--green-text); font-size:12.5px; display:flex; align-items:center; gap:4px;">${ICONS.checkCircle} ใช้ได้ (เพจ: ${escH(tr.name)})${tr.note ? ' — ' + escH(tr.note) : ''}</span>`
+              : `<span style="color:var(--red-text); font-size:12.5px;">✕ ${escH(tr.error)}</span>`
             ) : ''}
           </div>
         </div>
         ${editing && editing.has_token ? `
         <div class="form-row" style="border-top:1px solid var(--border); padding-top:14px; margin-top:4px;">
           <label>ผูก Webhook (รับคอมเมนต์แบบเรียลไทม์) ${editing.has_webhook ? '<span style="color:var(--green-text); font-size:12px; display:inline-flex; align-items:center; gap:4px;">' + ICONS.checkCircle + ' ผูกอยู่แล้ว</span>' : '<span class="opt">(ยังไม่ได้ผูก — ใส่ App ID + App Secret ของแอป Facebook ที่จะใช้)</span>'}</label>
-          <input id="pa-appId" type="text" value="${dv('appId', '')}" placeholder="App ID เช่น 1114919626939183" style="margin-bottom:6px;" />
-          <input id="pa-appSecret" type="text" value="${dv('appSecret', '')}" placeholder="App Secret" style="font-family:monospace; font-size:11.5px;" />
+          <input id="pa-appId" type="text" value="${escH(dv('appId', ''))}" placeholder="App ID เช่น 1114919626939183" style="margin-bottom:6px;" />
+          <input id="pa-appSecret" type="text" value="${escH(dv('appSecret', ''))}" placeholder="App Secret" style="font-family:monospace; font-size:11.5px;" />
           <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
             <button class="btn" type="button" data-action="pages-admin-subscribe-webhook" ${state.pagesAdmin.webhookSubscribing ? 'disabled' : ''}>${state.pagesAdmin.webhookSubscribing ? 'กำลังผูก...' : '🔗 ผูก Webhook'}</button>
             ${state.pagesAdmin.webhookResult ? (state.pagesAdmin.webhookResult.ok
               ? `<span style="color:var(--green-text); font-size:12.5px; display:flex; align-items:center; gap:4px;">${ICONS.checkCircle} ผูกสำเร็จ</span>`
-              : `<span style="color:var(--red-text); font-size:12.5px;">✕ ${state.pagesAdmin.webhookResult.error}</span>`
+              : `<span style="color:var(--red-text); font-size:12.5px;">✕ ${escH(state.pagesAdmin.webhookResult.error)}</span>`
             ) : ''}
           </div>
         </div>
@@ -6835,7 +6843,7 @@ function tokenHealthBadge(p){
   const shortMessage = (h.status === 'ok' && !h.expiresAt)
     ? fullMessage.replace(/\s*\([^)]*\)\s*$/, '').trim()
     : fullMessage;
-  return `<span style="color:${color}; display:inline-flex; align-items:center; gap:4px;" title="${fullMessage.replace(/"/g, '&quot;')}">${icon} ${shortMessage}</span>`;
+  return `<span style="color:${color}; display:inline-flex; align-items:center; gap:4px;" title="${escH(fullMessage)}">${icon} ${escH(shortMessage)}</span>`;
 }
 
 function renderPagesAdminView(){
@@ -6866,13 +6874,13 @@ function renderPagesAdminView(){
     ${badHealth.length ? `
       <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:10px; padding:12px 14px; margin-bottom:12px; font-size:13px;">
         ⚠️ <strong>${badHealth.length} เพจ Token มีปัญหา ตอบคอมเมนต์ไม่ได้จนกว่าจะแก้ไข:</strong>
-        ${badHealth.map(h => `<div style="margin-top:4px;">• ${h.pageName}: ${h.message}</div>`).join('')}
+        ${badHealth.map(h => `<div style="margin-top:4px;">• ${escH(h.pageName)}: ${escH(h.message)}</div>`).join('')}
       </div>
     ` : ''}
     ${soonHealth.length ? `
       <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:12px 14px; margin-bottom:12px; font-size:13px;">
         ⏰ <strong>${soonHealth.length} เพจ Token ใกล้หมดอายุ แนะนำให้รีบแก้ไขก่อนล่วงหน้า:</strong>
-        ${soonHealth.map(h => `<div style="margin-top:4px;">• ${h.pageName}: ${h.message}</div>`).join('')}
+        ${soonHealth.map(h => `<div style="margin-top:4px;">• ${escH(h.pageName)}: ${escH(h.message)}</div>`).join('')}
       </div>
     ` : ''}
 
@@ -6892,10 +6900,10 @@ function renderPagesAdminView(){
           ${items.length ? items.map(p => `
             <tr style="border-bottom:1px solid var(--border);">
               <td style="padding:10px 12px;">
-                <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${p.color_hex};display:inline-block; margin-right:6px;"></span>${p.emoji} ${p.page_name}
-                ${p.game_name ? `<div style="color:var(--text-dim); font-size:11px;">${p.game_name}</div>` : ''}
+                <span class="dot" style="width:8px;height:8px;border-radius:50%;background:${escH(p.color_hex)};display:inline-block; margin-right:6px;"></span>${escH(p.emoji)} ${escH(p.page_name)}
+                ${p.game_name ? `<div style="color:var(--text-dim); font-size:11px;">${escH(p.game_name)}</div>` : ''}
               </td>
-              <td style="padding:10px 12px; font-family:monospace; font-size:11px;">${p.page_id}</td>
+              <td style="padding:10px 12px; font-family:monospace; font-size:11px;">${escH(p.page_id)}</td>
               <td style="padding:10px 12px;">${tokenHealthBadge(p)}</td>
               <td style="padding:10px 12px;">${p.has_webhook ? `<span style="color:var(--green-text); display:inline-flex; align-items:center; gap:4px;">${ICONS.checkCircle} ผูกแล้ว</span>` : `<span style="color:var(--text-dim);">- ยังไม่ผูก</span>`}</td>
               <td style="padding:10px 12px;">${p.is_active ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}${p.needs_polling ? ' · polling' : ''}</td>
@@ -7042,7 +7050,7 @@ function pageAccessSummary(m){
   if (m.canSeeAllPages) return `<span style="color:var(--green-text); font-weight:600;">ทุกเพจ</span>`;
   if (!m.pageIds.length) return `<span style="color:var(--red-text);">- ยังไม่ได้เลือกเพจ</span>`;
   const names = m.pageIds.map((pid) => { const p = ALL_PAGES.find((pp) => pp.id === pid); return p ? p.name : null; }).filter(Boolean);
-  return names.length ? names.join(', ') : `${m.pageIds.length} เพจ`;
+  return names.length ? escH(names.join(', ')) : `${m.pageIds.length} เพจ`;
 }
 
 function renderTeamAdminForm(){
@@ -7052,7 +7060,7 @@ function renderTeamAdminForm(){
     <div class="modal-backdrop" data-action="team-admin-close-form">
       <div class="modal-card" data-action="stop-propagation" style="max-width:640px; max-height:92vh;">
         <div class="modal-head" style="gap:12px;">
-          <h2 style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${editing ? 'แก้ไขสมาชิก: ' + editing.email : 'เพิ่มสมาชิกทีม'}</h2>
+          <h2 style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${editing ? 'แก้ไขสมาชิก: ' + escH(editing.email) : 'เพิ่มสมาชิกทีม'}</h2>
           <div class="modal-close" data-action="team-admin-close-form" style="flex:none;">${ICONS.x}</div>
         </div>
         <div class="modal-scroll">
@@ -7060,16 +7068,16 @@ function renderTeamAdminForm(){
           <div class="form-row" style="display:flex; gap:12px;">
             <div style="flex:1;">
               <label>ชื่อ</label>
-              <input id="ta-firstName" type="text" value="${editing ? editing.firstName : ''}" />
+              <input id="ta-firstName" type="text" value="${editing ? escH(editing.firstName) : ''}" />
             </div>
             <div style="flex:1;">
               <label>นามสกุล</label>
-              <input id="ta-lastName" type="text" value="${editing ? editing.lastName : ''}" />
+              <input id="ta-lastName" type="text" value="${editing ? escH(editing.lastName) : ''}" />
             </div>
           </div>
           <div class="form-row">
             <label>อีเมล</label>
-            <input id="ta-email" type="email" value="${editing ? editing.email : ''}" ${editing ? 'disabled' : ''} placeholder="name@example.com" />
+            <input id="ta-email" type="email" value="${editing ? escH(editing.email) : ''}" ${editing ? 'disabled' : ''} placeholder="name@example.com" />
           </div>
           <div class="form-row">
             <label>${editing ? 'ตั้งรหัสผ่านใหม่' : 'รหัสผ่าน'} <span class="opt">${editing ? '(เว้นว่างไว้ถ้าไม่เปลี่ยน)' : '(อย่างน้อย 6 ตัวอักษร)'}</span></label>
@@ -7096,7 +7104,7 @@ function renderTeamAdminForm(){
                 ${ALL_PAGES.map((p) => `
                   <label style="display:flex; align-items:center; gap:8px;">
                     <input id="ta-page-${p.id}" type="checkbox" style="width:16px; height:16px; flex:none; padding:0; border:none;" ${editing && !editing.canSeeAllPages && editing.pageIds.includes(p.id) ? 'checked' : ''} />
-                    <span class="dot" style="width:7px;height:7px;border-radius:50%;background:${p.color};display:inline-block;"></span> ${p.emoji} ${p.name}
+                    <span class="dot" style="width:7px;height:7px;border-radius:50%;background:${escH(p.color)};display:inline-block;"></span> ${escH(p.emoji)} ${escH(p.name)}
                   </label>
                 `).join('')}
               </div>
@@ -7148,15 +7156,15 @@ function renderTeamAdminView(){
           ${items.length ? items.map((m) => `
             <tr style="border-bottom:1px solid var(--border);">
               <td style="padding:10px 12px;">
-                ${(m.firstName || m.lastName) ? `${m.firstName} ${m.lastName}`.trim() : '<span style="color:var(--text-dim);">(ยังไม่ตั้งชื่อ)</span>'}
+                ${(m.firstName || m.lastName) ? escH(`${m.firstName} ${m.lastName}`.trim()) : '<span style="color:var(--text-dim);">(ยังไม่ตั้งชื่อ)</span>'}
                 ${m.id === state.teamAdmin.selfId ? ` <span style="display:inline-block; background:var(--green-soft); color:var(--green-text); border-radius:99px; padding:1px 8px; font-size:10.5px;">คุณ</span>` : ''}
-                <div style="color:var(--text-dim); font-size:11px;">${m.email}</div>
+                <div style="color:var(--text-dim); font-size:11px;">${escH(m.email)}</div>
               </td>
               <td style="padding:10px 12px;">${permissionBadges(m)}</td>
               <td style="padding:10px 12px;">${pageAccessSummary(m)}</td>
               <td style="padding:10px 12px; text-align:right; white-space:nowrap;">
                 <button class="btn" type="button" data-action="team-admin-edit" data-id="${m.id}">${ICONS.pencil} แก้ไข</button>
-                ${m.id !== state.teamAdmin.selfId ? `<button class="btn" type="button" data-action="team-admin-delete" data-id="${m.id}" data-email="${m.email}" style="margin-left:6px;" ${state.teamAdmin.deletingId === m.id ? 'disabled' : ''}>${ICONS.trash}</button>` : ''}
+                ${m.id !== state.teamAdmin.selfId ? `<button class="btn" type="button" data-action="team-admin-delete" data-id="${m.id}" data-email="${escH(m.email)}" style="margin-left:6px;" ${state.teamAdmin.deletingId === m.id ? 'disabled' : ''}>${ICONS.trash}</button>` : ''}
               </td>
             </tr>
           `).join('') : `<tr><td colspan="4" style="padding:20px 12px; text-align:center; color:var(--text-dim);">ยังไม่มีสมาชิกในระบบ</td></tr>`}
@@ -7667,13 +7675,13 @@ function renderLogin(){
         <div class="login-mark">${iconForTheme()}</div>
         <div class="login-title">CommentGG</div>
         <div class="login-sub">ใช้สำหรับการตอบคอมเมนต์ CS</div>
-        <input class="login-input" type="email" id="loginEmail" autocomplete="username" placeholder="อีเมล" value="${a.loginEmail}" required />
+        <input class="login-input" type="email" id="loginEmail" autocomplete="username" placeholder="อีเมล" value="${escH(a.loginEmail)}" required />
         <input class="login-input" type="password" id="loginPassword" autocomplete="current-password" placeholder="รหัสผ่าน" required />
         <label class="login-remember">
           <input type="checkbox" id="loginRemember" checked />
           <span>จำฉันไว้ในเครื่องนี้</span>
         </label>
-        ${a.loginError ? `<div class="login-error">${ICONS.alert} ${a.loginError}</div>` : ''}
+        ${a.loginError ? `<div class="login-error">${ICONS.alert} ${escH(a.loginError)}</div>` : ''}
         <button class="login-btn" type="submit" ${a.loginLoading ? 'disabled' : ''}>
           ${a.loginLoading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
         </button>
@@ -7784,21 +7792,21 @@ function renderPostPanel(){
   if (p.loading) {
     body = `<div class="post-panel-msg">${ICONS.inbox} กำลังโหลด...</div>`;
   } else if (p.error) {
-    body = `<div class="post-panel-msg error">${ICONS.alert} ${p.error}</div>`;
+    body = `<div class="post-panel-msg error">${ICONS.alert} ${escH(p.error)}</div>`;
   } else if (p.data) {
     const d = p.data;
     const post = d.post;
     body = `
-      ${post && post.fullPicture ? `<img class="ppc-image" src="${post.fullPicture}" alt="" />` : ''}
-      ${post && post.message ? `<div class="ppp-caption">${post.message}</div>` : ''}
-      ${d.images && d.images.length ? d.images.map((src) => `<img class="ppc-image" src="${src}" alt="" />`).join('') : ''}
+      ${post && post.fullPicture ? `<img class="ppc-image" src="${safeUrl(post.fullPicture)}" alt="" />` : ''}
+      ${post && post.message ? `<div class="ppp-caption">${escH(post.message)}</div>` : ''}
+      ${d.images && d.images.length ? d.images.map((src) => `<img class="ppc-image" src="${safeUrl(src)}" alt="" />`).join('') : ''}
       <div class="ppc-body">
         <div class="ppc-label">คอมเมนต์นี้</div>
-        ${d.message ? `<div class="ppc-message">${d.message}</div>` : `<div class="ppc-message dim">(ไม่มีข้อความ)</div>`}
-        <div class="ppc-from">${d.from || 'ไม่ทราบชื่อ'}</div>
+        ${d.message ? `<div class="ppc-message">${escH(d.message)}</div>` : `<div class="ppc-message dim">(ไม่มีข้อความ)</div>`}
+        <div class="ppc-from">${escH(d.from || 'ไม่ทราบชื่อ')}</div>
         ${d.createdTime ? `<div class="ppc-time">${timeAgo(d.createdTime)}</div>` : ''}
       </div>
-      ${d.permalinkUrl ? `<a class="ppp-link" href="${d.permalinkUrl}" target="_blank" rel="noopener">${ICONS.reply} View on Facebook</a>` : ''}
+      ${d.permalinkUrl ? `<a class="ppp-link" href="${safeUrl(d.permalinkUrl)}" target="_blank" rel="noopener">${ICONS.reply} View on Facebook</a>` : ''}
     `;
   }
 
@@ -7930,9 +7938,9 @@ function updateComposerState(item, box, page){
     linkZone.innerHTML = urls.length ? `
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
         ${urls.map(u => `
-          <a href="${u.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer"
+          <a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer"
             style="font-size:11px; padding:4px 9px; border-radius:999px; background:var(--hover-bg); border:1px solid var(--border); color:var(--text-dim); text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
-            🔗 เปิดลิงก์ทดสอบ: ${u.length > 40 ? u.slice(0, 40) + '…' : u}
+            🔗 เปิดลิงก์ทดสอบ: ${escH(u.length > 40 ? u.slice(0, 40) + '…' : u)}
           </a>
         `).join('')}
       </div>
@@ -7948,8 +7956,8 @@ function updateComposerState(item, box, page){
       <div class="composer-alert">
         ${ICONS.alert}
         <div>
-          <b>⚠️ ตรวจพบ${violation.type}ของ ${violation.page.emoji} ${violation.page.name}</b> ("${violation.term}")
-          ในข้อความที่กำลังตอบเพจ ${page.emoji} ${page.name} — ระบบบล็อกการส่งเพื่อป้องกันการตอบผิดเพจ
+          <b>⚠️ ตรวจพบ${escH(violation.type)}ของ ${escH(violation.page.emoji)} ${escH(violation.page.name)}</b> ("${escH(violation.term)}")
+          ในข้อความที่กำลังตอบเพจ ${escH(page.emoji)} ${escH(page.name)} — ระบบบล็อกการส่งเพื่อป้องกันการตอบผิดเพจ
         </div>
       </div>
     `;
@@ -7960,7 +7968,7 @@ function updateComposerState(item, box, page){
       <div class="composer-alert">
         ${ICONS.alert}
         <div>
-          <b>⚠️ คำลงท้ายไม่ตรงกับเพจนี้</b> — เพจ ${page.emoji} ${page.name} ต้องใช้ “${page.ending}” แต่พบคำว่า “${endingViolation.term}” ในข้อความ กรุณาแก้ไขก่อนส่ง
+          <b>⚠️ คำลงท้ายไม่ตรงกับเพจนี้</b> — เพจ ${escH(page.emoji)} ${escH(page.name)} ต้องใช้ “${escH(page.ending)}” แต่พบคำว่า “${escH(endingViolation.term)}” ในข้อความ กรุณาแก้ไขก่อนส่ง
         </div>
       </div>
     `;
@@ -7971,7 +7979,7 @@ function updateComposerState(item, box, page){
       <div class="composer-alert">
         ${ICONS.alert}
         <div>
-          <b>⚠️ แฮชแท็กไม่ตรงกับของคุณ</b> — แฮชแท็กของคุณสำหรับเพจนี้คือ “${hashtagViolation.expected}” แต่พบ “${hashtagViolation.term}” ในข้อความ กรุณาแก้ไขก่อนส่ง
+          <b>⚠️ แฮชแท็กไม่ตรงกับของคุณ</b> — แฮชแท็กของคุณสำหรับเพจนี้คือ “${escH(hashtagViolation.expected)}” แต่พบ “${escH(hashtagViolation.term)}” ในข้อความ กรุณาแก้ไขก่อนส่ง
         </div>
       </div>
     `;
@@ -8740,7 +8748,7 @@ document.getElementById('app').addEventListener('click', (e) => {
       callTranslateApi(item.text, 'th').then((result) => {
         state.commentTranslations[id] = result.ok
           ? { text: result.translated, detectedSource: result.detectedSource }
-          : { error: result.error };
+          : { error: result.error, note: !!result.note };
         if (result.ok && result.detectedSource !== 'th') {
           saveTranslationHistory({ context: 'comment', page_id: item.pageId, source_lang: result.detectedSource, target_lang: 'th', source_text: item.text, translated_text: result.translated, provider: result.provider });
         }
