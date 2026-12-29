@@ -156,13 +156,51 @@ const READ_RULES = [
 ].join('\n');
 
 // เรียกแบบไม่ส่งค่า thinking ซ้ำอัตโนมัติ ถ้ารุ่นนั้นไม่รับ
-async function callGeminiSafe(model, key, text, target, source, rules) {
+async function callGeminiSafe(model, key, text, target, source, rules, timeoutMs) {
   try {
-    return await callGeminiModel(model, key, text, target, source, true, rules);
+    return await callGeminiModel(model, key, text, target, source, true, rules, timeoutMs);
   } catch (err) {
-    if (err.status === 400 && /thinking/i.test(err.detail || '')) return callGeminiModel(model, key, text, target, source, false, rules);
+    if (err.status === 400 && /thinking/i.test(err.detail || '')) return callGeminiModel(model, key, text, target, source, false, rules, timeoutMs);
     throw err;
   }
+}
+
+// ---------- แข่งหลายรุ่น (29/12) ----------
+// เดิมไล่ลองทีละรุ่น รุ่นละ 8 วิ เจอจริงรอถึง 24 วิ → ถ้ารุ่นแรกไม่ตอบใน HEDGE_MS หรือล้ม/ผลใช้ไม่ได้ เรียกอีก 2 รุ่นพร้อมกัน
+// ใช้คำตอบที่ใช้ได้ตัวแรก และรอรวมไม่เกิน TOTAL_MS — คืน { win, results, err } (win = null ถ้าไม่มีตัวไหนใช้ได้)
+const HEDGE_MS = 3000;
+const TOTAL_MS = 10000;
+function raceModels(models, call, good) {
+  return new Promise((resolve) => {
+    const queue = [...models];
+    const results = [];
+    const t0 = Date.now();
+    let running = 0, err = null, done = false, hedge, total;
+    const finish = (win) => { if (done) return; done = true; clearTimeout(hedge); clearTimeout(total); resolve({ win, results, err }); };
+    const start = (n) => {
+      for (const model of queue.splice(0, n)) {
+        running++;
+        call(model, TOTAL_MS - (Date.now() - t0)).then(
+          (out) => { running--; if (good(out)) { finish(out); return; } results.push(out); next(); },
+          (e) => {
+            running--; err = err || e;
+            // คีย์ผิด/คำขอผิด ลองรุ่นอื่นก็ไม่ช่วย — ไม่เรียกเพิ่ม (404/429/5xx/หมดเวลา/ตอบอ่านไม่ได้ = ลองรุ่นถัดไป)
+            if ([400, 401, 403].includes(e.status)) queue.length = 0;
+            next();
+          },
+        );
+      }
+    };
+    const next = () => {
+      if (done) return;
+      clearTimeout(hedge);
+      if (queue.length && running < 2) start(2 - running);
+      if (!running) finish(null);
+    };
+    total = setTimeout(() => { if (!err) { err = new Error('หมดเวลา'); err.name = 'AbortError'; } finish(null); }, TOTAL_MS);
+    hedge = setTimeout(() => { if (!done) start(2); }, HEDGE_MS);
+    start(1);
+  });
 }
 
 // ตัวอักษรตกแต่ง (𝐌𝐚𝐢𝐧, ｆｕｌｌ) → ตัวปกติ ไม่งั้นรุ่นเล็กแปลมั่ว — ทำเฉพาะช่วงนี้ ห้าม NFKC ทั้งข้อความเพราะสระอำไทยจะเพี้ยน
@@ -182,19 +220,17 @@ async function translateForReading(rawText, source) {
   const nothing = { translated: '', detectedSource: source || 'auto', provider: 'local', status: 'names_only' };
   if (!hasThai(text) && !hasWords(text)) return nothing;
   const good = (r) => !!r && r.status !== 'unclear' && r.status !== 'names_only' && hasThai(r.translated);
-  const first = await translateViaGemini(text, 'th', source, READ_RULES);
-  if (good(first)) return { ...first, status: 'translated' };
-  // แปลซ้ำ 2 รุ่นพร้อมกัน (รุ่นใหญ่ช้า/คนใช้เยอะบ่อย จึงมีตัวสำรองเสมอ) — เลือกรุ่นใหญ่ก่อนถ้าได้ผล
-  const key = process.env.GEMINI_API_KEY;
-  const tries = await Promise.all(READ_RETRY_MODELS.map((m) => callGeminiSafe(m, key, text, 'th', source, READ_RULES).catch(() => null)));
-  const best = tries.find(good);
-  if (best) return { ...best, status: 'translated' };
-  const namesOnly = first.status === 'names_only' && tries.some((r) => r && r.status === 'names_only');
-  return { ...first, translated: '', status: namesOnly ? 'names_only' : 'unclear' };
+  const { key, models } = geminiSetup();
+  const { win, results, err } = await raceModels(models.slice(0, 3),
+    (m, ms) => callGeminiSafe(m, key, text, 'th', source, READ_RULES, ms), good);
+  if (win) return { ...win, status: 'translated' };
+  if (!results.length) throw err;
+  // ต้องมี 2 รุ่นเห็นตรงกันว่ามีแต่ชื่อ/โค้ด ไม่งั้นบอกว่าแปลไม่ได้
+  const namesOnly = results.filter((x) => x.status === 'names_only').length >= 2;
+  return { ...results[0], translated: '', status: namesOnly ? 'names_only' : 'unclear' };
 }
-const READ_RETRY_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
 
-async function callGeminiModel(model, key, text, target, source, withThinkingOff, rules = GEMINI_RULES) {
+async function callGeminiModel(model, key, text, target, source, withThinkingOff, rules = GEMINI_RULES, timeoutMs = 8000) {
   const reading = rules === READ_RULES;
   const targetName = LANG_NAMES[target] || target;
   const sourceHint = source && source !== 'auto' ? `Source language: ${LANG_NAMES[source] || source}.` : 'Detect the source language.';
@@ -223,7 +259,7 @@ async function callGeminiModel(model, key, text, target, source, withThinkingOff
         generationConfig,
       }),
     },
-    8000,
+    timeoutMs,
   );
   if (!r.ok) {
     let detail = '';
@@ -244,28 +280,18 @@ async function callGeminiModel(model, key, text, target, source, withThinkingOff
   return { translated, detectedSource: detected, provider: `gemini:${model}`, ...(status ? { status } : {}) };
 }
 
-async function translateViaGemini(text, target, source, rules = GEMINI_RULES) {
+function geminiSetup() {
   const key = (typeof process !== 'undefined' && process.env && process.env.GEMINI_API_KEY) || '';
   if (!key) throw new Error('ยังไม่ได้ตั้งค่า GEMINI_API_KEY');
   const envModel = (process.env.GEMINI_MODEL || '').trim();
-  const models = envModel ? [envModel, ...GEMINI_MODELS.filter((m) => m !== envModel)] : GEMINI_MODELS;
-  let lastErr;
-  for (const model of models) {
-    try {
-      return await callGeminiModel(model, key, text, target, source, true, rules);
-    } catch (err) {
-      lastErr = err;
-      // ล้มให้เร็ว (04/12 — เดิมไล่ลองทุกรุ่นจนช้ามาก): 404 = ไม่มีรุ่นนี้แล้ว → ข้ามไปรุ่นถัดไป,
-      // 400 ที่เกี่ยวกับ thinking → ลองรุ่นเดิมซ้ำแบบไม่ส่ง thinkingConfig; อย่างอื่น (คีย์ผิด/โควตาหมด/ประเทศไม่รองรับ/หมดเวลา) หยุดทันที
-      if (err.status === 400 && /thinking/i.test(err.detail || '')) {
-        return await callGeminiModel(model, key, text, target, source, false, rules);
-      }
-      // 404 = ไม่มีรุ่นนี้, 429/500/503 = รุ่นนี้คนใช้เยอะ/ล่มชั่วคราว (เจอจริง 04/12: 2.5-flash ตอบ 503) → ลองรุ่นถัดไป
-      // อย่างอื่น (คีย์ผิด 401/403, คำขอผิด 400) หยุดทันที ลองรุ่นอื่นก็ไม่ช่วย
-      if (![404, 429, 500, 503].includes(err.status) && err.name !== 'AbortError') throw err;
-    }
-  }
-  throw lastErr;
+  return { key, models: envModel ? [envModel, ...GEMINI_MODELS.filter((m) => m !== envModel)] : GEMINI_MODELS };
+}
+
+async function translateViaGemini(text, target, source) {
+  const { key, models } = geminiSetup();
+  const { win, err } = await raceModels(models, (m, ms) => callGeminiSafe(m, key, text, target, source, GEMINI_RULES, ms), () => true);
+  if (win) return win;
+  throw err;
 }
 
 // ตัวเลขในต้นฉบับต้องอยู่ครบในคำแปล (กันแปลราคา/จำนวน/ID ผิด) — คืนรายการที่หายไปให้หน้าเว็บเตือน
