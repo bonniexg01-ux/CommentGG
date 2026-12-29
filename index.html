@@ -315,8 +315,8 @@
 
   /* ---------------- Main ---------------- */
   .main{max-width:1240px; margin:0 auto; padding:26px 18px 46px;}
-  /* หน้าจัดการเพจ/จัดการทีม: กว้างเต็มจอ */
-  @media (min-width:761px){ .main.wide{ max-width:1800px; padding-left:24px; padding-right:24px; } .main.wide table{ font-size:13.5px !important; } }
+  /* ทุกหน้ากว้างเกือบเต็มจอ (เกิน 1800px จะอ่านยาก) */
+  @media (min-width:761px){ .main{ max-width:1800px; padding-left:24px; padding-right:24px; } .main.wide table{ font-size:13.5px !important; } }
   .content-card{
     background:var(--surface); border-radius:22px; padding:26px 26px 10px;
     box-shadow:0 6px 24px rgba(124,85,73,.10); border:1px solid var(--surface);
@@ -2958,7 +2958,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 15:15';
+const APP_VERSION = '29/12 15:21';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
