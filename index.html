@@ -6,7 +6,7 @@
 <title>CommentGG</title>
 <!-- ติดตั้งเป็นแอปบนมือถือ/คอม (PWA) — ไม่กระทบการเปิดผ่านเบราว์เซอร์ปกติ -->
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#02314B" />
+<meta name="theme-color" content="#2F2721" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -57,157 +57,6 @@
   /* High-contrast card approach (เหมือนที่ทำกับธีมพีชเฮเซลนัทโหมดมืด): การ์ด/รายการคอมเมนต์เป็นพื้น
      ขาว/เกือบขาวอ่านง่ายเหมือนโหมดสว่างเดิม มีแค่ "รอบนอกสุด" (body) กับแถบบนสุด (topbar) เท่านั้นที่
      เป็นกรมท่าเข้ม ให้ยังรู้สึกว่าอยู่ใน dark mode — badge/กล่องคำตอบ ใช้โทนพาสเทลแบบเดียวกับโหมดสว่าง */
-  html[data-theme="bearNavy"][data-mode="dark"]{
-    --navy:#1E293B;         /* กรมท่าเข้ม (slate navy) — top bar เป็นชั้น "แผงหลัก" เข้มกว่า body นิดหน่อย */
-    --navy-2:#16202B;
-    --bg:#0B192C;           /* กรมท่าเข้มสุด — พื้นหลังรอบนอกสุด (นอกการ์ด) */
-    --surface:#FFFFFF;      /* การ์ด/รายการคอมเมนต์ — ขาวสว่าง อ่านง่ายเหมือนโหมดสว่างเดิม */
-    --border:#E2E8F0;
-    --text:#0F172A;         /* กรมท่าเข้มเกือบดำ — หัวข้อ/ชื่อผู้ใช้/เนื้อความ */
-    --text-dim:#64748B;     /* เทาสเลท — เวลา/ชื่อเพจ/ข้อความรอง */
-    --text-faint:#94A3B8;
-    --green:#679CBE;        /* คงสี accent เดิมไว้ (ไม่เกี่ยวกับพื้นการ์ด) */
-    --green-soft:#E8F1F6;   /* badge — ใช้ค่าเดียวกับโหมดสว่าง พาสเทลบนการ์ดขาวเข้ากันดี */
-    --green-text:#2C5C78;
-    --red:#C21121;
-    --red-soft:#FBE4E6;
-    --red-text:#A10E1B;
-    --blue-soft:#E8F1F6;
-    --blue-text:#2C5C78;
-    --peach-blue:#679CBE;
-    --peach-cream:#F1F5F9;
-    --hover-bg:#F1F5F9;     /* ปุ่มไอคอน/hover — เทาสเลทอ่อน */
-    --neutral-soft:#E7ECEF;
-    --neutral-text:#4B5C66;
-    --reply-soft:#F1F5F9;   /* กล่องคำตอบด้านใน — เทาสเลทอ่อน/ฟ้าน้ำแข็ง แยกจากการ์ดขาวชัดเจน */
-    --reply-text:#0F172A;   /* ตัวหนังสือในกล่องคำตอบ — เข้มอ่านง่าย */
-    --tag-urgent-soft:#FBEBC8;
-    --tag-urgent-text:#8A5A12;
-  }
-  /* ---- ธีมสี "พีชเฮเซลนัท" (甜桃榛果 — ธีมเดิมของเว็บก่อนเพิ่มระบบธีม) — Warm Chocolate / Cream ---- */
-  html[data-theme="peachHazelnut"]{
-    --navy:#7C5549;
-    --navy-2:#5E4038;
-    --bg:#FFF6E9;
-    --surface:#ffffff;
-    --border:#EFE1CE;
-    --text:#2b211d;
-    --text-dim:#6b5d55;
-    --text-faint:#a8988c;
-    --green:#DDA4B4;
-    --green-soft:#FBEEF1;
-    --green-text:#9C5468;
-    --red:#dc2626;
-    --red-soft:#fee2e2;
-    --red-text:#b91c1c;
-    --blue-soft:#E4EEF9;
-    --blue-text:#3B6591;
-    --peach-blue:#78A5CE;
-    --peach-cream:#FFF0D9;
-    --hover-bg:#f7f0ea;
-    --neutral-soft:#f3f4f6;
-    --neutral-text:#4b5563;
-    --reply-soft:#E4EEF9;
-    --reply-text:#3B6591;
-    --tag-urgent-soft:#FBEEF1;
-    --tag-urgent-text:#9C5468;
-  }
-  /* โหมดมืดของธีม "พีชเฮเซลนัท" — คงโทนช็อกโกแลตอุ่น/ครีมพาสเทลแบบเดียวกับโหมดสว่างไว้ทั้งหมด
-     (ไม่ใช้ดำ/เทาล้วนแบบธีมอื่นทั่วไป) แค่ปรับ contrast ให้อ่านง่ายในที่มืด: พื้นหลังเป็นน้ำตาลช็อกโกแลต
-     เข้ม การ์ด/พื้นผิวเป็นน้ำตาลเข้มรองลงมา (ให้เห็นขอบการ์ดชัดกับพื้นหลังรอบนอก) ตัวหนังสือเป็นครีม/
-     ขาวอุ่นแทนสีดำ (สลับกับโหมดสว่างที่ตัวหนังสือเข้ม/พื้นหลังอ่อน) ป้าย badge และกล่องคำตอบยังใช้
-     โทนชมพูพีช/น้ำตาลอุ่นเดิม แค่ปรับให้ตัดกับพื้นมืดได้ชัดขึ้น */
-  /* High-contrast card approach: การ์ด/กล่องคอมเมนต์ยังคงเป็นพื้นสว่างครีม/ขาวเหมือนโหมดสว่างเดิม
-     (อ่านง่ายสุด ไม่ต้องปรับสายตา) มีแค่ "พื้นหลังรอบนอกสุด" (body/topbar) เท่านั้นที่เป็นน้ำตาล
-     ช็อกโกแลตเข้ม ให้ยังรู้สึกว่าอยู่ใน dark mode แต่ตัวการ์ด/badge/ปุ่ม ยังคงโทนสีพาสเทลแบบเดิมของ
-     ธีมพีชเฮเซลนัทไว้เกือบทั้งหมด (--green/--red/--blue-soft ฯลฯ จึงใช้ค่าเดียวกับโหมดสว่าง) */
-  html[data-theme="peachHazelnut"][data-mode="dark"]{
-    --navy:#3A2C26;         /* มอคค่าเข้ม — top bar (เป็นส่วน "รอบนอก" เท่านั้น ไม่ใช่การ์ด) */
-    --navy-2:#2C211C;
-    --bg:#211815;           /* ช็อกโกแลตเข้ม — พื้นหลังรอบนอกสุด (นอกการ์ด) */
-    --surface:#FFFDF9;      /* การ์ด/รายการคอมเมนต์ — ครีมขาวสว่าง ให้อ่านง่ายเหมือนโหมดสว่างเดิม */
-    --border:#E8DFD3;       /* เส้นขอบอ่อนแบบโหมดสว่าง (การ์ดเป็นพื้นสว่างแล้ว border เข้มจะแปลกตา) */
-    --text:#2B1D19;         /* น้ำตาลเข้มเกือบดำ — หัวข้อ/ชื่อผู้ใช้/เนื้อความ (ตัดกับการ์ดสว่างชัด) */
-    --text-dim:#6E5B53;     /* น้ำตาลเข้มนวล — เวลา/ข้อความรอง */
-    --text-faint:#9C8A7E;
-    --green:#DDA4B4;        /* ใช้ค่าเดียวกับโหมดสว่าง — พาสเทลบนพื้นการ์ดสว่างยังเข้ากันดี */
-    --green-soft:#FBEEF1;
-    --green-text:#9C5468;
-    --red:#dc2626;
-    --red-soft:#fee2e2;
-    --red-text:#b91c1c;
-    --blue-soft:#E4EEF9;    /* ป้าย "ตอบแล้ว" / ลิงก์ / bulk bar — ใช้ค่าเดียวกับโหมดสว่าง (ฟ้าพาสเทล)
-                                ตั้งใจแยกออกจาก --reply-soft ด้านล่าง กันไม่ให้สีป้าย "ตอบแล้ว" ไปชน
-                                กับสีกล่องคำตอบจนแยกไม่ออก */
-    --blue-text:#3B6591;
-    --peach-blue:#78A5CE;
-    --peach-cream:#F5EFE6;
-    --hover-bg:#F5EFE6;     /* ปุ่มไอคอน/hover — ครีมอ่อนกว่าการ์ดนิดหน่อย ให้เห็นสถานะ hover ชัด */
-    --neutral-soft:#EFE9E2;
-    --neutral-text:#5C463D;
-    --reply-soft:#EBE3D8;   /* กล่องคำตอบด้านใน (เฉพาะจุดนี้เท่านั้น) — ครีมเข้มกว่าการ์ดเล็กน้อย */
-    --reply-text:#2B1D19;   /* ตัวหนังสือในกล่องคำตอบ — น้ำตาลเข้มอ่านง่าย */
-    --tag-urgent-soft:#FBEEF1;
-    --tag-urgent-text:#9C5468;
-  }
-  /* ---- ธีมสี "ลาเวนเดอร์คุโรมิ" — Pastel Lavender & Butter Yellow (สว่าง) / Kuromi Dark Purple (มืด) ---- */
-  html[data-theme="kuromiLavender"]{
-    --navy:#9B7FD4;         /* ม่วงลาเวนเดอร์เข้ม — top bar */
-    --navy-2:#7F63B8;
-    --bg:#F9FCDA;           /* ครีมเหลืองอ่อน — พื้นหลังรอบนอก */
-    --surface:#ffffff;
-    --border:#E9D2FA;       /* ลาเวนเดอร์อ่อน — เส้นขอบ */
-    --text:#2E2833;
-    --text-dim:#6B5B7A;
-    --text-faint:#A79BB0;
-    --green:#CFBCF6;        /* ม่วงลาเวนเดอร์ — accent หลัก */
-    --green-soft:#F1E9FC;
-    --green-text:#6B4FA0;
-    --red:#D97A93;          /* ชมพูโรสฝุ่น — ใช้กับป้าย "ซ่อนแล้ว" */
-    --red-soft:#FBE4EA;
-    --red-text:#B03A57;
-    --blue-soft:#FCF8CC;    /* เหลืองบัตเตอร์อ่อน — ป้าย "ตอบแล้ว" แยกโทนจากม่วง/ชมพูชัดเจน */
-    --blue-text:#8A7A1F;
-    --peach-blue:#CFBCF6;
-    --peach-cream:#FAFAB4;
-    --hover-bg:#F3ECFC;
-    --neutral-soft:#EDE7F2;
-    --neutral-text:#6B5B7A;
-    --reply-soft:#FCF8E3;   /* กล่องคำตอบด้านใน — บัตเตอร์ครีมอ่อนกว่าการ์ด */
-    --reply-text:#2E2833;
-    --tag-urgent-soft:#E9D2FA;  /* ป้าย "ต้องตอบกลับ" — ม่วงลาเวนเดอร์ */
-    --tag-urgent-text:#6B4FA0;
-  }
-  /* High-contrast card approach (เหมือน 2 ธีมด้านบน): การ์ด/รายการคอมเมนต์เป็นพื้นขาวนวล/ม่วงพาสเทล
-     สว่างมาก อ่านง่ายเหมือนโหมดสว่างเดิม มีแค่ "รอบนอกสุด" (body) กับแถบบนสุด (topbar) เท่านั้นที่ยัง
-     เป็นม่วงเข้มสไตล์คุโรมิ — badge/กล่องคำตอบ ใช้โทนพาสเทลแบบเดียวกับโหมดสว่าง */
-  html[data-theme="kuromiLavender"][data-mode="dark"]{
-    --navy:#3D3545;         /* เทา-ม่วงเข้มขึ้นมาเล็กน้อย — top bar เป็นชั้น "แผงหลัก" แยกจาก body */
-    --navy-2:#322B3A;
-    --bg:#2E2833;           /* ม่วงเข้มเกือบดำ (Kuromi) — พื้นหลังรอบนอกสุด (นอกการ์ด) */
-    --surface:#FAF8FC;      /* การ์ด/รายการคอมเมนต์ — ขาวนวล/ม่วงพาสเทลสว่างมาก อ่านง่าย */
-    --border:#E5D9ED;
-    --text:#2E2833;         /* ม่วงเข้ม/ดำ — หัวข้อ/ชื่อผู้ใช้/เนื้อความ */
-    --text-dim:#7A6A8C;     /* เทาอมม่วงปานกลาง — เวลา/ข้อความรอง */
-    --text-faint:#A99BB5;
-    --green:#CFBCF6;        /* คงสี accent เดิมไว้ (ไม่เกี่ยวกับพื้นการ์ด) */
-    --green-soft:#F1E9FC;   /* badge — ใช้ค่าเดียวกับโหมดสว่าง พาสเทลบนการ์ดขาวเข้ากันดี */
-    --green-text:#6B4FA0;
-    --red:#D97A93;
-    --red-soft:#FBE4EA;
-    --red-text:#B03A57;
-    --blue-soft:#FCF8CC;
-    --blue-text:#8A7A1F;
-    --peach-blue:#CFBCF6;
-    --peach-cream:#F1E9FC;
-    --hover-bg:#EFE6F5;     /* ปุ่มไอคอน/hover — ม่วงอ่อนนุ่มนวล */
-    --neutral-soft:#EDE7F2;
-    --neutral-text:#6B5B7A;
-    --reply-soft:#EADDF5;   /* กล่องคำตอบด้านใน — ม่วงพาสเทลอ่อน แยกชั้นจากการ์ดขาวชัดเจน */
-    --reply-text:#2E2833;   /* ตัวหนังสือในกล่องคำตอบ — เข้มอ่านง่าย */
-    --tag-urgent-soft:#E9D2FA;
-    --tag-urgent-text:#6B4FA0;
-  }
   *{box-sizing:border-box;}
   html,body{height:100%;}
   body{
@@ -219,33 +68,6 @@
        เท่านั้น (ไม่ใส่ทุก property กันเปลืองประสิทธิภาพ) การ์ด/ปุ่ม/badge อื่นๆ สืบทอด transition
        ผ่าน .content-card, .btn, .icon-btn ด้านล่างเพิ่มเติม */
     transition: background-color .25s ease, color .25s ease;
-    /* ลายพื้นหลัง "รอยตีนหมี" เข้าธีมมาสคอตหมี — เว้นระยะห่างมากขึ้น (tile ใหญ่ขึ้น รอยน้อยลง จางลง)
-       ตามที่ขอให้ลดความถี่ของอุ้งเท้าลง — คนละชุดสีกับโหมดมืด ดูด้านล่าง */
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg transform='translate(30,32) rotate(-10)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%2302314B' opacity='0.35'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%2302314B' opacity='0.35'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%2302314B' opacity='0.35'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%2302314B' opacity='0.35'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%2302314B' opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate(120,75) rotate(15)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%23679CBE' opacity='0.4'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%23679CBE' opacity='0.4'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%23679CBE' opacity='0.4'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%23679CBE' opacity='0.4'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%23679CBE' opacity='0.4'/%3E%3C/g%3E%3Cg transform='translate(70,135) rotate(20)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%23C21121' opacity='0.28'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%23C21121' opacity='0.28'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%23C21121' opacity='0.28'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%23C21121' opacity='0.28'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%23C21121' opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
-    background-size:170px 170px;
-    background-repeat:repeat;
-  }
-  html[data-theme="bearNavy"][data-mode="dark"] body{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg transform='translate(30,32) rotate(-10)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%23679CBE' opacity='0.25'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%23679CBE' opacity='0.25'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%23679CBE' opacity='0.25'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%23679CBE' opacity='0.25'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%23679CBE' opacity='0.25'/%3E%3C/g%3E%3Cg transform='translate(120,75) rotate(15)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%23E3B94A' opacity='0.2'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%23E3B94A' opacity='0.2'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%23E3B94A' opacity='0.2'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%23E3B94A' opacity='0.2'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%23E3B94A' opacity='0.2'/%3E%3C/g%3E%3Cg transform='translate(70,135) rotate(20)'%3E%3Cellipse cx='0' cy='3.2' rx='5.0' ry='4.0' fill='%23C21121' opacity='0.2'/%3E%3Ccircle cx='-6.5' cy='-3.6' r='2.0' fill='%23C21121' opacity='0.2'/%3E%3Ccircle cx='-2.4' cy='-5.6' r='2.0' fill='%23C21121' opacity='0.2'/%3E%3Ccircle cx='2.4' cy='-5.6' r='2.0' fill='%23C21121' opacity='0.2'/%3E%3Ccircle cx='6.5' cy='-3.6' r='2.0' fill='%23C21121' opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
-  }
-  /* ธีมเดิม "พีชเฮเซลนัท" ใช้ลายดาวแบบเดิม (ไม่ใช่รอยตีนหมี) ทั้งโหมดสว่างและมืด */
-  html[data-theme="peachHazelnut"] body{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M18 17 L19.5 20.5 L23 22 L19.5 23.5 L18 27 L16.5 23.5 L13 22 L16.5 20.5 Z' fill='%2378A5CE' opacity='0.55'/%3E%3Cpath d='M58 12 L59.3 15 L62.5 16.3 L59.3 17.6 L58 20.7 L56.7 17.6 L53.5 16.3 L56.7 15 Z' fill='%23DDA4B4' opacity='0.6'/%3E%3Cpath d='M35 55 L36.5 58.5 L40.2 60 L36.5 61.5 L35 65 L33.5 61.5 L29.8 60 L33.5 58.5 Z' fill='%237C5549' opacity='0.4'/%3E%3Cpath d='M75 62 L76 64.3 L78.4 65.3 L76 66.3 L75 68.6 L74 66.3 L71.6 65.3 L74 64.3 Z' fill='%2378A5CE' opacity='0.45'/%3E%3Cpath d='M8 60 L9 62.3 L11.4 63.3 L9 64.3 L8 66.6 L7 64.3 L4.6 63.3 L7 62.3 Z' fill='%23DDA4B4' opacity='0.45'/%3E%3C/svg%3E");
-  }
-  html[data-theme="peachHazelnut"][data-mode="dark"] body{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M18 17 L19.5 20.5 L23 22 L19.5 23.5 L18 27 L16.5 23.5 L13 22 L16.5 20.5 Z' fill='%239CC3E3' opacity='0.4'/%3E%3Cpath d='M58 12 L59.3 15 L62.5 16.3 L59.3 17.6 L58 20.7 L56.7 17.6 L53.5 16.3 L56.7 15 Z' fill='%23E8B9C5' opacity='0.45'/%3E%3Cpath d='M35 55 L36.5 58.5 L40.2 60 L36.5 61.5 L35 65 L33.5 61.5 L29.8 60 L33.5 58.5 Z' fill='%238B6559' opacity='0.3'/%3E%3Cpath d='M75 62 L76 64.3 L78.4 65.3 L76 66.3 L75 68.6 L74 66.3 L71.6 65.3 L74 64.3 Z' fill='%239CC3E3' opacity='0.35'/%3E%3Cpath d='M8 60 L9 62.3 L11.4 63.3 L9 64.3 L8 66.6 L7 64.3 L4.6 63.3 L7 62.3 Z' fill='%23E8B9C5' opacity='0.35'/%3E%3C/svg%3E");
-  }
-  /* ธีม "ลาเวนเดอร์คุโรมิ" ใช้ลาย Polka Dot กระจายๆ ขนาดเล็ก-ใหญ่ปนกัน (ไม่เรียงตารางถี่ๆ แบบ
-     radial-gradient ตรงๆ เพราะดูแข็งทื่อเกินไปตามที่ท้วงมา) เข้ารหัสเป็น SVG tile แบบเดียวกับลาย
-     รอยตีนหมี/ดาวของธีมอื่น กระจายตำแหน่ง/ขนาด/ความโปร่งแสงจุดให้ดูเป็นธรรมชาติมากขึ้น */
-  html[data-theme="kuromiLavender"] body{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='18' cy='22' r='6' fill='%23CFBCF6' opacity='0.5'/%3E%3Ccircle cx='52' cy='14' r='3' fill='%23FAFAB4' opacity='0.6'/%3E%3Ccircle cx='95' cy='28' r='8' fill='%23CFBCF6' opacity='0.35'/%3E%3Ccircle cx='128' cy='18' r='4' fill='%23E9D2FA' opacity='0.55'/%3E%3Ccircle cx='30' cy='62' r='4' fill='%23FAFAB4' opacity='0.55'/%3E%3Ccircle cx='70' cy='55' r='7' fill='%23CFBCF6' opacity='0.4'/%3E%3Ccircle cx='110' cy='70' r='3' fill='%23E9D2FA' opacity='0.6'/%3E%3Ccircle cx='14' cy='100' r='8' fill='%23E9D2FA' opacity='0.35'/%3E%3Ccircle cx='55' cy='105' r='3' fill='%23CFBCF6' opacity='0.55'/%3E%3Ccircle cx='90' cy='112' r='5' fill='%23FAFAB4' opacity='0.5'/%3E%3Ccircle cx='132' cy='95' r='6' fill='%23CFBCF6' opacity='0.4'/%3E%3Ccircle cx='40' cy='135' r='3' fill='%23E9D2FA' opacity='0.55'/%3E%3Ccircle cx='78' cy='138' r='6' fill='%23FAFAB4' opacity='0.4'/%3E%3Ccircle cx='118' cy='133' r='4' fill='%23CFBCF6' opacity='0.5'/%3E%3C/svg%3E");
-    background-size: 150px 150px;
-  }
-  html[data-theme="kuromiLavender"][data-mode="dark"] body{
-    /* เพิ่มสีชมพู/ทองให้จุดโหมดมืดด้วย (เดิมมีแค่ม่วง 2 เฉด ดูจืดไป) ให้มีสีสันหลากหลายแบบเดียวกับ
-       โหมดสว่าง แต่ยังคงความโปร่งแสงต่ำให้ดูนุ่มนวล ไม่แย่งซีนการ์ดสว่างตรงกลาง */
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='18' cy='22' r='6' fill='%23D7B6D6' opacity='0.18'/%3E%3Ccircle cx='52' cy='14' r='3' fill='%23F0A8C0' opacity='0.28'/%3E%3Ccircle cx='95' cy='28' r='8' fill='%23C7B9C7' opacity='0.14'/%3E%3Ccircle cx='128' cy='18' r='4' fill='%23F0DFA0' opacity='0.22'/%3E%3Ccircle cx='30' cy='62' r='4' fill='%23F0A8C0' opacity='0.24'/%3E%3Ccircle cx='70' cy='55' r='7' fill='%23D7B6D6' opacity='0.16'/%3E%3Ccircle cx='110' cy='70' r='3' fill='%23F0DFA0' opacity='0.26'/%3E%3Ccircle cx='14' cy='100' r='8' fill='%23C7B9C7' opacity='0.13'/%3E%3Ccircle cx='55' cy='105' r='3' fill='%23D7B6D6' opacity='0.24'/%3E%3Ccircle cx='90' cy='112' r='5' fill='%23F0A8C0' opacity='0.2'/%3E%3Ccircle cx='132' cy='95' r='6' fill='%23F0DFA0' opacity='0.16'/%3E%3Ccircle cx='40' cy='135' r='3' fill='%23C7B9C7' opacity='0.22'/%3E%3Ccircle cx='78' cy='138' r='6' fill='%23D7B6D6' opacity='0.16'/%3E%3Ccircle cx='118' cy='133' r='4' fill='%23F0A8C0' opacity='0.2'/%3E%3C/svg%3E");
   }
   /* ค่าเริ่มต้นของไอคอน SVG ทุกตัวในเว็บ — เผื่อจุดไหนลืมกำหนดขนาดเฉพาะไว้ (เช่นไอคอนในตาราง
      "จัดการเพจ" ที่เพิ่งเจอว่าโผล่มาใหญ่เบ้อเริ่มทั้งที่ viewBox ถูกต้อง เพราะไม่มี CSS ควบคุมขนาด
@@ -1023,9 +845,9 @@
     --navy:#3F5E9E; --navy-2:#345089; --bg:#DCE6F5;
     --surface:rgba(255,255,255,.62); --glass-solid:rgba(250,252,255,.95);
     --glass-card:rgba(250,252,255,.74); --glass-line:rgba(255,255,255,.85); --glass-shadow:0 10px 34px rgba(58,80,130,.16);
-    --glass-accent:linear-gradient(135deg,#D9653A,#BC4A2C); --glass-accent-line:#D9653A;
+    --glass-accent:linear-gradient(135deg,#C04E26,#A8401F); --glass-accent-line:#D9653A;
     --border:rgba(86,110,160,.24);
-    --text:#1E2A44; --text-dim:#465473; --text-faint:#5F6D8B;
+    --text:#1E2A44; --text-dim:#465473; --text-faint:#4E5B78;
     --green:#D9653A; --green-soft:rgba(222,108,62,.14); --green-text:#A33F1E;
     --red:#C7323C; --red-soft:rgba(214,60,70,.13); --red-text:#A3202B;
     --blue-soft:rgba(63,94,158,.15); --blue-text:#2F4C8A;
@@ -1035,12 +857,12 @@
     --tag-urgent-soft:rgba(236,160,40,.26); --tag-urgent-text:#7F4C00;
   }
   html[data-theme="glass"][data-mode="dark"]{
-    --navy:#C2532F; --navy-2:#A94425; --bg:#43537A;
-    --surface:rgba(255,255,255,.1); --glass-solid:rgba(56,71,108,.96);
-    --glass-card:rgba(50,64,101,.68); --glass-line:rgba(255,255,255,.2); --glass-shadow:0 12px 36px rgba(18,26,50,.32);
-    --glass-accent:linear-gradient(135deg,#D9653A,#BC4A2C); --glass-accent-line:#FFB08A;
+    --navy:#B84A27; --navy-2:#A94425; --bg:#1D2742;
+    --surface:rgba(255,255,255,.1); --glass-solid:rgba(38,49,80,.98);
+    --glass-card:rgba(34,44,74,.8); --glass-line:rgba(255,255,255,.16); --glass-shadow:0 12px 36px rgba(18,26,50,.32);
+    --glass-accent:linear-gradient(135deg,#C04E26,#A8401F); --glass-accent-line:#FFB08A;
     --border:rgba(255,255,255,.17);
-    --text:#F6F8FD; --text-dim:#D5DDEE; --text-faint:#B4C0DA;
+    --text:#F6F8FD; --text-dim:#D5DDEE; --text-faint:#C0CAE0;
     --green:#FFA578; --green-soft:rgba(255,150,100,.2); --green-text:#FFC9AC;
     --red:#FF9A9A; --red-soft:rgba(255,95,95,.2); --red-text:#FFC4C4;
     --blue-soft:rgba(130,215,195,.2); --blue-text:#B5F0E0;
@@ -1062,10 +884,10 @@
   }
   html[data-theme="glass"][data-mode="dark"] body::before{
     background:
-      radial-gradient(44vw 40vw at 88% 78%, rgba(226,132,104,.5), transparent 70%),
-      radial-gradient(40vw 36vw at 58% 0%, rgba(140,162,222,.6), transparent 70%),
+      radial-gradient(44vw 40vw at 88% 78%, rgba(206,110,82,.38), transparent 70%),
+      radial-gradient(40vw 36vw at 58% 0%, rgba(96,120,190,.42), transparent 70%),
       radial-gradient(46vw 46vw at 0% 90%, rgba(98,88,156,.55), transparent 70%),
-      linear-gradient(160deg,#53669A 0%,#43537A 50%,#4B4A72 100%);
+      linear-gradient(160deg,#2A3760 0%,#1D2742 50%,#2A2747 100%);
   }
   html[data-theme^="glass"] body:not(.needs-clockin) .wake-cat{ z-index:-2; }
 
@@ -1086,7 +908,7 @@
   html[data-theme^="glass"] .modal-backdrop{ background:rgba(28,38,70,.42); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); }
   html[data-theme^="glass"] .presence-dot{ border-color:var(--glass-solid); }
   html[data-theme="glass"] select option{ background:#fff; color:#1E2A44; }
-  html[data-theme="glass"][data-mode="dark"] select option{ background:#38476C; color:#F6F8FD; }
+  html[data-theme="glass"][data-mode="dark"] select option{ background:#263150; color:#F6F8FD; }
   html[data-theme^="glass"] ::placeholder{ color:var(--text-faint); opacity:1; }
 
   /* แถบบน + ปุ่ม */
@@ -1139,10 +961,10 @@
   /* การ์ดสรุปตัวเลขด้านบน (มีเฉพาะธีม glass — ดู renderGlassStats) */
   .glass-stats{ display:grid; grid-template-columns:repeat(4,1fr) 1.15fr; gap:14px; margin-bottom:18px; }
   .gs-card{ border-radius:20px; padding:13px 18px; display:flex; flex-direction:column; justify-content:center; color:#fff; min-width:0; border:1px solid rgba(255,255,255,.4); box-shadow:var(--glass-shadow); }
-  .gs-card.c1{ background:linear-gradient(140deg,#D9653A,#B8452B); }
-  .gs-card.c2{ background:linear-gradient(140deg,#6279BE,#4A5D9E); }
-  .gs-card.c3{ background:linear-gradient(140deg,#B0791F,#8F5E12); }
-  .gs-card.c4{ background:linear-gradient(140deg,#2F8C80,#1F6E66); cursor:pointer; transition:transform .15s ease; }
+  .gs-card.c1{ background:linear-gradient(140deg,#C04E26,#A33A1E); }
+  .gs-card.c2{ background:linear-gradient(140deg,#5468AB,#40528F); }
+  .gs-card.c3{ background:linear-gradient(140deg,#946213,#7A4F0C); }
+  .gs-card.c4{ background:linear-gradient(140deg,#26786D,#1A5F57); cursor:pointer; transition:transform .15s ease; }
   .gs-card.c4:hover{ transform:translateY(-2px); }
   .gs-label{ font-size:13px; font-weight:600; }
   .gs-num{ font-size:32px; font-weight:800; line-height:1.25; font-variant-numeric:tabular-nums; }
@@ -1162,7 +984,7 @@
   /* ================================================================
      ธีม "กลาสพลบค่ำ" (glassDusk) — กระจกใสบนท้องฟ้าพลบค่ำ ตัวหนังสือขาว (เพิ่มเมื่อ 29/12/2026)
      ใช้กฎร่วมกับธีม glass ผ่าน html[data-theme^="glass"] ด้านบน ตรงนี้มีเฉพาะสี/พื้นหลัง/การ์ดตัวเลข
-     สองโหมดเป็นโทนเข้มทั้งคู่: สว่าง = ฟ้าพลบค่ำมีแสงชมพู, มืด = กลางคืน
+     สีโหมดสว่างอยู่ในบล็อก "แยกโหมดสว่าง/มืด" ด้านล่าง
   ================================================================ */
   html[data-theme="glassDusk"]{
     --navy:#5B6FE0; --navy-2:#4C5FCB; --bg:#2B4A86;
@@ -1201,38 +1023,1004 @@
       linear-gradient(180deg,#12234F 0%,#1D3266 42%,#372F63 72%,#131E42 100%);
   }
   /* แนวเขาไกลๆ ด้านล่างจอ */
+  html[data-theme="glassDusk"] select option{ background:#26386F; color:#fff; }
   html[data-theme="glassDusk"] body::after{
     content:''; position:fixed; left:0; right:0; bottom:0; height:26vh; z-index:-3; pointer-events:none;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L110 84 L210 112 L340 58 L450 98 L570 74 L700 116 L830 50 L940 92 L1060 40 L1200 88 V200 H0Z' fill='%23283C78' fill-opacity='.55'/%3E%3Cpath d='M0 158 L150 124 L290 150 L430 112 L600 154 L760 120 L900 146 L1050 98 L1200 136 V200 H0Z' fill='%23142450' fill-opacity='.8'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
   }
-  html[data-theme="glassDusk"] .topbar::before, html[data-theme="glassDusk"] .content-card::before{
+  html[data-theme^="glass"]:not([data-theme="glass"]) .topbar::before, html[data-theme^="glass"]:not([data-theme="glass"]) .content-card::before{
     -webkit-backdrop-filter:blur(20px) saturate(1.2); backdrop-filter:blur(20px) saturate(1.2);
   }
-  html[data-theme="glassDusk"] select option{ background:#26386F; color:#fff; }
-  html[data-theme="glassDusk"] .btn.primary:not(:disabled), html[data-theme="glassDusk"] :is(.tl-fab,.tl-tabs button.on){
+  html[data-theme^="glass"]:not([data-theme="glass"]) .btn.primary:not(:disabled), html[data-theme^="glass"]:not([data-theme="glass"]) :is(.tl-fab,.tl-tabs button.on){
     border:1px solid rgba(255,255,255,.3); box-shadow:0 6px 18px rgba(60,70,190,.42), inset 0 1px 0 rgba(255,255,255,.3);
   }
-  html[data-theme="glassDusk"] .login-btn{ box-shadow:0 12px 26px rgba(60,70,190,.45), inset 0 1px 0 rgba(255,255,255,.3); }
-  html[data-theme="glassDusk"] input:is([type=checkbox],[type=radio]){
+  html[data-theme^="glass"]:not([data-theme="glass"]) .login-btn{ box-shadow:0 12px 26px rgba(60,70,190,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+  html[data-theme^="glass"] input:is([type=checkbox],[type=radio]){
     -webkit-appearance:none; appearance:none; width:16px !important; height:16px !important; flex:none; margin:0; cursor:pointer; vertical-align:middle;
     background:rgba(255,255,255,.12) center / 12px 12px no-repeat; border:1.5px solid rgba(255,255,255,.6) !important; border-radius:5px;
   }
-  html[data-theme="glassDusk"] input[type=radio]{ border-radius:50%; }
-  html[data-theme="glassDusk"] input[type=checkbox]:checked{
-    background-color:#6A7FF0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3 5 8.8 9.6 3.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  html[data-theme^="glass"] input[type=radio]{ border-radius:50%; }
+  html[data-theme^="glass"] input[type=checkbox]:checked{
+    background-color:var(--navy); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3 5 8.8 9.6 3.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
-  html[data-theme="glassDusk"] input[type=radio]:checked{ background:radial-gradient(circle,#fff 0 3px,#6A7FF0 3.5px); }
-  html[data-theme="glassDusk"] .btn.danger{ border-color:rgba(255,150,180,.45); }
+  html[data-theme^="glass"] input[type=radio]:checked{ background:radial-gradient(circle,#fff 0 3px,var(--navy) 3.5px); }
+  html[data-theme^="glass"]:not([data-theme="glass"]) .btn.danger{ border-color:rgba(255,150,180,.45); }
   /* การ์ดตัวเลข: กระจกใสเหมือนกันทุกใบ + กราฟเล็กจากข้อมูลวันนี้ */
-  html[data-theme="glassDusk"] .gs-card{
+  html[data-theme^="glass"]:not([data-theme="glass"]) .gs-card{
     position:relative; background:var(--glass-card); color:var(--text); border-color:var(--glass-line);
     -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
   }
-  html[data-theme="glassDusk"] .gs-label{ color:var(--text-dim); }
-  html[data-theme="glassDusk"] .gs-ring{ background:conic-gradient(#7EA6FF 0, #A78BFA calc(var(--p) * 1%), rgba(255,255,255,.2) 0); }
+  html[data-theme^="glass"]:not([data-theme="glass"]) .gs-label{ color:var(--text-dim); }
+  html[data-theme^="glass"]:not([data-theme="glass"]) .gs-ring{ background:conic-gradient(#7EA6FF 0, #A78BFA calc(var(--p) * 1%), rgba(255,255,255,.2) 0); }
   .gs-spark{ display:block; width:100%; height:34px; margin-top:6px; overflow:visible; }
+  /* ================================================================
+     ธีมชุด Quiet Luxury — ใช้โครงกระจกเดียวกับธีม glass (id ขึ้นต้น glass) ตรงนี้มีเฉพาะสีของแต่ละโทน
+     ค่าตรงนี้เป็นชุดพื้นฐานโทนเข้ม ส่วนที่ต่างกันของแต่ละโหมดอยู่ในบล็อก "แยกโหมดสว่าง/มืด" ด้านล่าง
+  ================================================================ */
+  html[data-theme="glassSand"]{
+    --navy:#897A6A; --navy-2:#6E6154; --bg:#2F2721; --ink:#2F2721;
+    --surface:rgba(246,241,233,0.11); --glass-solid:rgba(89,77,67,0.97);
+    --glass-card:linear-gradient(150deg,rgba(89,77,67,0.66),rgba(47,39,33,0.74)); --glass-line:rgba(246,241,233,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(246,241,233,0.26);
+    --glass-accent:linear-gradient(135deg,#F6F1E9,#DFD1BF); --glass-accent-line:#DFD1BF;
+    --border:rgba(246,241,233,0.18);
+    --text:#F6F1E9; --text-dim:#E9DFD2; --text-faint:#D0C2B0;
+    --green:#DFD1BF; --green-soft:rgba(223,209,191,0.22); --green-text:#F6F1E9;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(223,209,191,0.18); --blue-text:#F6F1E9;
+    --peach-blue:#DFD1BF; --peach-cream:rgba(246,241,233,0.08);
+    --hover-bg:rgba(246,241,233,0.1); --neutral-soft:rgba(246,241,233,0.14); --neutral-text:#E9DFD2;
+    --reply-soft:rgba(157,140,122,0.34); --reply-text:#F6F1E9;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassSand"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(246,241,233,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(157,140,122,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(157,140,122,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(223,209,191,0.34), transparent 72%),
+    #3A312A; }
+  html[data-theme="glassSand"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(246,241,233,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(157,140,122,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(157,140,122,0.32), transparent 72%),
+    #1B1713; }
+  html[data-theme="glassSand"] select option{ background:#594D43; color:#F6F1E9; }
+  html[data-theme="glassDawn"]{
+    --navy:#51657B; --navy-2:#404F61; --bg:#171C24; --ink:#171C24;
+    --surface:rgba(248,242,236,0.11); --glass-solid:rgba(50,62,76,0.97);
+    --glass-card:linear-gradient(150deg,rgba(50,62,76,0.66),rgba(23,28,36,0.74)); --glass-line:rgba(248,242,236,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(248,242,236,0.26);
+    --glass-accent:linear-gradient(135deg,#F8F2EC,#D6A4A8); --glass-accent-line:#D6A4A8;
+    --border:rgba(248,242,236,0.18);
+    --text:#F8F2EC; --text-dim:#E5C7C7; --text-faint:#BC9AA2;
+    --green:#D6A4A8; --green-soft:rgba(214,164,168,0.22); --green-text:#F8F2EC;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(214,164,168,0.18); --blue-text:#F8F2EC;
+    --peach-blue:#D6A4A8; --peach-cream:rgba(248,242,236,0.08);
+    --hover-bg:rgba(248,242,236,0.1); --neutral-soft:rgba(248,242,236,0.14); --neutral-text:#E5C7C7;
+    --reply-soft:rgba(94,117,142,0.34); --reply-text:#F8F2EC;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassDawn"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(248,242,236,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(122,90,96,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(94,117,142,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(214,164,168,0.34), transparent 72%),
+    #1E252F; }
+  html[data-theme="glassDawn"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(248,242,236,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(122,90,96,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(94,117,142,0.32), transparent 72%),
+    #0D1015; }
+  html[data-theme="glassDawn"] select option{ background:#323E4C; color:#F8F2EC; }
+  html[data-theme="glassOcean"]{
+    --navy:#1F4064; --navy-2:#18324F; --bg:#07111F; --ink:#07111F;
+    --surface:rgba(234,243,245,0.11); --glass-solid:rgba(18,39,63,0.97);
+    --glass-card:linear-gradient(150deg,rgba(18,39,63,0.66),rgba(7,17,31,0.74)); --glass-line:rgba(234,243,245,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(234,243,245,0.26);
+    --glass-accent:linear-gradient(135deg,#EAF3F5,#78B0BE); --glass-accent-line:#78B0BE;
+    --border:rgba(234,243,245,0.18);
+    --text:#EAF3F5; --text-dim:#ABCED7; --text-faint:#669AAE;
+    --green:#78B0BE; --green-soft:rgba(120,176,190,0.22); --green-text:#EAF3F5;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(120,176,190,0.18); --blue-text:#EAF3F5;
+    --peach-blue:#78B0BE; --peach-cream:rgba(234,243,245,0.08);
+    --hover-bg:rgba(234,243,245,0.1); --neutral-soft:rgba(234,243,245,0.14); --neutral-text:#ABCED7;
+    --reply-soft:rgba(36,74,115,0.34); --reply-text:#EAF3F5;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassOcean"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(234,243,245,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(53,96,107,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(36,74,115,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(120,176,190,0.34), transparent 72%),
+    #0A1727; }
+  html[data-theme="glassOcean"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(234,243,245,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(53,96,107,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(36,74,115,0.32), transparent 72%),
+    #040A12; }
+  html[data-theme="glassOcean"] select option{ background:#12273F; color:#EAF3F5; }
+  html[data-theme="glassSeoul"]{
+    --navy:#324B86; --navy-2:#273967; --bg:#0C1020; --ink:#0C1020;
+    --surface:rgba(242,237,246,0.11); --glass-solid:rgba(29,43,79,0.97);
+    --glass-card:linear-gradient(150deg,rgba(29,43,79,0.66),rgba(12,16,32,0.74)); --glass-line:rgba(242,237,246,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(242,237,246,0.26);
+    --glass-accent:linear-gradient(135deg,#F2EDF6,#D47B9E); --glass-accent-line:#D47B9E;
+    --border:rgba(242,237,246,0.18);
+    --text:#F2EDF6; --text-dim:#E2AEC6; --text-faint:#B2739E;
+    --green:#D47B9E; --green-soft:rgba(212,123,158,0.22); --green-text:#F2EDF6;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(212,123,158,0.18); --blue-text:#F2EDF6;
+    --peach-blue:#D47B9E; --peach-cream:rgba(242,237,246,0.08);
+    --hover-bg:rgba(242,237,246,0.1); --neutral-soft:rgba(242,237,246,0.14); --neutral-text:#E2AEC6;
+    --reply-soft:rgba(58,88,156,0.34); --reply-text:#F2EDF6;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassSeoul"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(242,237,246,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(122,58,94,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(58,88,156,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(212,123,158,0.34), transparent 72%),
+    #11172C; }
+  html[data-theme="glassSeoul"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(242,237,246,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(122,58,94,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(58,88,156,0.32), transparent 72%),
+    #070913; }
+  html[data-theme="glassSeoul"] select option{ background:#1D2B4F; color:#F2EDF6; }
+  html[data-theme="glassAmber"]{
+    --navy:#90552B; --navy-2:#724222; --bg:#2C170C; --ink:#2C170C;
+    --surface:rgba(250,242,226,0.11); --glass-solid:rgba(90,52,26,0.97);
+    --glass-card:linear-gradient(150deg,rgba(90,52,26,0.66),rgba(44,23,12,0.74)); --glass-line:rgba(250,242,226,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(250,242,226,0.26);
+    --glass-accent:linear-gradient(135deg,#FAF2E2,#E4BE82); --glass-accent-line:#E4BE82;
+    --border:rgba(250,242,226,0.18);
+    --text:#FAF2E2; --text-dim:#EED5AD; --text-faint:#D6AA70;
+    --green:#E4BE82; --green-soft:rgba(228,190,130,0.22); --green-text:#FAF2E2;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(228,190,130,0.18); --blue-text:#FAF2E2;
+    --peach-blue:#E4BE82; --peach-cream:rgba(250,242,226,0.08);
+    --hover-bg:rgba(250,242,226,0.1); --neutral-soft:rgba(250,242,226,0.14); --neutral-text:#EED5AD;
+    --reply-soft:rgba(166,99,50,0.34); --reply-text:#FAF2E2;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassAmber"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(250,242,226,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(166,99,50,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(166,99,50,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(228,190,130,0.34), transparent 72%),
+    #381F10; }
+  html[data-theme="glassAmber"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(250,242,226,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(166,99,50,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(166,99,50,0.32), transparent 72%),
+    #1A0D07; }
+  html[data-theme="glassAmber"] select option{ background:#5A341A; color:#FAF2E2; }
+  html[data-theme="glassChampagne"]{
+    --navy:#78756F; --navy-2:#5F5C58; --bg:#242321; --ink:#242321;
+    --surface:rgba(249,245,235,0.11); --glass-solid:rgba(75,73,69,0.97);
+    --glass-card:linear-gradient(150deg,rgba(75,73,69,0.66),rgba(36,35,33,0.74)); --glass-line:rgba(249,245,235,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(249,245,235,0.26);
+    --glass-accent:linear-gradient(135deg,#F9F5EB,#E2D4B7); --glass-accent-line:#E2D4B7;
+    --border:rgba(249,245,235,0.18);
+    --text:#F9F5EB; --text-dim:#ECE3CE; --text-faint:#CFC3AB;
+    --green:#E2D4B7; --green-soft:rgba(226,212,183,0.22); --green-text:#F9F5EB;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(226,212,183,0.18); --blue-text:#F9F5EB;
+    --peach-blue:#E2D4B7; --peach-cream:rgba(249,245,235,0.08);
+    --hover-bg:rgba(249,245,235,0.1); --neutral-soft:rgba(249,245,235,0.14); --neutral-text:#ECE3CE;
+    --reply-soft:rgba(139,135,128,0.34); --reply-text:#F9F5EB;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassChampagne"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(249,245,235,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(139,135,128,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(139,135,128,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(226,212,183,0.34), transparent 72%),
+    #2E2D2B; }
+  html[data-theme="glassChampagne"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(249,245,235,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(139,135,128,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(139,135,128,0.32), transparent 72%),
+    #151413; }
+  html[data-theme="glassChampagne"] select option{ background:#4B4945; color:#F9F5EB; }
+  html[data-theme="glassClay"]{
+    --navy:#944E40; --navy-2:#794035; --bg:#3B1E1B; --ink:#3B1E1B;
+    --surface:rgba(248,236,228,0.11); --glass-solid:rgba(100,52,44,0.97);
+    --glass-card:linear-gradient(150deg,rgba(100,52,44,0.66),rgba(59,30,27,0.74)); --glass-line:rgba(248,236,228,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(248,236,228,0.26);
+    --glass-accent:linear-gradient(135deg,#F8ECE4,#DFB39E); --glass-accent-line:#DFB39E;
+    --border:rgba(248,236,228,0.18);
+    --text:#F8ECE4; --text-dim:#EACDBE; --text-faint:#D39F8B;
+    --green:#DFB39E; --green-soft:rgba(223,179,158,0.22); --green-text:#F8ECE4;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(223,179,158,0.18); --blue-text:#F8ECE4;
+    --peach-blue:#DFB39E; --peach-cream:rgba(248,236,228,0.08);
+    --hover-bg:rgba(248,236,228,0.1); --neutral-soft:rgba(248,236,228,0.14); --neutral-text:#EACDBE;
+    --reply-soft:rgba(168,88,72,0.34); --reply-text:#F8ECE4;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassClay"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(248,236,228,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(168,88,72,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(168,88,72,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(223,179,158,0.34), transparent 72%),
+    #462420; }
+  html[data-theme="glassClay"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(248,236,228,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(168,88,72,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(168,88,72,0.32), transparent 72%),
+    #221110; }
+  html[data-theme="glassClay"] select option{ background:#64342C; color:#F8ECE4; }
+  html[data-theme="glassGelatin"]{
+    --navy:#47484B; --navy-2:#363739; --bg:#0D0E10; --ink:#0D0E10;
+    --surface:rgba(244,243,238,0.11); --glass-solid:rgba(40,41,43,0.97);
+    --glass-card:linear-gradient(150deg,rgba(40,41,43,0.66),rgba(13,14,16,0.74)); --glass-line:rgba(244,243,238,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(244,243,238,0.26);
+    --glass-accent:linear-gradient(135deg,#F4F3EE,#BAB8B1); --glass-accent-line:#BAB8B1;
+    --border:rgba(244,243,238,0.18);
+    --text:#F4F3EE; --text-dim:#D4D3CC; --text-faint:#A4A29D;
+    --green:#BAB8B1; --green-soft:rgba(186,184,177,0.22); --green-text:#F4F3EE;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(186,184,177,0.18); --blue-text:#F4F3EE;
+    --peach-blue:#BAB8B1; --peach-cream:rgba(244,243,238,0.08);
+    --hover-bg:rgba(244,243,238,0.1); --neutral-soft:rgba(244,243,238,0.14); --neutral-text:#D4D3CC;
+    --reply-soft:rgba(84,85,88,0.34); --reply-text:#F4F3EE;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassGelatin"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(244,243,238,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(84,85,88,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(84,85,88,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(186,184,177,0.34), transparent 72%),
+    #141517; }
+  html[data-theme="glassGelatin"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(244,243,238,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(84,85,88,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(84,85,88,0.32), transparent 72%),
+    #080809; }
+  html[data-theme="glassGelatin"] select option{ background:#28292B; color:#F4F3EE; }
+  html[data-theme="glassPine"]{
+    --navy:#1B453E; --navy-2:#163A34; --bg:#0B1F1C; --ink:#0B1F1C;
+    --surface:rgba(232,239,234,0.11); --glass-solid:rgba(18,48,44,0.97);
+    --glass-card:linear-gradient(150deg,rgba(18,48,44,0.66),rgba(11,31,28,0.74)); --glass-line:rgba(232,239,234,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(232,239,234,0.26);
+    --glass-accent:linear-gradient(135deg,#E8EFEA,#8FA89B); --glass-accent-line:#8FA89B;
+    --border:rgba(232,239,234,0.18);
+    --text:#E8EFEA; --text-dim:#B7C8BF; --text-faint:#769488;
+    --green:#8FA89B; --green-soft:rgba(143,168,155,0.22); --green-text:#E8EFEA;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(143,168,155,0.18); --blue-text:#E8EFEA;
+    --peach-blue:#8FA89B; --peach-cream:rgba(232,239,234,0.08);
+    --hover-bg:rgba(232,239,234,0.1); --neutral-soft:rgba(232,239,234,0.14); --neutral-text:#B7C8BF;
+    --reply-soft:rgba(30,77,69,0.34); --reply-text:#E8EFEA;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassPine"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(232,239,234,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(30,77,69,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(30,77,69,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(143,168,155,0.34), transparent 72%),
+    #0D2420; }
+  html[data-theme="glassPine"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(232,239,234,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(30,77,69,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(30,77,69,0.32), transparent 72%),
+    #061210; }
+  html[data-theme="glassPine"] select option{ background:#12302C; color:#E8EFEA; }
+  html[data-theme="glassMatcha"]{
+    --navy:#5C6641; --navy-2:#4B5435; --bg:#252A18; --ink:#252A18;
+    --surface:rgba(245,243,232,0.11); --glass-solid:rgba(62,70,43,0.97);
+    --glass-card:linear-gradient(150deg,rgba(62,70,43,0.66),rgba(37,42,24,0.74)); --glass-line:rgba(245,243,232,0.24);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(245,243,232,0.26);
+    --glass-accent:linear-gradient(135deg,#F5F3E8,#C9CFAF); --glass-accent-line:#C9CFAF;
+    --border:rgba(245,243,232,0.18);
+    --text:#F5F3E8; --text-dim:#DDDFC9; --text-faint:#B4BB99;
+    --green:#C9CFAF; --green-soft:rgba(201,207,175,0.22); --green-text:#F5F3E8;
+    --red:#FFAAAA; --red-soft:rgba(255,100,100,.2); --red-text:#FFCDCD;
+    --blue-soft:rgba(201,207,175,0.18); --blue-text:#F5F3E8;
+    --peach-blue:#C9CFAF; --peach-cream:rgba(245,243,232,0.08);
+    --hover-bg:rgba(245,243,232,0.1); --neutral-soft:rgba(245,243,232,0.14); --neutral-text:#DDDFC9;
+    --reply-soft:rgba(104,115,74,0.34); --reply-text:#F5F3E8;
+    --tag-urgent-soft:rgba(255,200,95,.22); --tag-urgent-text:#FFDD97;
+    color-scheme:dark;
+  }
+  html[data-theme="glassMatcha"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(245,243,232,0.13) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 4% 44%, rgba(104,115,74,0.85), transparent 72%),
+    radial-gradient(48vw 56vh at 96% 58%, rgba(104,115,74,0.66), transparent 72%),
+    radial-gradient(44vw 40vh at 58% 6%, rgba(201,207,175,0.34), transparent 72%),
+    #2C311D; }
+  html[data-theme="glassMatcha"][data-mode="dark"] body::before{ background:
+    linear-gradient(112deg, transparent 40%, rgba(245,243,232,0.07) 50%, transparent 60%),
+    radial-gradient(48vw 54vh at 4% 48%, rgba(104,115,74,0.46), transparent 72%),
+    radial-gradient(44vw 50vh at 96% 62%, rgba(104,115,74,0.32), transparent 72%),
+    #15180E; }
+  html[data-theme="glassMatcha"] select option{ background:#3E462B; color:#F5F3E8; }
+  html[data-theme="glassSand"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassDawn"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassOcean"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassSeoul"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassAmber"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassChampagne"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassClay"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassGelatin"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassPine"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassMatcha"][data-mode] .btn.primary:not(:disabled),
+  html[data-theme="glassSand"][data-mode] .tl-fab,
+  html[data-theme="glassDawn"][data-mode] .tl-fab,
+  html[data-theme="glassOcean"][data-mode] .tl-fab,
+  html[data-theme="glassSeoul"][data-mode] .tl-fab,
+  html[data-theme="glassAmber"][data-mode] .tl-fab,
+  html[data-theme="glassChampagne"][data-mode] .tl-fab,
+  html[data-theme="glassClay"][data-mode] .tl-fab,
+  html[data-theme="glassGelatin"][data-mode] .tl-fab,
+  html[data-theme="glassPine"][data-mode] .tl-fab,
+  html[data-theme="glassMatcha"][data-mode] .tl-fab,
+  html[data-theme="glassSand"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassDawn"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassOcean"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassSeoul"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassAmber"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassChampagne"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassClay"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassGelatin"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassPine"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassMatcha"][data-mode] .tl-tabs button.on,
+  html[data-theme="glassSand"][data-mode] .login-btn,
+  html[data-theme="glassDawn"][data-mode] .login-btn,
+  html[data-theme="glassOcean"][data-mode] .login-btn,
+  html[data-theme="glassSeoul"][data-mode] .login-btn,
+  html[data-theme="glassAmber"][data-mode] .login-btn,
+  html[data-theme="glassChampagne"][data-mode] .login-btn,
+  html[data-theme="glassClay"][data-mode] .login-btn,
+  html[data-theme="glassGelatin"][data-mode] .login-btn,
+  html[data-theme="glassPine"][data-mode] .login-btn,
+  html[data-theme="glassMatcha"][data-mode] .login-btn{ color:var(--ink); border-color:rgba(255,255,255,.4); box-shadow:0 8px 20px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.6); }
+  html[data-theme="glassSand"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassDawn"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassOcean"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassSeoul"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassAmber"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassChampagne"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassClay"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassGelatin"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassPine"][data-mode] input[type=checkbox]:checked,
+  html[data-theme="glassMatcha"][data-mode] input[type=checkbox]:checked{ background-color:var(--navy); }
+  html[data-theme="glassSand"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassDawn"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassOcean"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassSeoul"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassAmber"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassChampagne"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassClay"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassGelatin"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassPine"][data-mode] input[type=radio]:checked,
+  html[data-theme="glassMatcha"][data-mode] input[type=radio]:checked{ background:radial-gradient(circle,#fff 0 3px,var(--navy) 3.5px); }
+  html[data-theme="glassSand"][data-mode] .gs-ring,
+  html[data-theme="glassDawn"][data-mode] .gs-ring,
+  html[data-theme="glassOcean"][data-mode] .gs-ring,
+  html[data-theme="glassSeoul"][data-mode] .gs-ring,
+  html[data-theme="glassAmber"][data-mode] .gs-ring,
+  html[data-theme="glassChampagne"][data-mode] .gs-ring,
+  html[data-theme="glassClay"][data-mode] .gs-ring,
+  html[data-theme="glassGelatin"][data-mode] .gs-ring,
+  html[data-theme="glassPine"][data-mode] .gs-ring,
+  html[data-theme="glassMatcha"][data-mode] .gs-ring{ background:conic-gradient(var(--green) calc(var(--p) * 1%), rgba(255,255,255,.18) 0); }
+  html[data-theme="glassSand"][data-mode] .gs-spark rect,
+  html[data-theme="glassDawn"][data-mode] .gs-spark rect,
+  html[data-theme="glassOcean"][data-mode] .gs-spark rect,
+  html[data-theme="glassSeoul"][data-mode] .gs-spark rect,
+  html[data-theme="glassAmber"][data-mode] .gs-spark rect,
+  html[data-theme="glassChampagne"][data-mode] .gs-spark rect,
+  html[data-theme="glassClay"][data-mode] .gs-spark rect,
+  html[data-theme="glassGelatin"][data-mode] .gs-spark rect,
+  html[data-theme="glassPine"][data-mode] .gs-spark rect,
+  html[data-theme="glassMatcha"][data-mode] .gs-spark rect{ fill:var(--green); }
   @media (max-width:760px){ .gs-spark{ display:none; } }
+  /* ================================================================
+     ไมโครอินเทอแรกชัน — ใช้ตัวแปรสีของธีมเดิมทั้งหมด จังหวะสปริงเดียวกันทุกชิ้น
+  ================================================================ */
+  :root{ --spring:cubic-bezier(.34,1.45,.64,1); --ease-out:cubic-bezier(.22,.9,.3,1); }
+  /* สวิตช์กลางวัน/กลางคืนบนแถบบน */
+  .day-night{ position:relative; width:60px; height:30px; flex:none; margin-right:10px; padding:0; border:1px solid rgba(255,255,255,.45); border-radius:999px; overflow:hidden; cursor:pointer;
+    background:linear-gradient(135deg,#4FA6E8,#A5DCFA); box-shadow:inset 0 2px 5px rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent; }
+  .day-night .dn-night{ position:absolute; inset:0; background:linear-gradient(135deg,#0E1640,#3A3272); opacity:0; transition:opacity .45s var(--ease-out); }
+  .day-night .dn-star{ position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; opacity:0; transform:scale(0); transition:opacity .3s, transform .45s var(--spring); }
+  .day-night .dn-cloud{ position:absolute; right:6px; bottom:5px; width:18px; height:6px; border-radius:6px; background:#fff; transition:transform .45s var(--spring), opacity .3s; }
+  .day-night .dn-cloud::before{ content:''; position:absolute; left:4px; bottom:2px; width:8px; height:8px; border-radius:50%; background:#fff; }
+  .day-night .dn-orb{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; overflow:hidden; background:#FFD34D; box-shadow:0 0 9px 2px rgba(255,211,77,.75);
+    transition:transform .5s var(--spring), background-color .35s, box-shadow .35s; }
+  .day-night .dn-orb i{ position:absolute; border-radius:50%; background:#BFC8E0; opacity:0; transform:scale(0); transition:opacity .3s, transform .4s var(--spring); }
+  .day-night:hover .dn-orb{ filter:brightness(1.06); }
+  .day-night:active .dn-orb{ width:26px; }
+  .day-night[aria-checked="true"] .dn-night{ opacity:1; }
+  .day-night[aria-checked="true"] .dn-orb{ transform:translateX(30px) rotate(360deg); background:#EEF1FB; box-shadow:0 0 8px 1px rgba(214,224,255,.6); }
+  .day-night[aria-checked="true"]:active .dn-orb{ transform:translateX(26px) rotate(360deg); }
+  .day-night[aria-checked="true"] .dn-orb i{ opacity:1; transform:scale(1); }
+  .day-night[aria-checked="true"] .dn-star{ opacity:1; transform:scale(1); }
+  .day-night[aria-checked="true"] .dn-cloud{ transform:translateY(16px); opacity:0; }
+  .day-night:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+  /* แถบเลือกแบบแบ่งส่วน + ตัวชี้เลื่อน (Inbox/Archive/Bin, แท็บ Account settings) */
+  .subnav[data-seg], .modal-tabs[data-seg]{ position:relative; display:inline-flex; gap:2px; padding:4px; border-radius:999px; background:var(--neutral-soft); border:1px solid var(--border); max-width:100%; }
+  .modal-tabs[data-seg]{ align-self:flex-start; margin:14px 24px 0; }
+  [data-seg] > :is(.subnav-item,.modal-tab), html[data-theme^="glass"] [data-seg] > :is(.subnav-item,.modal-tab).active{
+    position:relative; z-index:1; padding:6px 16px; border:0; border-radius:999px; white-space:nowrap; transition:color .25s; -webkit-tap-highlight-color:transparent; }
+  [data-seg] > .active{ color:var(--green-text); }
+  .seg-ind{ position:absolute; top:4px; bottom:4px; left:0; border-radius:999px; background:var(--green-soft); border:1px solid var(--green); box-shadow:0 2px 8px rgba(0,0,0,.14);
+    pointer-events:none; transition:transform .45s var(--spring), width .45s var(--spring); }
+
+  /* แถบระดับเสียง: แทร็กเติมสีตามค่า + หัวเลื่อนเด้ง + ตัวเลขลอยตามนิ้ว */
+  .vol{ --vol:100; position:relative; padding:4px 0; }
+  .vol input.sound-volume-range{ -webkit-appearance:none; appearance:none; display:block; width:100%; height:22px; margin:0; padding:0; background:transparent; border:0; cursor:pointer; touch-action:pan-y; }
+  .vol input.sound-volume-range::-webkit-slider-runnable-track{ height:8px; border-radius:8px; background:linear-gradient(90deg,var(--peach-blue) 0, var(--peach-blue) calc(var(--vol) * 1%), var(--neutral-soft) calc(var(--vol) * 1%)); box-shadow:inset 0 0 0 1px var(--border); }
+  .vol input.sound-volume-range::-moz-range-track{ height:8px; border-radius:8px; background:var(--neutral-soft); }
+  .vol input.sound-volume-range::-moz-range-progress{ height:8px; border-radius:8px; background:var(--peach-blue); }
+  .vol input.sound-volume-range::-webkit-slider-thumb{ -webkit-appearance:none; width:20px; height:20px; margin-top:-6px; border-radius:50%; background:#fff; border:3px solid var(--peach-blue); box-shadow:0 2px 8px rgba(0,0,0,.25); transition:transform .3s var(--spring); }
+  .vol input.sound-volume-range::-moz-range-thumb{ width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid var(--peach-blue); }
+  .vol input.sound-volume-range:active::-webkit-slider-thumb{ transform:scale(1.3); }
+  .vol-bubble{ position:absolute; bottom:100%; left:calc(10px + (100% - 20px) * var(--vol) / 100); min-width:40px; padding:3px 7px; border-radius:9px; background:var(--navy); color:#fff;
+    font-size:11.5px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; pointer-events:none; opacity:0; transform:translate(-50%,6px) scale(.6); transition:opacity .2s, transform .35s var(--spring); z-index:2; }
+  .vol.dragging .vol-bubble, .vol input:focus-visible ~ .vol-bubble{ opacity:1; transform:translate(-50%,-2px) scale(1); }
+  .sound-volume-label{ display:inline-block; min-width:40px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; }
+
+  /* ปัดแถวไปทางซ้ายเพื่อแสดงปุ่มลบ */
+  .swipe{ position:relative; --sw:0px; }
+  .swipe > .row{ touch-action:pan-y pinch-zoom; transition:transform .45s var(--spring), background-color .2s; }
+  .swipe.on{ overflow:hidden; -webkit-user-select:none; user-select:none; }
+  .swipe.on > .row{ transform:translateX(calc(var(--sw) * -1)); }
+  .swipe-del{ position:absolute; top:4px; bottom:4px; right:0; width:max(0px, calc(var(--sw) - 8px)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; overflow:hidden; white-space:nowrap;
+    padding:0; border:0; border-radius:14px; background:linear-gradient(135deg,#C22F3B,#B4232C); color:#fff; font:inherit; font-size:12px; font-weight:700; cursor:pointer; visibility:hidden;
+    transition:width .45s var(--spring), visibility 0s .45s; }
+  .swipe.on > .swipe-del{ visibility:visible; transition:width .45s var(--spring); }
+  .swipe-del svg{ width:19px; height:19px; flex:none; transform:scale(.6); transition:transform .3s var(--spring); }
+  .swipe.armed > .swipe-del svg{ transform:scale(1.1); }
+  .swipe.dragging > .row, .swipe.dragging > .swipe-del{ transition:none; }
+  .swipe.removing{ overflow:hidden; opacity:0; max-height:0 !important; transform:translateX(-40px); transition:max-height .28s var(--ease-out), opacity .22s, transform .28s var(--ease-out); }
+  @media (prefers-reduced-motion: reduce){
+    .day-night *, .seg-ind, .vol *, .vol input::-webkit-slider-thumb, .swipe, .swipe > .row, .swipe-del, .swipe-del svg{ transition:none !important; }
+  }
+  @media (max-width:760px){
+    .day-night{ order:2; margin-left:auto; margin-right:8px; }
+    .user-menu-wrap{ margin-left:0 !important; }
+    .modal-tabs[data-seg]{ margin:12px 16px 0; }
+  }
+  /* ================================================================
+     แยกโหมดสว่าง/มืดของธีมกระจกทุกโทน (ยกเว้น glass ที่แยกอยู่แล้ว)
+     สว่าง = พื้นอ่อนตัวหนังสือเข้ม, มืด = พื้นเข้มตัวหนังสือนวล (ไม่ขาวจ้า)
+     สีตัวหนังสือคำนวณให้คอนทราสต์กับพื้น: หลัก >= 10, รอง >= 7, จาง >= 6
+  ================================================================ */
+  html[data-theme="glassSand"][data-mode="light"]{
+    --navy:#82684D; --navy-2:#6F5841; --bg:#EFE7DC; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(251,249,245,0.98);
+    --glass-card:rgba(251,249,245,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(113,100,86,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#82684D,#796754); --glass-accent-line:#82684D;
+    --border:rgba(124,110,95,0.24);
+    --text:#2D251F; --text-dim:#594D44; --text-faint:#63584C;
+    --green:#82684D; --green-soft:rgba(138,111,82,0.13); --green-text:#69543E;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(157,140,122,0.14); --blue-text:#594D44;
+    --peach-blue:#82684D; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(157,140,122,0.12); --neutral-soft:rgba(157,140,122,0.15); --neutral-text:#594D44;
+    --reply-soft:rgba(223,209,191,0.24); --reply-text:#2D251F;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassSand"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(223,209,191,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(157,140,122,0.4), transparent 72%),
+    #EFE7DC; }
+  html[data-theme="glassSand"][data-mode="light"] select option{ background:#FBF9F5; color:#2D251F; }
+  html[data-theme="glassSand"][data-mode="dark"]{
+    --navy:#76695B; --navy-2:#5E5449; --bg:#1A1512;
+    --surface:rgba(246,241,233,0.08); --glass-solid:rgba(61,52,45,0.98);
+    --glass-card:linear-gradient(150deg,rgba(67,57,49,0.8),rgba(47,39,33,0.86)); --glass-line:rgba(246,241,233,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(246,241,233,0.14);
+    --border:rgba(246,241,233,0.15);
+    --text:#FFFFFF; --text-dim:#F2ECE4; --text-faint:#E4DCD2; --neutral-text:#F2ECE4; --reply-text:#FFFFFF;
+    --reply-soft:rgba(157,140,122,0.26);
+  }
+  html[data-theme="glassSand"][data-mode="dark"] select option{ background:#3D342D; color:#FFFFFF; }
+  html[data-theme="glassDawn"][data-mode="light"]{
+    --navy:#9B5862; --navy-2:#844B53; --bg:#EEDBD8; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(252,249,246,0.98);
+    --glass-card:rgba(252,249,246,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(66,81,100,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#9B5862,#7B6575); --glass-accent-line:#9B5862;
+    --border:rgba(73,90,110,0.24);
+    --text:#161B22; --text-dim:#33404E; --text-faint:#46566A;
+    --green:#9B5862; --green-soft:rgba(168,96,106,0.13); --green-text:#76434A;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(94,117,142,0.14); --blue-text:#33404E;
+    --peach-blue:#9B5862; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(94,117,142,0.12); --neutral-soft:rgba(94,117,142,0.15); --neutral-text:#33404E;
+    --reply-soft:rgba(214,164,168,0.24); --reply-text:#161B22;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassDawn"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(214,164,168,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(94,117,142,0.4), transparent 72%),
+    #EEDBD8; }
+  html[data-theme="glassDawn"][data-mode="light"] select option{ background:#FCF9F6; color:#161B22; }
+  html[data-theme="glassDawn"][data-mode="dark"]{
+    --navy:#51657B; --navy-2:#415162; --bg:#0D0F14;
+    --surface:rgba(248,242,236,0.08); --glass-solid:rgba(32,40,50,0.98);
+    --glass-card:linear-gradient(150deg,rgba(36,44,55,0.8),rgba(23,28,36,0.86)); --glass-line:rgba(248,242,236,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(248,242,236,0.14);
+    --border:rgba(248,242,236,0.15);
+    --text:#FAF5F3; --text-dim:#E6C9C9; --text-faint:#D2BDC3; --neutral-text:#E6C9C9; --reply-text:#FAF5F3;
+    --reply-soft:rgba(94,117,142,0.26);
+  }
+  html[data-theme="glassDawn"][data-mode="dark"] select option{ background:#202832; color:#FAF5F3; }
+  html[data-theme="glassOcean"][data-mode="light"]{
+    --navy:#23698A; --navy-2:#1E5975; --bg:#C8DFE5; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(246,250,251,0.98);
+    --glass-card:rgba(246,250,251,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(24,51,81,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#23698A,#245A7F); --glass-accent-line:#23698A;
+    --border:rgba(27,57,90,0.24);
+    --text:#07101D; --text-dim:#132841; --text-faint:#1B395A;
+    --green:#23698A; --green-soft:rgba(35,105,138,0.13); --green-text:#1D5671;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(36,74,115,0.14); --blue-text:#132841;
+    --peach-blue:#23698A; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(36,74,115,0.12); --neutral-soft:rgba(36,74,115,0.15); --neutral-text:#132841;
+    --reply-soft:rgba(120,176,190,0.24); --reply-text:#07101D;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassOcean"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(120,176,190,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(36,74,115,0.4), transparent 72%),
+    #C8DFE5; }
+  html[data-theme="glassOcean"][data-mode="light"] select option{ background:#F6FAFB; color:#07101D; }
+  html[data-theme="glassOcean"][data-mode="dark"]{
+    --navy:#1F4064; --navy-2:#193350; --bg:#040911;
+    --surface:rgba(234,243,245,0.08); --glass-solid:rgba(11,24,42,0.98);
+    --glass-card:linear-gradient(150deg,rgba(12,27,46,0.8),rgba(7,17,31,0.86)); --glass-line:rgba(234,243,245,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(234,243,245,0.14);
+    --border:rgba(234,243,245,0.15);
+    --text:#DCEBEE; --text-dim:#ABCED7; --text-faint:#8FB4C3; --neutral-text:#ABCED7; --reply-text:#DCEBEE;
+    --reply-soft:rgba(36,74,115,0.26);
+  }
+  html[data-theme="glassOcean"][data-mode="dark"] select option{ background:#0B182A; color:#DCEBEE; }
+  html[data-theme="glassSeoul"][data-mode="light"]{
+    --navy:#AC4974; --navy-2:#923E63; --bg:#E9CBDC; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(249,247,251,0.98);
+    --glass-card:rgba(249,247,251,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(40,59,106,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#AC4974,#755189); --glass-accent-line:#AC4974;
+    --border:rgba(44,66,119,0.24);
+    --text:#0B0F1E; --text-dim:#1E2D52; --text-faint:#2C4277;
+    --green:#AC4974; --green-soft:rgba(176,74,118,0.13); --green-text:#7B3453;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(58,88,156,0.14); --blue-text:#1E2D52;
+    --peach-blue:#AC4974; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(58,88,156,0.12); --neutral-soft:rgba(58,88,156,0.15); --neutral-text:#1E2D52;
+    --reply-soft:rgba(212,123,158,0.24); --reply-text:#0B0F1E;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassSeoul"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(212,123,158,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(58,88,156,0.4), transparent 72%),
+    #E9CBDC; }
+  html[data-theme="glassSeoul"][data-mode="light"] select option{ background:#F9F7FB; color:#0B0F1E; }
+  html[data-theme="glassSeoul"][data-mode="dark"]{
+    --navy:#324B86; --navy-2:#283C6B; --bg:#070912;
+    --surface:rgba(242,237,246,0.08); --glass-solid:rgba(18,25,48,0.98);
+    --glass-card:linear-gradient(150deg,rgba(20,29,54,0.8),rgba(12,16,32,0.86)); --glass-line:rgba(242,237,246,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(242,237,246,0.14);
+    --border:rgba(242,237,246,0.15);
+    --text:#EEDFEB; --text-dim:#E2AEC6; --text-faint:#CAA2BF; --neutral-text:#E2AEC6; --reply-text:#EEDFEB;
+    --reply-soft:rgba(58,88,156,0.26);
+  }
+  html[data-theme="glassSeoul"][data-mode="dark"] select option{ background:#121930; color:#EEDFEB; }
+  html[data-theme="glassAmber"][data-mode="light"]{
+    --navy:#9E5926; --navy-2:#864C20; --bg:#F3E2C5; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(253,249,242,0.98);
+    --glass-card:rgba(253,249,242,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(117,69,35,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#9E5926,#9D5B2A); --glass-accent-line:#9E5926;
+    --border:rgba(129,76,39,0.24);
+    --text:#2A160B; --text-dim:#5D351B; --text-faint:#7E4A26;
+    --green:#9E5926; --green-soft:rgba(168,95,40,0.13); --green-text:#80481E;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(166,99,50,0.14); --blue-text:#5D351B;
+    --peach-blue:#9E5926; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(166,99,50,0.12); --neutral-soft:rgba(166,99,50,0.15); --neutral-text:#5D351B;
+    --reply-soft:rgba(228,190,130,0.24); --reply-text:#2A160B;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassAmber"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(228,190,130,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(166,99,50,0.4), transparent 72%),
+    #F3E2C5; }
+  html[data-theme="glassAmber"][data-mode="light"] select option{ background:#FDF9F2; color:#2A160B; }
+  html[data-theme="glassAmber"][data-mode="dark"]{
+    --navy:#90552B; --navy-2:#734422; --bg:#180D07;
+    --surface:rgba(250,242,226,0.08); --glass-solid:rgba(60,33,17,0.98);
+    --glass-card:linear-gradient(150deg,rgba(66,37,19,0.8),rgba(44,23,12,0.86)); --glass-line:rgba(250,242,226,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(250,242,226,0.14);
+    --border:rgba(250,242,226,0.15);
+    --text:#FEFCF8; --text-dim:#EED5AD; --text-faint:#E2C19A; --neutral-text:#EED5AD; --reply-text:#FEFCF8;
+    --reply-soft:rgba(166,99,50,0.26);
+  }
+  html[data-theme="glassAmber"][data-mode="dark"] select option{ background:#3C2111; color:#FEFCF8; }
+  html[data-theme="glassChampagne"][data-mode="light"]{
+    --navy:#7B6A47; --navy-2:#695A3C; --bg:#F2EBDB; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(252,251,246,0.98);
+    --glass-card:rgba(252,251,246,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(98,95,90,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#7B6A47,#746B58); --glass-accent-line:#7B6A47;
+    --border:rgba(108,105,100,0.24);
+    --text:#22211F; --text-dim:#4D4B47; --text-faint:#5D5A56;
+    --green:#7B6A47; --green-soft:rgba(125,108,72,0.13); --green-text:#64563A;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(139,135,128,0.14); --blue-text:#4D4B47;
+    --peach-blue:#7B6A47; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(139,135,128,0.12); --neutral-soft:rgba(139,135,128,0.15); --neutral-text:#4D4B47;
+    --reply-soft:rgba(226,212,183,0.24); --reply-text:#22211F;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassChampagne"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(226,212,183,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(139,135,128,0.4), transparent 72%),
+    #F2EBDB; }
+  html[data-theme="glassChampagne"][data-mode="light"] select option{ background:#FCFBF6; color:#22211F; }
+  html[data-theme="glassChampagne"][data-mode="dark"]{
+    --navy:#6E6C66; --navy-2:#585652; --bg:#141312;
+    --surface:rgba(249,245,235,0.08); --glass-solid:rgba(49,48,45,0.98);
+    --glass-card:linear-gradient(150deg,rgba(55,53,50,0.8),rgba(36,35,33,0.86)); --glass-line:rgba(249,245,235,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(249,245,235,0.14);
+    --border:rgba(249,245,235,0.15);
+    --text:#FFFFFF; --text-dim:#EDE5D1; --text-faint:#DCD5C5; --neutral-text:#EDE5D1; --reply-text:#FFFFFF;
+    --reply-soft:rgba(139,135,128,0.26);
+  }
+  html[data-theme="glassChampagne"][data-mode="dark"] select option{ background:#31302D; color:#FFFFFF; }
+  html[data-theme="glassClay"][data-mode="light"]{
+    --navy:#A55647; --navy-2:#8C493C; --bg:#F1DBCF; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(252,246,243,0.98);
+    --glass-card:rgba(252,246,243,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(124,65,54,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#A55647,#A55647); --glass-accent-line:#A55647;
+    --border:rgba(135,71,59,0.24);
+    --text:#381D1A; --text-dim:#67352D; --text-faint:#824439;
+    --green:#A55647; --green-soft:rgba(168,88,72,0.13); --green-text:#804337;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(168,88,72,0.14); --blue-text:#67352D;
+    --peach-blue:#A55647; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(168,88,72,0.12); --neutral-soft:rgba(168,88,72,0.15); --neutral-text:#67352D;
+    --reply-soft:rgba(223,179,158,0.24); --reply-text:#381D1A;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassClay"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(223,179,158,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(168,88,72,0.4), transparent 72%),
+    #F1DBCF; }
+  html[data-theme="glassClay"][data-mode="light"] select option{ background:#FCF6F3; color:#381D1A; }
+  html[data-theme="glassClay"][data-mode="dark"]{
+    --navy:#944E40; --navy-2:#763E33; --bg:#20110F;
+    --surface:rgba(248,236,228,0.08); --glass-solid:rgba(73,38,33,0.98);
+    --glass-card:linear-gradient(150deg,rgba(79,40,35,0.8),rgba(59,30,27,0.86)); --glass-line:rgba(248,236,228,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(248,236,228,0.14);
+    --border:rgba(248,236,228,0.15);
+    --text:#FFFFFF; --text-dim:#EFDACF; --text-faint:#E6CABF; --neutral-text:#EFDACF; --reply-text:#FFFFFF;
+    --reply-soft:rgba(168,88,72,0.26);
+  }
+  html[data-theme="glassClay"][data-mode="dark"] select option{ background:#492621; color:#FFFFFF; }
+  html[data-theme="glassGelatin"][data-mode="light"]{
+    --navy:#4A4B4F; --navy-2:#3F4043; --bg:#E3E1DC; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(250,250,247,0.98);
+    --glass-card:rgba(250,250,247,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(56,57,59,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#4A4B4F,#4F5054); --glass-accent-line:#4A4B4F;
+    --border:rgba(63,64,66,0.24);
+    --text:#0C0D0F; --text-dim:#292A2D; --text-faint:#3F4042;
+    --green:#4A4B4F; --green-soft:rgba(74,75,79,0.13); --green-text:#4A4B4F;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(84,85,88,0.14); --blue-text:#292A2D;
+    --peach-blue:#4A4B4F; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(84,85,88,0.12); --neutral-soft:rgba(84,85,88,0.15); --neutral-text:#292A2D;
+    --reply-soft:rgba(186,184,177,0.24); --reply-text:#0C0D0F;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassGelatin"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(186,184,177,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(84,85,88,0.4), transparent 72%),
+    #E3E1DC; }
+  html[data-theme="glassGelatin"][data-mode="light"] select option{ background:#FAFAF7; color:#0C0D0F; }
+  html[data-theme="glassGelatin"][data-mode="dark"]{
+    --navy:#47484B; --navy-2:#393A3C; --bg:#070809;
+    --surface:rgba(244,243,238,0.08); --glass-solid:rgba(22,23,25,0.98);
+    --glass-card:linear-gradient(150deg,rgba(26,27,29,0.8),rgba(13,14,16,0.86)); --glass-line:rgba(244,243,238,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(244,243,238,0.14);
+    --border:rgba(244,243,238,0.15);
+    --text:#EDECE7; --text-dim:#D4D3CC; --text-faint:#B2B0AD; --neutral-text:#D4D3CC; --reply-text:#EDECE7;
+    --reply-soft:rgba(84,85,88,0.26);
+  }
+  html[data-theme="glassGelatin"][data-mode="dark"] select option{ background:#161719; color:#EDECE7; }
+  html[data-theme="glassPine"][data-mode="light"]{
+    --navy:#1E5A4F; --navy-2:#1A4D43; --bg:#CDDAD2; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(245,248,246,0.98);
+    --glass-card:rgba(245,248,246,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(22,59,53,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#1E5A4F,#1E544A); --glass-accent-line:#1E5A4F;
+    --border:rgba(24,63,57,0.24);
+    --text:#0A1D1B; --text-dim:#13312C; --text-faint:#183F39;
+    --green:#1E5A4F; --green-soft:rgba(30,90,79,0.13); --green-text:#1E5A4F;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(30,77,69,0.14); --blue-text:#13312C;
+    --peach-blue:#1E5A4F; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(30,77,69,0.12); --neutral-soft:rgba(30,77,69,0.15); --neutral-text:#13312C;
+    --reply-soft:rgba(143,168,155,0.24); --reply-text:#0A1D1B;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassPine"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(143,168,155,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(30,77,69,0.4), transparent 72%),
+    #CDDAD2; }
+  html[data-theme="glassPine"][data-mode="light"] select option{ background:#F5F8F6; color:#0A1D1B; }
+  html[data-theme="glassPine"][data-mode="dark"]{
+    --navy:#1B453E; --navy-2:#163732; --bg:#06110F;
+    --surface:rgba(232,239,234,0.08); --glass-solid:rgba(13,37,33,0.98);
+    --glass-card:linear-gradient(150deg,rgba(14,39,35,0.8),rgba(11,31,28,0.86)); --glass-line:rgba(232,239,234,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(232,239,234,0.14);
+    --border:rgba(232,239,234,0.15);
+    --text:#E3EBE6; --text-dim:#B8C9C0; --text-faint:#A8BBB4; --neutral-text:#B8C9C0; --reply-text:#E3EBE6;
+    --reply-soft:rgba(30,77,69,0.26);
+  }
+  html[data-theme="glassPine"][data-mode="dark"] select option{ background:#0D2521; color:#E3EBE6; }
+  html[data-theme="glassMatcha"][data-mode="light"]{
+    --navy:#5F6E38; --navy-2:#515E30; --bg:#E8E8D7; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(251,250,245,0.98);
+    --glass-card:rgba(251,250,245,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(77,86,54,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#5F6E38,#647141); --glass-accent-line:#5F6E38;
+    --border:rgba(84,93,59,0.24);
+    --text:#232817; --text-dim:#40472C; --text-faint:#545D3B;
+    --green:#5F6E38; --green-soft:rgba(95,110,56,0.13); --green-text:#505C2F;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(104,115,74,0.14); --blue-text:#40472C;
+    --peach-blue:#5F6E38; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(104,115,74,0.12); --neutral-soft:rgba(104,115,74,0.15); --neutral-text:#40472C;
+    --reply-soft:rgba(201,207,175,0.24); --reply-text:#232817;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassMatcha"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(201,207,175,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(104,115,74,0.4), transparent 72%),
+    #E8E8D7; }
+  html[data-theme="glassMatcha"][data-mode="light"] select option{ background:#FBFAF5; color:#232817; }
+  html[data-theme="glassMatcha"][data-mode="dark"]{
+    --navy:#5C6641; --navy-2:#4A5234; --bg:#14170D;
+    --surface:rgba(245,243,232,0.08); --glass-solid:rgba(46,51,31,0.98);
+    --glass-card:linear-gradient(150deg,rgba(49,55,33,0.8),rgba(37,42,24,0.86)); --glass-line:rgba(245,243,232,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(245,243,232,0.14);
+    --border:rgba(245,243,232,0.15);
+    --text:#FFFFFF; --text-dim:#E4E6D5; --text-faint:#D2D6C2; --neutral-text:#E4E6D5; --reply-text:#FFFFFF;
+    --reply-soft:rgba(104,115,74,0.26);
+  }
+  html[data-theme="glassMatcha"][data-mode="dark"] select option{ background:#2E331F; color:#FFFFFF; }
+  html[data-theme="glassDusk"][data-mode="light"]{
+    --navy:#5F58CC; --navy-2:#514BAD; --bg:#E2DBF9; --ink:#FFFFFF;
+    --surface:rgba(255,255,255,.66); --glass-solid:rgba(250,249,254,0.98);
+    --glass-card:rgba(250,249,254,0.8); --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 10px 30px rgba(65,84,162,0.15), inset 0 1px 0 #fff;
+    --glass-accent:linear-gradient(135deg,#5F58CC,#5962CA); --glass-accent-line:#5F58CC;
+    --border:rgba(72,92,175,0.24);
+    --text:#1A234C; --text-dim:#354586; --text-faint:#3F519A;
+    --green:#5F58CC; --green-soft:rgba(95,88,204,0.13); --green-text:#4C46A3;
+    --red:#C02F45; --red-soft:rgba(214,50,80,.12); --red-text:#971C32;
+    --blue-soft:rgba(91,116,216,0.14); --blue-text:#354586;
+    --peach-blue:#5F58CC; --peach-cream:rgba(255,255,255,.5);
+    --hover-bg:rgba(91,116,216,0.12); --neutral-soft:rgba(91,116,216,0.15); --neutral-text:#354586;
+    --reply-soft:rgba(185,168,240,0.24); --reply-text:#1A234C;
+    --tag-urgent-soft:rgba(236,160,40,.24); --tag-urgent-text:#6F4200;
+    color-scheme:light;
+  }
+  html[data-theme="glassDusk"][data-mode="light"] body::before{ background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%),
+    radial-gradient(52vw 60vh at 2% 40%, rgba(185,168,240,0.8), transparent 72%),
+    radial-gradient(48vw 56vh at 98% 62%, rgba(91,116,216,0.4), transparent 72%),
+    #E2DBF9; }
+  html[data-theme="glassDusk"][data-mode="light"] select option{ background:#FAF9FE; color:#1A234C; }
+  html[data-theme="glassDusk"][data-mode="dark"]{
+    --navy:#5066BE; --navy-2:#405298; --bg:#0F142C;
+    --surface:rgba(243,241,253,0.08); --glass-solid:rgba(35,47,98,0.98);
+    --glass-card:linear-gradient(150deg,rgba(39,51,104,0.8),rgba(27,37,80,0.86)); --glass-line:rgba(243,241,253,0.16);
+    --glass-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(243,241,253,0.14);
+    --border:rgba(243,241,253,0.15);
+    --text:#FFFFFF; --text-dim:#E2DBF9; --text-faint:#CFCBF4; --neutral-text:#E2DBF9; --reply-text:#FFFFFF;
+    --reply-soft:rgba(91,116,216,0.26);
+  }
+  html[data-theme="glassDusk"][data-mode="dark"] select option{ background:#232F62; color:#FFFFFF; }
+  html[data-theme="glassDusk"][data-mode="light"] body::before{ background:
+    radial-gradient(60vw 28vh at 14% 66%, rgba(255,196,186,.75), transparent 72%),
+    radial-gradient(56vw 26vh at 66% 74%, rgba(244,186,220,.6), transparent 72%),
+    linear-gradient(180deg,#A9CBF7 0%,#C4CFF8 32%,#D9CEF6 60%,#E9D3EC 80%,#CFCBF2 100%); }
+  html[data-theme="glassDusk"][data-mode="light"] body::after{ opacity:.28; }
+  html[data-theme="glassDusk"][data-mode="dark"] body::after{ opacity:.55; }
+  html[data-theme="glassDusk"][data-mode="dark"]{ --glass-accent:linear-gradient(135deg,#4A60D6,#5A4BD0); --neutral-soft:rgba(255,255,255,.12); }
+  html[data-theme="glassDusk"][data-mode="light"] .btn.primary:not(:disabled){ color:#fff; }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .btn.primary:not(:disabled), html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] :is(.tl-fab,.tl-tabs button.on), html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .login-btn{ color:#fff; border-color:transparent; box-shadow:0 6px 16px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.28); }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .btn.danger{ border-color:rgba(192,47,69,.4); }
+  html[data-theme^="glass"][data-mode="light"] input:is([type=checkbox],[type=radio]):not(:checked){ background-color:rgba(255,255,255,.8); border-color:var(--text-faint) !important; }
+  html[data-theme^="glass"][data-mode="light"] input:is([type=checkbox],[type=radio]):checked{ border-color:var(--navy) !important; }
+  html[data-theme^="glass"][data-mode="light"] input[type=checkbox]:checked{ background-color:var(--navy); }
+  html[data-theme^="glass"][data-mode="light"] input[type=radio]:checked{ background:radial-gradient(circle,#fff 0 3px,var(--navy) 3.5px); }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .gs-ring{ background:conic-gradient(var(--green) calc(var(--p) * 1%), var(--neutral-soft) 0); }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .gs-spark rect{ fill:var(--green); }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .gs-spark path{ stroke:var(--green); }
+  html[data-theme^="glass"]:not([data-theme="glass"])[data-mode="light"] .modal-backdrop{ background:rgba(40,36,40,.34); }
+  /* ================================================================
+     รูปแบบ (data-style) — คุมแค่ทรง เงา และพื้นผิว ส่วนสีทั้งหมดมาจากการ์ดธีมที่เลือก (ทุกคู่ใช้ร่วมกันได้)
+     ห้ามใส่รหัสสีตายตัวตรงนี้ ยกเว้นขาว/ดำที่ใช้ทำแสงเงา ให้ดึงจาก --green / --glass-solid / --bg ของธีม
+  ================================================================ */
+  html[data-style][data-style][data-mode] .topbar::before,
+  html[data-style][data-style][data-mode] .content-card::before{ background:var(--glass-card); border-color:var(--glass-line); box-shadow:var(--glass-shadow); }
+  html[data-style][data-style][data-mode] .gs-card{ background:var(--glass-card); color:var(--text); border:1px solid var(--glass-line); box-shadow:var(--glass-shadow); }
+  html[data-style][data-style][data-mode] .gs-label,
+  html[data-style][data-style][data-mode] .gs-sub{ color:var(--text-dim); }
+  html[data-style][data-style][data-mode] .gs-ring{ background:conic-gradient(var(--green) calc(var(--p) * 1%), var(--neutral-soft) 0); }
+  html[data-style][data-style][data-mode] .gs-spark rect{ fill:var(--green); }
+  html[data-style][data-style][data-mode] .gs-spark path{ stroke:var(--green); }
+  html[data-style="liquid"][data-style][data-mode="light"]{ --glass-card:linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,0) 34%),color-mix(in srgb, var(--glass-solid) 62%, transparent); --glass-line:color-mix(in srgb, var(--green) 42%, transparent); --glass-shadow:0 10px 30px color-mix(in srgb, var(--green) 16%, transparent), inset 0 1.5px 0 #fff, inset 0 -8px 20px color-mix(in srgb, var(--green) 8%, transparent); }
+  html[data-style="liquid"][data-style][data-mode="dark"]{ --glass-card:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,0) 34%),color-mix(in srgb, var(--glass-solid) 66%, transparent); --glass-line:color-mix(in srgb, var(--green) 38%, transparent); --glass-shadow:0 10px 30px rgba(0,0,0,.34), inset 0 1.5px 0 rgba(255,255,255,.26), inset 0 -8px 20px color-mix(in srgb, var(--green) 9%, transparent); }
+  html[data-style="liquid"][data-style][data-mode] .content-card,
+  html[data-style="liquid"][data-style][data-mode] .gs-card,
+  html[data-style="liquid"][data-style][data-mode] .modal-card,
+  html[data-style="liquid"][data-style][data-mode] .login-card{ border-radius:28px; }
+  html[data-style="liquid"][data-style][data-mode] .btn,
+  html[data-style="liquid"][data-style][data-mode] .icon-btn,
+  html[data-style="liquid"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="liquid"][data-style][data-mode] .topbar-user,
+  html[data-style="liquid"][data-style][data-mode] .page-chip{ border-radius:16px; }
+  html[data-style="liquid"][data-style][data-mode] .topbar::before,
+  html[data-style="liquid"][data-style][data-mode] .content-card::before{ -webkit-backdrop-filter:blur(26px) saturate(1.6); backdrop-filter:blur(26px) saturate(1.6); }
+  html[data-style="neu"][data-style][data-mode="light"]{ --neu:color-mix(in srgb, var(--glass-solid) 62%, var(--bg)); --neu-hi:#fff; --neu-lo:color-mix(in srgb, var(--neu) 80%, var(--text)); }
+  html[data-style="neu"][data-style][data-mode="dark"]{ --neu:color-mix(in srgb, var(--glass-solid) 96%, #fff); --neu-hi:color-mix(in srgb, var(--neu) 89%, #fff); --neu-lo:color-mix(in srgb, var(--neu) 52%, #000); }
+  html[data-style="neu"][data-style][data-mode]{ --neu-up:7px 7px 16px var(--neu-lo), -7px -7px 16px var(--neu-hi); --neu-up-s:3px 3px 7px var(--neu-lo), -3px -3px 7px var(--neu-hi); --neu-in:inset 3px 3px 6px var(--neu-lo), inset -3px -3px 6px var(--neu-hi); }
+  html[data-style="neu"][data-style][data-mode] body::before{ background:var(--neu); }
+  html[data-style="neu"][data-style][data-mode] body::after{ display:none; }
+  html[data-style="neu"][data-style][data-mode] .topbar::before,
+  html[data-style="neu"][data-style][data-mode] .content-card::before,
+  html[data-style="neu"][data-style][data-mode] .gs-card,
+  html[data-style="neu"][data-style][data-mode] .login-card{ background:var(--neu); border-color:transparent; box-shadow:var(--neu-up); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html[data-style="neu"][data-style][data-mode] :is(.user-dropdown,.sound-dropdown,.filters-panel,.presence-panel,.tl-panel,.post-panel,.modal-card){ background:var(--neu); border-color:transparent; }
+  html[data-style="neu"][data-style][data-mode] .gs-ring::before{ background:var(--neu); }
+  html[data-style="neu"][data-style][data-mode] .content-card,
+  html[data-style="neu"][data-style][data-mode] .gs-card,
+  html[data-style="neu"][data-style][data-mode] .modal-card,
+  html[data-style="neu"][data-style][data-mode] .login-card{ border-radius:24px; }
+  html[data-style="neu"][data-style][data-mode] .btn,
+  html[data-style="neu"][data-style][data-mode] .icon-btn,
+  html[data-style="neu"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="neu"][data-style][data-mode] .topbar-user,
+  html[data-style="neu"][data-style][data-mode] .page-chip,
+  html[data-style="neu"][data-style][data-mode] .theme-deck-btn,
+  html[data-style="neu"][data-style][data-mode] .tl-fab,
+  html[data-style="neu"][data-style][data-mode] .seg-ind{ background:var(--neu); border-color:transparent; box-shadow:var(--neu-up-s); }
+  html[data-style="neu"][data-style][data-mode] .btn,
+  html[data-style="neu"][data-style][data-mode] .icon-btn,
+  html[data-style="neu"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="neu"][data-style][data-mode] .topbar-user,
+  html[data-style="neu"][data-style][data-mode] .page-chip{ border-radius:14px; }
+  html[data-style="neu"][data-style][data-mode] .btn.primary:not(:disabled),
+  html[data-style="neu"][data-style][data-mode] .login-btn,
+  html[data-style="neu"][data-style][data-mode] .tl-tabs button.on,
+  html[data-style="neu"][data-style][data-mode] .tl-fab{ background:var(--neu); color:var(--green-text); border-color:transparent; box-shadow:var(--neu-up-s); }
+  html[data-style="neu"][data-style][data-mode] .page-chip.active,
+  html[data-style="neu"][data-style][data-mode] .icon-btn:active,
+  html[data-style="neu"][data-style][data-mode] .btn:active:not(:disabled),
+  html[data-style="neu"][data-style][data-mode] .theme-deck-btn:active,
+  html[data-style="neu"][data-style][data-mode] input:not([type=range]):not([type=checkbox]):not([type=radio]),
+  html[data-style="neu"][data-style][data-mode] textarea,
+  html[data-style="neu"][data-style][data-mode] [data-seg],
+  html[data-style="neu"][data-style][data-mode] .expand-panel,
+  html[data-style="neu"][data-style][data-mode] .reply-preview{ background:var(--neu); border-color:transparent; box-shadow:var(--neu-in); }
+  html[data-style="neu"][data-style][data-mode] .page-chip.active{ color:var(--green-text); }
+  html[data-style="neu"][data-style][data-mode] .page-chip.active .dot{ background:var(--green) !important; outline:none; }
+  html[data-style="neu"][data-style][data-mode] .page-chip.active .chip-pending-count{ background:#C23440; }
+  html[data-style="cyber"][data-style][data-mode]{ --glass-card:color-mix(in srgb, var(--glass-solid) 88%, transparent); --glass-line:color-mix(in srgb, var(--green) 55%, transparent); --glass-shadow:0 0 14px color-mix(in srgb, var(--green) 14%, transparent), inset 0 0 22px color-mix(in srgb, var(--green) 6%, transparent); --border:color-mix(in srgb, var(--green) 34%, transparent); }
+  html[data-style="cyber"][data-style][data-mode="dark"]{ --glass-card:color-mix(in srgb, color-mix(in srgb, var(--glass-solid) 62%, #000) 90%, transparent); --glass-shadow:0 0 18px color-mix(in srgb, var(--green) 20%, transparent), inset 0 0 24px color-mix(in srgb, var(--green) 8%, transparent); }
+  html[data-style="cyber"][data-style][data-mode="light"] body::before{ background:linear-gradient(color-mix(in srgb, var(--green) 13%, transparent) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,color-mix(in srgb, var(--green) 13%, transparent) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(60vw 50vh at 88% 0%,color-mix(in srgb, var(--navy) 26%, transparent),transparent 70%),var(--bg); }
+  html[data-style="cyber"][data-style][data-mode="dark"] body::before{ background:linear-gradient(color-mix(in srgb, var(--green) 9%, transparent) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,color-mix(in srgb, var(--green) 9%, transparent) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(60vw 50vh at 88% 0%,color-mix(in srgb, var(--navy) 40%, transparent),transparent 70%),color-mix(in srgb, var(--bg) 70%, #000); }
+  html[data-style="cyber"][data-style][data-mode] body::after{ display:none; }
+  html[data-style="cyber"][data-style][data-mode] .content-card,
+  html[data-style="cyber"][data-style][data-mode] .gs-card,
+  html[data-style="cyber"][data-style][data-mode] .modal-card,
+  html[data-style="cyber"][data-style][data-mode] .login-card,
+  html[data-style="cyber"][data-style][data-mode] .btn,
+  html[data-style="cyber"][data-style][data-mode] .icon-btn,
+  html[data-style="cyber"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="cyber"][data-style][data-mode] .topbar-user,
+  html[data-style="cyber"][data-style][data-mode] .page-chip,
+  html[data-style="cyber"][data-style][data-mode] .row,
+  html[data-style="cyber"][data-style][data-mode] .expand-panel,
+  html[data-style="cyber"][data-style][data-mode] .user-dropdown,
+  html[data-style="cyber"][data-style][data-mode] .sound-dropdown,
+  html[data-style="cyber"][data-style][data-mode] [data-seg],
+  html[data-style="cyber"][data-style][data-mode] .seg-ind,
+  html[data-style="cyber"][data-style][data-mode] [data-seg] > :is(.subnav-item,.modal-tab),
+  html[data-style="cyber"][data-style][data-mode] .theme-deck-btn,
+  html[data-style="cyber"][data-style][data-mode] .login-input,
+  html[data-style="cyber"][data-style][data-mode] .login-btn,
+  html[data-style="cyber"][data-style][data-mode] input:not([type=radio]),
+  html[data-style="cyber"][data-style][data-mode] textarea{ border-radius:4px; }
+  html[data-style="cyber"][data-style][data-mode] h1,
+  html[data-style="cyber"][data-style][data-mode] .gs-num{ color:var(--green-text); letter-spacing:.02em; }
+  html[data-style="cyber"][data-style][data-mode="dark"] h1,
+  html[data-style="cyber"][data-style][data-mode="dark"] .gs-num{ text-shadow:0 0 12px color-mix(in srgb, var(--green) 60%, transparent); }
+  html[data-style="y2k"][data-style][data-mode="light"]{ --glass-card:linear-gradient(145deg,rgba(255,255,255,.85),color-mix(in srgb, var(--green) 10%, rgba(255,255,255,.6)) 55%,color-mix(in srgb, var(--navy) 14%, rgba(255,255,255,.72))); --glass-line:#fff; --glass-shadow:0 8px 24px color-mix(in srgb, var(--green) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--green) 26%, transparent), inset 0 2px 4px #fff; }
+  html[data-style="y2k"][data-style][data-mode="dark"]{ --glass-card:linear-gradient(145deg,color-mix(in srgb, var(--glass-solid) 86%, var(--green)),var(--glass-solid) 50%,color-mix(in srgb, var(--glass-solid) 80%, var(--navy))); --glass-line:color-mix(in srgb, var(--green) 50%, transparent); --glass-shadow:0 8px 26px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,255,255,.26); }
+  html[data-style="y2k"][data-style][data-mode] .content-card,
+  html[data-style="y2k"][data-style][data-mode] .gs-card,
+  html[data-style="y2k"][data-style][data-mode] .modal-card,
+  html[data-style="y2k"][data-style][data-mode] .login-card{ border-radius:22px; }
+  html[data-style="y2k"][data-style][data-mode] .btn,
+  html[data-style="y2k"][data-style][data-mode] .icon-btn,
+  html[data-style="y2k"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="y2k"][data-style][data-mode] .topbar-user,
+  html[data-style="y2k"][data-style][data-mode] .page-chip{ border-radius:999px; box-shadow:inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px color-mix(in srgb, var(--green) 16%, transparent), 0 2px 8px color-mix(in srgb, var(--green) 18%, transparent); }
+  html[data-style="y2k"][data-style][data-mode="dark"] .btn,
+  html[data-style="y2k"][data-style][data-mode="dark"] .icon-btn,
+  html[data-style="y2k"][data-style][data-mode="dark"] .topbar-icon-btn,
+  html[data-style="y2k"][data-style][data-mode="dark"] .topbar-user,
+  html[data-style="y2k"][data-style][data-mode="dark"] .page-chip{ box-shadow:inset 0 1.5px 2px rgba(255,255,255,.3), inset 0 -3px 6px color-mix(in srgb, var(--green) 14%, transparent), 0 2px 8px rgba(0,0,0,.3); }
+  html[data-style="y2k"][data-style][data-mode] h1{ background:linear-gradient(100deg,var(--text),var(--green-text) 60%); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:italic; width:fit-content; }
+  html[data-style="nocturne"][data-style][data-mode="light"]{ --glass-card:color-mix(in srgb, var(--glass-solid) 84%, transparent); --glass-shadow:0 16px 44px color-mix(in srgb, var(--green) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.9); }
+  html[data-style="nocturne"][data-style][data-mode="dark"]{ --glass-card:color-mix(in srgb, var(--glass-solid) 80%, transparent); --glass-shadow:0 16px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.1); }
+  html[data-style="nocturne"][data-style][data-mode] .content-card,
+  html[data-style="nocturne"][data-style][data-mode] .gs-card,
+  html[data-style="nocturne"][data-style][data-mode] .modal-card,
+  html[data-style="nocturne"][data-style][data-mode] .login-card{ border-radius:32px; }
+  html[data-style="nocturne"][data-style][data-mode] .btn,
+  html[data-style="nocturne"][data-style][data-mode] .icon-btn,
+  html[data-style="nocturne"][data-style][data-mode] .topbar-icon-btn,
+  html[data-style="nocturne"][data-style][data-mode] .topbar-user,
+  html[data-style="nocturne"][data-style][data-mode] .page-chip,
+  html[data-style="nocturne"][data-style][data-mode] .search-box{ border-radius:999px; }
+  html[data-style="nocturne"][data-style][data-mode] h1,
+  html[data-style="nocturne"][data-style][data-mode] h2,
+  html[data-style="nocturne"][data-style][data-mode] .gs-num,
+  html[data-style="nocturne"][data-style][data-mode] .topbar-brand,
+  html[data-style="nocturne"][data-style][data-mode] .login-title{ font-family:"Cormorant Garamond",Georgia,"Times New Roman","Noto Serif Thai",serif; letter-spacing:.01em; }
+  .theme-styles{ padding:8px 6px 6px; }
+  .theme-styles-head{ display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--text-dim); padding:0 5px 7px; }
+  .theme-styles .theme-deck-name{ animation:style-in .35s var(--spring); }
+  @keyframes style-in{ from{ opacity:0; transform:translateX(calc(var(--dir, 0) * 14px)); } }
+  @media (prefers-reduced-motion:reduce){ .theme-styles .theme-deck-name{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1366,16 +2154,30 @@ const THEME_MODE_KEY = 'commentgg_theme_mode';
 const THEME_NAME_KEY = 'commentgg_theme_name';
 // preview = สีการ์ดตัวอย่างในเมนูเลือกธีม แยกตามโหมด: [พื้นหลัง, แถบบน, การ์ด, สีเน้น]
 const THEMES = {
-  bearNavy: { label: 'หมีเนวี่', swatch: ['#02314B', '#679CBE', '#C21121'],
-    preview: { light: ['#FFF1D6', '#02314B', '#fff', '#679CBE'], dark: ['#0B192C', '#1E293B', '#fff', '#679CBE'] } },
-  peachHazelnut: { label: 'พีชเฮเซลนัท (ธีมเดิม)', swatch: ['#7C5549', '#DDA4B4', '#78A5CE'],
-    preview: { light: ['#FFF6E9', '#7C5549', '#fff', '#DDA4B4'], dark: ['#211815', '#3A2C26', '#FFFDF9', '#DDA4B4'] } },
-  kuromiLavender: { label: 'ลาเวนเดอร์คุโรมิ', swatch: ['#CFBCF6', '#FAFAB4', '#5F4B6F'],
-    preview: { light: ['#F9FCDA', '#9B7FD4', '#fff', '#CFBCF6'], dark: ['#2E2833', '#3D3545', '#FAF8FC', '#CFBCF6'] } },
-  glass: { label: 'กลาส (กระจกใส)', swatch: ['#53669A', '#D9653A', '#FFCDAA'],
-    preview: { light: ['linear-gradient(135deg,#B9CEFF,#E6ECF8 50%,#FFD9BC)', 'rgba(255,255,255,.7)', 'rgba(255,255,255,.72)', '#D9653A'], dark: ['linear-gradient(150deg,#53669A,#4B4A72 60%,#9A6A70)', 'rgba(50,64,101,.7)', 'rgba(255,255,255,.2)', '#FFA578'] } },
-  glassDusk: { label: 'กลาสพลบค่ำ (ฟ้า-ม่วง)', swatch: ['#2A62B4', '#A78BFA', '#FF9BD6'],
-    preview: { light: ['linear-gradient(180deg,#2A62B4,#8C8CC4 55%,#C99AB4 72%,#1B2E63)', 'rgba(38,62,128,.55)', 'rgba(255,255,255,.24)', '#A9BEFF'], dark: ['linear-gradient(180deg,#12234F,#1D3266 45%,#4A3B75 74%,#131E42)', 'rgba(20,32,74,.7)', 'rgba(255,255,255,.17)', '#A9BEFF'] } },
+  glassSand: { label: 'Cashmere Sand', swatch: ['#F6F1E9', '#DFD1BF', '#9D8C7A', '#2F2721'],
+    preview: { light: ['linear-gradient(120deg,#E5D9CA,#EFE7DC 50%,#D2C9BD)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#82684D'], dark: ['linear-gradient(120deg,#5B4F45,#1C1714 60%)', 'rgba(47,39,33,0.8)', 'rgba(246,241,233,0.2)', '#DFD1BF'] } },
+  glassDawn: { label: 'Parisian Dawn', swatch: ['#F8F2EC', '#D6A4A8', '#5E758E', '#171C24'],
+    preview: { light: ['linear-gradient(120deg,#DFB8B9,#EEDBD8 50%,#BAC0C6)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#9B5862'], dark: ['linear-gradient(120deg,#33404E,#0E1116 60%)', 'rgba(23,28,36,0.8)', 'rgba(248,242,236,0.2)', '#D6A4A8'] } },
+  glassOcean: { label: 'Ocean Solitude', swatch: ['#EAF3F5', '#78B0BE', '#244A73', '#07111F'],
+    preview: { light: ['linear-gradient(120deg,#95C1CC,#C8DFE5 50%,#9BAFC1)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#23698A'], dark: ['linear-gradient(120deg,#132841,#040A13 60%)', 'rgba(7,17,31,0.8)', 'rgba(234,243,245,0.2)', '#78B0BE'] } },
+  glassSeoul: { label: 'Seoul Afterglow', swatch: ['#F2EDF6', '#D47B9E', '#3A589C', '#0C1020'],
+    preview: { light: ['linear-gradient(120deg,#DC98B4,#E9CBDC 50%,#A8B1D2)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#AC4974'], dark: ['linear-gradient(120deg,#1E2D52,#070A13 60%)', 'rgba(12,16,32,0.8)', 'rgba(242,237,246,0.2)', '#D47B9E'] } },
+  glassAmber: { label: 'Amber Dusk', swatch: ['#FAF2E2', '#E4BE82', '#A66332', '#2C170C'],
+    preview: { light: ['linear-gradient(120deg,#EACB9A,#F3E2C5 50%,#D8B99C)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#9E5926'], dark: ['linear-gradient(120deg,#5D351B,#1A0E07 60%)', 'rgba(44,23,12,0.8)', 'rgba(250,242,226,0.2)', '#E4BE82'] } },
+  glassChampagne: { label: 'Champagne Slate', swatch: ['#F9F5EB', '#E2D4B7', '#8B8780', '#242321'],
+    preview: { light: ['linear-gradient(120deg,#E8DCC4,#F2EBDB 50%,#CDC9C0)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#7B6A47'], dark: ['linear-gradient(120deg,#4D4B47,#161514 60%)', 'rgba(36,35,33,0.8)', 'rgba(249,245,235,0.2)', '#E2D4B7'] } },
+  glassClay: { label: 'Venetian Clay', swatch: ['#F8ECE4', '#DFB39E', '#A85848', '#3B1E1B'],
+    preview: { light: ['linear-gradient(120deg,#E5C1B0,#F1DBCF 50%,#D8B1A6)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#A55647'], dark: ['linear-gradient(120deg,#67352D,#231210 60%)', 'rgba(59,30,27,0.8)', 'rgba(248,236,228,0.2)', '#DFB39E'] } },
+  glassGelatin: { label: 'Silver Gelatin', swatch: ['#F4F3EE', '#BAB8B1', '#545558', '#0D0E10'],
+    preview: { light: ['linear-gradient(120deg,#C9C7C0,#E3E1DC 50%,#B4B4B2)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#4A4B4F'], dark: ['linear-gradient(120deg,#292A2D,#08080A 60%)', 'rgba(13,14,16,0.8)', 'rgba(244,243,238,0.2)', '#BAB8B1'] } },
+  glassPine: { label: 'Obsidian Pine', swatch: ['#E8EFEA', '#8FA89B', '#1E4D45', '#0B1F1C'],
+    preview: { light: ['linear-gradient(120deg,#A5BAAF,#CDDAD2 50%,#97AEA8)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#1E5A4F'], dark: ['linear-gradient(120deg,#13312C,#071311 60%)', 'rgba(11,31,28,0.8)', 'rgba(232,239,234,0.2)', '#8FA89B'] } },
+  glassMatcha: { label: 'Kyoto Matcha', swatch: ['#F5F3E8', '#C9CFAF', '#68734A', '#252A18'],
+    preview: { light: ['linear-gradient(120deg,#D4D8BD,#E8E8D7 50%,#BDC0A9)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#5F6E38'], dark: ['linear-gradient(120deg,#40472C,#16190E 60%)', 'rgba(37,42,24,0.8)', 'rgba(245,243,232,0.2)', '#C9CFAF'] } },
+  glass: { label: 'Apricot Sky', swatch: ['#53669A', '#D9653A', '#FFCDAA'],
+    preview: { light: ['linear-gradient(135deg,#B9CEFF,#E6ECF8 50%,#FFD9BC)', 'rgba(255,255,255,.7)', 'rgba(255,255,255,.72)', '#D9653A'], dark: ['linear-gradient(150deg,#2A3760,#1D2742 60%,#6E4650)', 'rgba(50,64,101,.7)', 'rgba(255,255,255,.2)', '#FFA578'] } },
+  glassDusk: { label: 'Violet Twilight', swatch: ['#2A62B4', '#A78BFA', '#FF9BD6'],
+    preview: { light: ['linear-gradient(180deg,#A9CBF7,#CFC8F5 55%,#F6CFDF 80%,#C9C4EE)', 'rgba(255,255,255,.72)', 'rgba(255,255,255,.78)', '#5F58CC'], dark: ['linear-gradient(180deg,#12234F,#1D3266 45%,#4A3B75 74%,#131E42)', 'rgba(20,32,74,.7)', 'rgba(255,255,255,.17)', '#A9BEFF'] } },
 };
 function getThemeMode(){
   const v = localStorage.getItem(THEME_MODE_KEY);
@@ -1387,7 +2189,23 @@ function setThemeMode(mode){
 }
 function getThemeName(){
   const v = localStorage.getItem(THEME_NAME_KEY);
-  return THEMES[v] ? v : 'bearNavy';
+  return THEMES[v] ? v : 'glassSand'; // ธีมเก่าที่ถูกเอาออกแล้วจะตกมาที่ค่านี้
+}
+const THEME_STYLE_KEY = 'commentgg_theme_style';
+// รูปแบบคุมทรง/เงา/พื้นผิว ส่วนสีมาจากการ์ดธีมเสมอ ('' = กระจกฝ้าแบบตั้งต้น, ดู CSS data-style)
+const THEME_STYLES = { '': 'Frosted Glass', liquid: 'Liquid Glass', neu: 'Neumorphism', cyber: 'Cyberpunk', y2k: 'Y2K', nocturne: 'Nocturne' };
+function getThemeStyle(){
+  const v = localStorage.getItem(THEME_STYLE_KEY) || '';
+  return Object.prototype.hasOwnProperty.call(THEME_STYLES, v) ? v : '';
+}
+function applyThemeStyle(){
+  const v = getThemeStyle();
+  if (v) document.documentElement.setAttribute('data-style', v);
+  else document.documentElement.removeAttribute('data-style');
+}
+function setThemeStyle(v){
+  localStorage.setItem(THEME_STYLE_KEY, v);
+  applyThemeStyle();
 }
 function setThemeName(name){
   if (!THEMES[name]) return;
@@ -1427,9 +2245,6 @@ function setSoundType(t){
 }
 // ไอคอน CommentGG เปลี่ยนไปตามธีมที่เลือก (หมี ↔ แมว ธีมเดิม)
 function iconForTheme(){
-  const name = getThemeName();
-  if (name === 'peachHazelnut') return ICONS.catAngry;
-  if (name === 'kuromiLavender') return ICONS.dog;
   return ICONS.bear;
 }
 // จำนวนคอมเมนต์ "ต้องตอบกลับ" จริงๆ (ยัง pending, อยู่ใน inbox, ไม่ได้ถูกบล็อกไว้) นับรวมทุกเพจ
@@ -1468,6 +2283,7 @@ function updateTabTitle(){
 // ตั้งค่าตาม localStorage ทันทีตั้งแต่ต้น (ก่อนแม้แต่หน้า login) กันไม่ให้วาบเห็นธีมผิดตอนโหลดหน้า
 document.documentElement.setAttribute('data-mode', getThemeMode());
 document.documentElement.setAttribute('data-theme', getThemeName());
+applyThemeStyle();
 setFavicon();
 updateTabTitle();
 
@@ -2072,7 +2888,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 13:25';
+const APP_VERSION = '29/12 14:11';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -2859,6 +3675,10 @@ function onSoundVolumeInput(value){
   setSoundVolume(v);
   document.querySelectorAll('.sound-volume-label').forEach((el) => { el.textContent = Math.round(v * 100) + '%'; });
   document.querySelectorAll('.sound-volume-range').forEach((el) => { el.value = Math.round(v * 100); });
+  document.querySelectorAll('.vol').forEach((el) => {
+    el.style.setProperty('--vol', Math.round(v * 100));
+    el.querySelector('.vol-bubble').textContent = Math.round(v * 100) + '%';
+  });
 }
 function onSoundVolumeCommit(){
   previewSound(state.soundType);
@@ -3696,6 +4516,12 @@ function renderTopbar(){
         ${state.soundMenuOpen ? renderSoundDropdown() : ''}
       </div>
       </div>
+      <button type="button" class="day-night" role="switch" aria-checked="${getThemeMode() === 'dark'}" data-action="toggle-day-night" aria-label="โหมดมืด" title="สลับโหมดสว่าง/มืด">
+        <span class="dn-night"></span>
+        <span class="dn-star" style="left:9px; top:7px;"></span><span class="dn-star" style="left:18px; top:18px;"></span><span class="dn-star" style="left:25px; top:8px;"></span>
+        <span class="dn-cloud"></span>
+        <span class="dn-orb"><i style="left:5px; top:5px; width:6px; height:6px;"></i><i style="left:12px; top:12px; width:5px; height:5px;"></i><i style="left:13px; top:4px; width:3px; height:3px;"></i></span>
+      </button>
       <div class="user-menu-wrap">
         <button class="topbar-user" data-action="toggle-user-menu">
           ${ICONS.users} <span class="topbar-user-name">${displayName}</span>
@@ -3848,6 +4674,23 @@ document.addEventListener('pointerup', (e) => {
 });
 document.addEventListener('pointercancel', () => { themeDragX = null; });
 
+let themeStyleDir = 0; // ทิศที่เพิ่งกดเลื่อน ใช้ให้ชื่อรูปแบบสไลด์เข้าจากด้านนั้น
+function renderThemeStyles(){
+  const keys = Object.keys(THEME_STYLES);
+  const cur = keys.indexOf(getThemeStyle());
+  const dir = themeStyleDir;
+  themeStyleDir = 0;
+  return `
+    <div class="theme-styles">
+      <div class="theme-styles-head"><span>รูปแบบ</span><span id="themeStyleCount">${cur + 1}/${keys.length}</span></div>
+      <div class="theme-deck-nav">
+        <button type="button" class="theme-deck-btn" data-action="theme-style-step" data-style-step="-1" aria-label="รูปแบบก่อนหน้า">${ICONS.chevronDown}</button>
+        <div class="theme-deck-name" id="themeStyleName" aria-live="polite" style="--dir:${dir}; ${dir ? '' : 'animation:none'}">${THEME_STYLES[keys[cur]]}</div>
+        <button type="button" class="theme-deck-btn next" data-action="theme-style-step" data-style-step="1" aria-label="รูปแบบถัดไป">${ICONS.chevronDown}</button>
+      </div>
+    </div>
+  `;
+}
 function renderUserDropdown(){
   return `
     <div class="user-dropdown">
@@ -3855,6 +4698,7 @@ function renderUserDropdown(){
       <div class="user-dropdown-item" data-action="open-profile" data-tab="settings">${ICONS.gear} Settings</div>
       <div class="user-dropdown-sep"></div>
       ${renderThemeDeck()}
+      ${renderThemeStyles()}
       ${(canViewAnalytics() || canManagePages() || canManageTeam()) ? `
         <!-- จอมือถือเท่านั้น: ย้ายเมนูผู้ดูแลมาไว้ตรงนี้แทนแถวปุ่มด้านบน กันแถบรก (จอคอมยังอยู่บนแถบเหมือนเดิม) -->
         <div class="user-dropdown-sep mobile-only"></div>
@@ -3871,13 +4715,20 @@ function renderUserDropdown(){
 
 // dropdown เล็กๆ สำหรับปรับระดับเสียง/ปิดเสียงชั่วคราวแบบเร็วๆ จากปุ่มลำโพงบน topbar (ไม่ต้องเข้า
 // Settings) ส่วนเลือก "แบบเสียง" หลายๆ แบบพร้อมพรีวิวอยู่ในหน้า Settings เต็มๆ แทน (renderProfileModal)
+function renderVolumeSlider(){
+  const pct = Math.round(state.soundVolume * 100);
+  return `<div class="vol" style="--vol:${pct}">
+      <input type="range" class="sound-volume-range" min="0" max="100" step="1" value="${pct}" aria-label="ระดับเสียงแจ้งเตือน"
+        oninput="onSoundVolumeInput(this.value)" onchange="onSoundVolumeCommit()" />
+      <output class="vol-bubble">${pct}%</output>
+    </div>`;
+}
 function renderSoundDropdown(){
   const volPct = Math.round(state.soundVolume * 100);
   return `
     <div class="sound-dropdown" data-action="stop-propagation">
       <div class="sound-dropdown-label">ระดับเสียงแจ้งเตือน</div>
-      <input type="range" class="sound-volume-range" min="0" max="100" step="5" value="${volPct}"
-        oninput="onSoundVolumeInput(this.value)" onchange="onSoundVolumeCommit()" />
+      ${renderVolumeSlider()}
       <div class="sound-volume-row"><span>เบา</span><span class="sound-volume-label">${volPct}%</span><span>ดัง</span></div>
       <div class="user-dropdown-sep" style="margin:10px 0 4px;"></div>
       <div class="user-dropdown-item" data-action="toggle-sound-mute" style="padding-left:0;">
@@ -3947,18 +4798,8 @@ function renderProfileModal(){
     </div>
   `;
 
-  const modeVal = getThemeMode();
-  const sunSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>`;
-  const moonSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a.6.6 0 00-.75-.72A9.5 9.5 0 1021.2 15.25a.6.6 0 00-.7-.75z"/></svg>`;
   const settingsTabHtml = `
-    <div class="modal-desc">เลือกโหมดสว่าง/มืด (บันทึกไว้ในเครื่องนี้) — ธีมสีเลือกได้จากเมนูชื่อผู้ใช้มุมขวาบน</div>
-    <div class="form-row">
-      <label>โหมดการแสดงผล</label>
-      <div class="mode-toggle">
-        <div class="mode-btn ${modeVal === 'light' ? 'active' : ''}" data-action="set-theme-mode" data-mode="light">${sunSvg} สว่าง</div>
-        <div class="mode-btn ${modeVal === 'dark' ? 'active' : ''}" data-action="set-theme-mode" data-mode="dark">${moonSvg} มืด</div>
-      </div>
-    </div>
+    <div class="modal-desc">ตั้งค่าเสียงแจ้งเตือน (บันทึกไว้ในเครื่องนี้) — โหมดสว่าง/มืดอยู่ที่สวิตช์บนแถบด้านบน ส่วนธีมสีอยู่ในเมนูชื่อผู้ใช้</div>
     <div class="form-row">
       <label>เสียงแจ้งเตือน</label>
       <div class="sound-preset-list">
@@ -3972,8 +4813,7 @@ function renderProfileModal(){
     </div>
     <div class="form-row">
       <label>ระดับเสียง</label>
-      <input type="range" class="sound-volume-range" min="0" max="100" step="5" value="${Math.round(state.soundVolume * 100)}"
-        oninput="onSoundVolumeInput(this.value)" onchange="onSoundVolumeCommit()" style="width:100%;" />
+      ${renderVolumeSlider()}
       <div class="sound-volume-row"><span>เบา</span><span class="sound-volume-label">${Math.round(state.soundVolume * 100)}%</span><span>ดัง</span></div>
     </div>
   `;
@@ -3985,7 +4825,7 @@ function renderProfileModal(){
           <h2>Account settings</h2>
           <div class="modal-close" data-action="close-profile">${ICONS.x}</div>
         </div>
-        <div class="modal-tabs">
+        <div class="modal-tabs" data-seg="account">
           <div class="modal-tab ${tab === 'profile' ? 'active' : ''}" data-action="profile-tab" data-tab="profile">Profile</div>
           <div class="modal-tab ${tab === 'settings' ? 'active' : ''}" data-action="profile-tab" data-tab="settings">Settings</div>
         </div>
@@ -4033,7 +4873,7 @@ function glassSpark(isoList, kind){
 
 function renderGlassStats(){
   if (!getThemeName().startsWith('glass')) return '';
-  const dusk = getThemeName() === 'glassDusk';
+  const dusk = getThemeName() !== 'glass' || !!getThemeStyle();
   const today = todayThaiStr();
   const isToday = (iso) => !!iso && toThaiDateStr(iso) === today;
   const items = itemsByTypeAndPage('comment');
@@ -4139,7 +4979,7 @@ function renderSubnav(){
   const archiveN = folderCount(state.tab, 'archive');
   const binN = folderCount(state.tab, 'bin');
   return `
-    <div class="subnav">
+    <div class="subnav" data-seg="folder">
       <div class="subnav-item ${state.folder === 'inbox' ? 'active' : ''}" data-action="select-folder" data-folder="inbox">Inbox ${inboxN}</div>
       <div class="subnav-item ${state.folder === 'archive' ? 'active' : ''}" data-action="select-folder" data-folder="archive">Archive</div>
       <div class="subnav-item ${state.folder === 'bin' ? 'active' : ''}" data-action="select-folder" data-folder="bin">Bin</div>
@@ -4449,8 +5289,12 @@ function renderRow(item){
   const checked = state.selected.has(item.id);
   const expanded = state.expandedId === item.id;
 
+  const canSwipe = item.folder !== 'bin';
+  const swiped = canSwipe && swipeOpenId === String(item.id);
+
   return `
     <div>
+      <div class="swipe${swiped ? ' on armed' : ''}" data-swipe="${canSwipe ? item.id : ''}"${swiped ? ` style="--sw:${SWIPE_W}px"` : ''}>
       <div class="row ${item.status === 'spam_hidden' ? 'dim' : ''}">
         <div class="row-check"><input type="checkbox" ${checked ? 'checked' : ''} data-action="toggle-select" data-id="${item.id}" /></div>
         <div class="row-meta">
@@ -4470,6 +5314,8 @@ function renderRow(item){
           ${item.status === 'replied' && item.adminReply ? renderReplyQuote(item) : ''}
         </div>
         <div class="row-actions">${rowActions(item)}</div>
+      </div>
+      ${canSwipe ? `<button type="button" class="swipe-del" data-action="bin" data-id="${item.id}" title="ย้ายไปถังขยะ">${ICONS.trash}<span>ลบ</span></button>` : ''}
       </div>
       ${expanded ? renderExpandPanel(item) : ''}
     </div>
@@ -4765,7 +5611,7 @@ let analyticsCategoryChartInstance = null;
 function drawAnalyticsCharts(data){
   // ธีม glassDusk และ glass โหมดมืด: ตัวหนังสือ/เส้นกราฟต้องสว่างขึ้น ธีมอื่นใช้ค่าเริ่มต้นของ Chart.js เหมือนเดิม
   if (window.Chart) {
-    const glassDark = getThemeName() === 'glassDusk' || (getThemeName() === 'glass' && getThemeMode() === 'dark');
+    const glassDark = getThemeMode() === 'dark';
     Chart.defaults.color = glassDark ? '#D5DDEE' : '#666';
     Chart.defaults.borderColor = glassDark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,0.1)';
   }
@@ -5625,7 +6471,108 @@ function updateBodyScrollLock(){
 }
 var bodyScrollLockY = { locked: false, y: 0 };
 
+let dayNightTimer = null;
+const segLast = {};
+// render() สร้าง DOM ใหม่ทุกครั้ง — จำตำแหน่งตัวชี้เดิมไว้ แล้วให้เลื่อนจากตรงนั้นไปตัวที่เลือกใหม่
+function placeSegments(){
+  document.querySelectorAll('[data-seg]').forEach((seg) => {
+    const active = seg.querySelector(':scope > .active');
+    if (!active) return;
+    let ind = seg.querySelector(':scope > .seg-ind');
+    const set = (p) => { ind.style.width = p.w + 'px'; ind.style.transform = `translateX(${p.x}px)`; };
+    const to = { x: active.offsetLeft, w: active.offsetWidth };
+    if (!to.w) return;
+    if (!ind) {
+      ind = document.createElement('span');
+      ind.className = 'seg-ind';
+      seg.appendChild(ind);
+      ind.style.transition = 'none';
+      set(segLast[seg.dataset.seg] || to);
+      void ind.offsetWidth;
+      ind.style.transition = '';
+    }
+    set(to);
+    segLast[seg.dataset.seg] = to;
+  });
+}
+window.addEventListener('resize', placeSegments);
+
+// ตัวเลขระดับเสียงลอยตามนิ้วระหว่างลาก
+document.addEventListener('pointerdown', (e) => { const v = e.target.closest && e.target.closest('.vol'); if (v) v.classList.add('dragging'); });
+['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => document.querySelectorAll('.vol.dragging').forEach((v) => v.classList.remove('dragging'))));
+
+/* ---------- ปัดแถวเพื่อแสดงปุ่มลบ ----------
+   นิ้ว/ปากกา: ปัดได้ทั้งแถว · เมาส์: ลากได้เฉพาะที่ว่างของแถว (ไม่แย่งการลากคลุมข้อความเพื่อก๊อป) */
+const SWIPE_W = 88;
+let swipeOpenId = null;
+let swipeDrag = null;
+let swipeEndedAt = 0;
+function setSwipe(wrap, open){
+  wrap.classList.remove('dragging');
+  wrap.classList.toggle('armed', open);
+  wrap.style.setProperty('--sw', (open ? SWIPE_W : 0) + 'px');
+  if (open) { wrap.classList.add('on'); return; }
+  setTimeout(() => { if (wrap.style.getPropertyValue('--sw') === '0px') wrap.classList.remove('on'); }, 460);
+}
+function closeSwipes(except){
+  document.querySelectorAll('.swipe.on').forEach((w) => { if (w !== except) setSwipe(w, false); });
+  if (!except || except.dataset.swipe !== swipeOpenId) swipeOpenId = null;
+}
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target;
+  if (!t.closest) return;
+  const wrap = t.closest('.swipe');
+  closeSwipes(wrap);
+  swipeDrag = null;
+  if (!wrap || !wrap.dataset.swipe || !e.isPrimary || e.button !== 0) return;
+  if (t.closest('input, textarea, button, a, img, .icon-btn, .copy-link, .swipe-del')) return;
+  if (e.pointerType === 'mouse' && !t.matches('.row, .row-content, .row-meta, .row-actions')) return;
+  swipeDrag = { wrap, id: e.pointerId, x: e.clientX, y: e.clientY, base: swipeOpenId === wrap.dataset.swipe ? SWIPE_W : 0, on: false, sw: 0, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+});
+document.addEventListener('pointermove', (e) => {
+  const d = swipeDrag;
+  if (!d || e.pointerId !== d.id) return;
+  if (!d.wrap.isConnected) { swipeDrag = null; return; }
+  const dx = e.clientX - d.x;
+  const dy = e.clientY - d.y;
+  if (!d.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipeDrag = null; return; } // เลื่อนหน้าตามปกติ
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    if (!d.base && dx > 0) { swipeDrag = null; return; }
+    d.on = true;
+    d.wrap.classList.add('on', 'dragging');
+    if (window.getSelection) window.getSelection().removeAllRanges();
+  }
+  let sw = Math.max(0, d.base - dx);
+  if (sw > SWIPE_W) sw = SWIPE_W + (sw - SWIPE_W) * 0.3; // ยืดแบบยางเมื่อดึงเกิน
+  d.sw = sw;
+  d.v = (e.clientX - d.lastX) / Math.max(1, e.timeStamp - d.lastT);
+  d.lastX = e.clientX; d.lastT = e.timeStamp;
+  d.wrap.style.setProperty('--sw', sw + 'px');
+  d.wrap.classList.toggle('armed', sw > SWIPE_W / 2);
+});
+function endSwipe(e){
+  const d = swipeDrag;
+  if (!d || e.pointerId !== d.id) return;
+  swipeDrag = null;
+  if (!d.on) return;
+  swipeEndedAt = Date.now();
+  const open = e.type === 'pointercancel' ? d.base > 0 : d.v < -0.4 || (d.v < 0.4 && d.sw > SWIPE_W / 2);
+  swipeOpenId = open ? d.wrap.dataset.swipe : null;
+  setSwipe(d.wrap, open);
+}
+document.addEventListener('pointerup', endSwipe);
+document.addEventListener('pointercancel', endSwipe);
+// กัน click ที่ตามมาหลังลากเสร็จ ไม่ให้ไปกดอย่างอื่นในแถว
+document.addEventListener('click', (e) => {
+  if (Date.now() - swipeEndedAt < 300 && e.target.closest && e.target.closest('.swipe')) { e.stopPropagation(); e.preventDefault(); swipeEndedAt = 0; }
+}, true);
+
 function render(){
+  renderView();
+  placeSegments();
+}
+function renderView(){
   const app = document.getElementById('app');
   tlInit();
   const tlLogged = !!(state.auth && state.auth.session);
@@ -5757,72 +6704,10 @@ function render(){
    RENDER: LOGIN SCREEN
    ทีมมีหลายคน ใช้คนละไอดีกันเข้า — บัญชีสร้างโดยแอดมินเท่านั้น ไม่มีปุ่มสมัครเองในหน้านี้
 ============================================================ */
-// พื้นหลังหน้า login ตามธีมที่เลือก: "หมีเนวี่" ใช้ลายอุ้งเท้าหมี, "พีชเฮเซลนัท" (ธีมเดิม) ใช้ลายดาว
-// เดิม — ทั้งคู่ไล่สีตามโหมดสว่าง/มืดด้วย เรียงเป็นแพทเทิร์นซ้ำเต็มพื้นหลัง
-const LOGIN_PAW_COLORS = ['#02314B', '#679CBE', '#C21121', '#02314B'];
-const LOGIN_PAW_COLORS_DARK = ['#679CBE', '#E3B94A', '#C21121', '#679CBE'];
-const LOGIN_STAR_PATH = 'M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z';
-const LOGIN_STAR_COLORS = ['#78A5CE', '#FFF0D9', '#DDA4B4', '#7C5549'];
-const LOGIN_STAR_COLORS_DARK = ['#9CC3E3', '#4A3A30', '#E8B9C5', '#8B6559'];
-// ธีม "ลาเวนเดอร์คุโรมิ" ใช้ลาย Polka Dot กลมๆ ง่ายๆ แทนดาว/อุ้งเท้า
-const LOGIN_DOT_COLORS = ['#CFBCF6', '#E9D2FA', '#FAFAB4', '#CFBCF6'];
-const LOGIN_DOT_COLORS_DARK = ['#5F4B6F', '#D7B6D6', '#C7B9C7', '#5F4B6F'];
-// วาดอุ้งเท้า 1 ดวง: เบาะฝ่าเท้า (ellipse) + นิ้ว 4 นิ้ว (circle) ล้อมด้านบน
-function pawShape(color){
-  return `
-    <ellipse cx="0" cy="4" rx="6.5" ry="5.2" fill="${color}"/>
-    <circle cx="-6.5" cy="-4.5" r="2.6" fill="${color}"/>
-    <circle cx="-2.4" cy="-7" r="2.6" fill="${color}"/>
-    <circle cx="2.4" cy="-7" r="2.6" fill="${color}"/>
-    <circle cx="6.5" cy="-4.5" r="2.6" fill="${color}"/>
-  `;
-}
-function starShape(color){
-  return `<path d="${LOGIN_STAR_PATH}" transform="translate(-12,-12)" fill="${color}" stroke="rgba(124,85,73,.18)" stroke-width="0.6"/>`;
-}
-function dotShape(color){
-  return `<circle cx="0" cy="0" r="7" fill="${color}"/>`;
-}
-function renderLoginStars(){
-  const dark = getThemeMode() === 'dark';
-  const themeName = getThemeName();
-  const isPeach = themeName === 'peachHazelnut';
-  const isKuromi = themeName === 'kuromiLavender';
-  const colors = isKuromi
-    ? (dark ? LOGIN_DOT_COLORS_DARK : LOGIN_DOT_COLORS)
-    : isPeach
-    ? (dark ? LOGIN_STAR_COLORS_DARK : LOGIN_STAR_COLORS)
-    : (dark ? LOGIN_PAW_COLORS_DARK : LOGIN_PAW_COLORS);
-  const shapeFn = isKuromi ? dotShape : isPeach ? starShape : pawShape;
-  // 4 รูปทรง คนละสี ต่อ 1 ช่องลาย (tile) ขนาดเล็กลง ให้ดูเป็นลายพื้นผิวแบบเบาๆ (ไม่แย่งซีนกล่อง login)
-  const dots = [
-    { x: 22,  y: 22,  scale: .95, rot: -12, color: colors[0] },
-    { x: 100, y: 30,  scale: .8,  rot: 18,  color: colors[1] },
-    { x: 28,  y: 102, scale: .85, rot: 24,  color: colors[2] },
-    { x: 104, y: 106, scale: .75, rot: -20, color: colors[3] },
-  ];
-  const shapes = dots.map((d) => `
-    <g transform="translate(${d.x},${d.y}) rotate(${d.rot}) scale(${d.scale})">
-      ${shapeFn(d.color)}
-    </g>
-  `).join('');
-  return `
-    <svg class="login-stars" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="loginStarTile" width="130" height="130" patternUnits="userSpaceOnUse">
-          ${shapes}
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#loginStarTile)" opacity=".4"/>
-    </svg>
-  `;
-}
-
 function renderLogin(){
   const a = state.auth;
   return `
     <div class="login-wrap">
-      ${renderLoginStars()}
       <form class="login-card" id="loginForm">
         <div class="login-mark">${iconForTheme()}</div>
         <div class="login-title">CommentGG</div>
@@ -6647,13 +7532,32 @@ document.getElementById('app').addEventListener('click', (e) => {
       state.page = 1;
       render(); break;
 
-    case 'set-theme-mode':
-      setThemeMode(el.dataset.mode);
-      render(); break;
+    case 'toggle-day-night': {
+      const mode = getThemeMode() === 'dark' ? 'light' : 'dark';
+      setThemeMode(mode);
+      el.setAttribute('aria-checked', String(mode === 'dark')); // ขยับบนปุ่มเดิมก่อน ให้เห็นแอนิเมชัน แล้วค่อย render ตาม
+      clearTimeout(dayNightTimer);
+      dayNightTimer = setTimeout(render, 550);
+      break;
+    }
 
     case 'set-theme-name':
       if (Date.now() - themeDragEndAt > 350) pickTheme(el.dataset.themeKey);
       break;
+
+    case 'theme-style-step': {
+      const keys = Object.keys(THEME_STYLES);
+      const step = Number(el.dataset.styleStep);
+      setThemeStyle(keys[(keys.indexOf(getThemeStyle()) + step + keys.length) % keys.length]);
+      themeStyleDir = step;
+      const scroll = el.closest('.user-dropdown').scrollTop; // กันเมนูเด้งกลับบนสุดหลัง render
+      render();
+      const menu = document.querySelector('.user-dropdown');
+      if (menu) menu.scrollTop = scroll;
+      const btn = document.querySelector(`[data-style-step="${step}"]`);
+      if (btn) btn.focus({ preventScroll: true });
+      break;
+    }
 
     case 'theme-step':
       stepTheme(Number(el.dataset.step));
@@ -6757,6 +7661,27 @@ document.getElementById('app').addEventListener('click', (e) => {
       break;
 
     case 'bin':
+      if (el.classList.contains('swipe-del') && !el.dataset.gone) {
+        // กดจากปุ่มปัด: ยุบแถวก่อน แล้วค่อยย้ายจริง
+        el.dataset.gone = '1';
+        const wrap = el.parentElement;
+        wrap.style.maxHeight = wrap.offsetHeight + 'px';
+        void wrap.offsetHeight;
+        wrap.classList.add('removing');
+        swipeOpenId = null;
+      }
+      if (el.dataset.gone) {
+        if (el.dataset.gone === '2') break;
+        el.dataset.gone = '2';
+        setTimeout(() => {
+          item.folder = 'bin';
+          state.expandedId = null;
+          protectedPatch(item.id, { folder: 'bin' });
+          showToast('ย้ายไปถังขยะแล้ว', 'success');
+          render();
+        }, 280);
+        break;
+      }
       item.folder = 'bin';
       state.expandedId = null;
       protectedPatch(item.id, { folder: 'bin' });
@@ -7167,7 +8092,7 @@ async function checkForNewVersion(){
       // Cloudflare ไม่ส่ง ETag มา — โหลดไฟล์ไปเทียบ APP_VERSION แทน (ไฟล์ static บน Cloudflare ฟรีไม่จำกัด ไม่นับโควตา)
       const full = await fetch('/?v=' + Date.now(), { cache: 'no-store' });
       if (!full.ok) return;
-      const m = (await full.text()).match(/const APP_VERSION = '([^']+)'/);
+      const m = (await full.text()).match(/const APP_VERSION = '29/12 14:11']+)'/);
       if (!m) return;
       tag = m[1];
       if (!baseVersionTag) baseVersionTag = APP_VERSION;
