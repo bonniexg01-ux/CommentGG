@@ -8092,7 +8092,7 @@ async function checkForNewVersion(){
       // Cloudflare ไม่ส่ง ETag มา — โหลดไฟล์ไปเทียบ APP_VERSION แทน (ไฟล์ static บน Cloudflare ฟรีไม่จำกัด ไม่นับโควตา)
       const full = await fetch('/?v=' + Date.now(), { cache: 'no-store' });
       if (!full.ok) return;
-      const m = (await full.text()).match(/const APP_VERSION = '29/12 14:11']+)'/);
+      const m = (await full.text()).match(/const APP_VERSION = '([^']+)'/);
       if (!m) return;
       tag = m[1];
       if (!baseVersionTag) baseVersionTag = APP_VERSION;
