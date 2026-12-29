@@ -314,7 +314,7 @@
   }
 
   /* ---------------- Main ---------------- */
-  .main{max-width:1240px; margin:0 auto; padding:26px 18px 46px;}
+  .main{max-width:1240px; margin:0 auto; padding:26px 18px 80px;}
   /* ทุกหน้ากว้างเกือบเต็มจอ (เกิน 1800px จะอ่านยาก) */
   @media (min-width:761px){ .main{ max-width:1800px; padding-left:24px; padding-right:24px; } .main.wide table{ font-size:13.5px !important; } }
   .content-card{
@@ -557,6 +557,29 @@
   .reply-edit-actions .btn{padding:5px 11px; font-size:11.5px;}
 
   .composer-label{font-size:11px; font-weight:700; color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:7px;}
+  /* ช่องหาคำตอบ + ดรอปดาวน์ */
+  .ans{ position:relative; flex:1 1 260px; max-width:760px; margin:0 8px; text-transform:none; letter-spacing:0; font-weight:400; }
+  .ans-input{ width:100%; box-sizing:border-box; height:32px; padding:0 12px; border:1.5px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); font:inherit; font-size:13px; outline:none; }
+  .ans-input::placeholder{ color:var(--text-dim); opacity:1; }
+  .ans-input:focus{ border-color:var(--green); }
+  .ans-drop{ position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:40; display:block; max-height:min(420px,56vh); overflow-y:auto; overscroll-behavior:contain; padding:6px; box-sizing:border-box; border:1px solid var(--border); border-radius:12px; background:var(--glass-solid,var(--surface)); color:var(--text); box-shadow:0 14px 36px rgba(0,0,0,.22); }
+  .ans-drop[hidden]{ display:none; }
+  .ans-head{ padding:8px 10px 4px; font-size:12px; font-weight:700; color:var(--text-dim); }
+  .ans-item{ display:block; width:100%; padding:9px 10px; border:0; border-radius:8px; background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+  .ans-item:hover, .ans-item[aria-selected="true"]{ background:var(--hover-bg); }
+  .ans-item:focus-visible{ outline:2px solid var(--green); outline-offset:-2px; }
+  .ans-q{ display:block; font-size:12px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ans-a{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-top:2px; font-size:13.5px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere; }
+  .ans-tags{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; font-size:11.5px; color:var(--text-dim); }
+  .ans-tag.faq{ color:var(--green-text); }
+  .ans-tag.warn{ color:var(--red-text); }
+  .ans-note, .ans-foot{ padding:9px 10px; font-size:12px; line-height:1.5; color:var(--text-dim); }
+  .ans-foot{ border-top:1px solid var(--border); margin-top:4px; }
+  .ans-status{ margin-top:6px; font-size:12px; line-height:1.6; color:var(--text-dim); }
+  .ans-status:empty{ display:none; }
+  .ans-status b{ color:var(--green-text); }
+  .ans-clear{ margin-left:6px; padding:4px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; cursor:pointer; }
+  @media (max-width:760px){ .ans{ flex-basis:100%; max-width:none; margin:0; } .ans-input{ height:40px; font-size:16px; } }
   .composer textarea{
     width:100%; min-height:64px; resize:vertical; border:1.5px solid var(--border); border-radius:9px;
     padding:10px 12px; font-size:13px; font-family:inherit; line-height:1.5; outline:none;
@@ -578,7 +601,7 @@
   .empty svg{width:36px; height:36px; margin-bottom:10px; opacity:.5;}
   .empty .t{font-size:13.5px; font-weight:600; color:var(--text-dim);}
 
-  #toastWrap{position:fixed; bottom:20px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:999;}
+  #toastWrap{position:fixed; bottom:76px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:999;}
   .toast{
     background:#1a1d23; color:#fff; font-size:13px; font-weight:500; padding:10px 16px; border-radius:9px;
     box-shadow:0 8px 24px rgba(0,0,0,.18); display:flex; align-items:center; gap:8px; max-width:340px;
@@ -680,7 +703,7 @@
     .topbar-user-name{ display:none; } /* เหลือแค่ไอคอนคน + ลูกศร ชื่อยาวๆ กินที่บนจอแคบเกินไป */
     .topbar-user{ padding:6px 8px; }
 
-    .main{ padding:14px 10px 32px; }
+    .main{ padding:14px 10px 72px; }
     .content-card{ padding:14px 12px 6px; border-radius:16px; }
     h1{ font-size:22px; margin-bottom:12px; }
     .page-chips{ gap:6px; margin-bottom:8px; }
@@ -730,10 +753,10 @@
     .login-card{ padding:36px 24px 32px; border-radius:22px; }
   }
   /* ---------- หน้าต่างแชตแปลมุมซ้ายล่าง (04/12) — อยู่นอก #app ไม่โดนวาดใหม่ตอน render() ---------- */
-  #tlWidget{position:fixed; left:16px; bottom:16px; z-index:990; font-size:13px;}
+  #tlWidget{position:fixed; right:16px; bottom:16px; z-index:990; font-size:13px;}
   .tl-fab{width:48px; height:48px; border-radius:50%; border:none; background:var(--navy); color:#fff; font-size:22px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.22); display:flex; align-items:center; justify-content:center;}
   .tl-fab:hover{background:var(--navy-2);}
-  .tl-panel{position:absolute; left:0; bottom:58px; width:min(380px, calc(100vw - 32px)); height:min(560px, calc(100vh - 110px)); background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 36px rgba(0,0,0,.22); display:flex; flex-direction:column; overflow:hidden;}
+  .tl-panel{position:absolute; right:0; bottom:58px; width:min(380px, calc(100vw - 32px)); height:min(560px, calc(100vh - 110px)); background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 36px rgba(0,0,0,.22); display:flex; flex-direction:column; overflow:hidden;}
   .tl-head{display:flex; align-items:center; padding:10px 12px; border-bottom:1px solid var(--border);}
   .tl-x{margin-left:auto; border:none; background:none; cursor:pointer; font-size:14px; color:var(--text-dim);}
   .tl-tabs{display:flex; gap:4px; padding:8px 10px 0;}
@@ -759,7 +782,10 @@
   .tl-input{display:flex; gap:6px; align-items:flex-end;}
   .tl-input textarea{flex:1; resize:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:7px 9px; font:inherit; font-size:13px; max-height:120px;}
   .tl-compare{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  @media (max-width:640px){ .tl-compare{grid-template-columns:1fr;} #tlWidget{left:10px; bottom:10px;} }
+  @media (max-width:640px){ .tl-compare{grid-template-columns:1fr;} #tlWidget{right:10px; bottom:10px;} }
+  /* ปุ่มแปลอยู่มุมขวาล่าง: หลบแถบโพสต์ที่เปิดจากขวา และบนจอแคบหลบไปซ้ายตอนมีหน้าต่างเปิด (ไม่บังปุ่มบันทึก) */
+  @media (min-width:900px){ body:has(.post-panel) #tlWidget{ right:456px; } body:has(.tl-panel) #toastWrap{ right:412px; } }
+  @media (max-width:899px){ body:has(.post-panel,.modal-backdrop) #tlWidget{ right:auto; left:10px; } body:has(.post-panel,.modal-backdrop) .tl-panel{ right:auto; left:0; } }
   /* ================================================================
      ธีม "กลาสมอร์ฟ" (glass) — การ์ดกระจกฝ้าบนพื้นไล่สี (เพิ่มเมื่อ 29/12/2026)
      กฎโครงสร้างใช้ html[data-theme^="glass"] ร่วมกับธีม glassDusk ส่วนสี/พื้นหลังแยกกัน ธีมเดิมไม่ถูกแตะ
@@ -1904,7 +1930,7 @@
   html[data-nav="rail"][data-theme][data-mode] .topbar::before, html[data-nav="notch"][data-theme][data-mode] .topbar::before{ display:none; }
   .rail, .notch{ --nav-bg:var(--neu, var(--glass-solid)); --rr:999px; }
   html[data-style="cyber"] :is(.rail,.notch){ --rr:7px; }
-  .rail{ --ri:46px; --rg:6px; position:fixed; left:0; top:0; bottom:0; z-index:60; display:flex; flex-direction:column; justify-content:center; padding:16px 0 80px; pointer-events:none; }
+  .rail{ --ri:46px; --rg:6px; position:fixed; left:0; top:0; bottom:0; z-index:60; display:flex; flex-direction:column; justify-content:center; padding:16px 0; pointer-events:none; }
   .rail.up{ z-index:75; }
   .rail-panel{ position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; width:70px; padding:12px 0; box-sizing:border-box; pointer-events:auto; }
   /* พื้นแถบ + มุมเว้าโค้งต่อเข้ากับขอบจอ */
@@ -1956,7 +1982,7 @@
   .dn-rail[aria-checked="true"] .mo, .dn-rail[aria-checked="false"] .su{ color:var(--green-text); }
   .dn-rail[aria-checked="false"] .su{ transform:rotate(90deg); }
   .rail :is(.dn-rail,.lens-tab):focus-visible, .notch .lens-tab:focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
-  @media (max-height:700px){ .rail{ --ri:39px; --rg:4px; padding-bottom:70px; } .rail-panel{ gap:8px; padding:8px 0; width:62px; } .rail .mark .logo-img{ width:34px; height:34px; } html[data-nav="rail"] #app{ padding-left:70px; } }
+  @media (max-height:700px){ .rail{ --ri:39px; --rg:4px; padding:10px 0; } .rail-panel{ gap:8px; padding:8px 0; width:62px; } .rail .mark .logo-img{ width:34px; height:34px; } html[data-nav="rail"] #app{ padding-left:70px; } }
   /* Notch: แถบเว้าลงมาจากขอบบน */
   .notch{ position:absolute; left:50%; top:0; z-index:2; height:62px; padding:4px 16px 6px; box-sizing:border-box; transform:translateX(-50%); }
   .notch .nav-shape{ border-radius:0 0 30px 30px; }
@@ -2757,13 +2783,290 @@ async function tlSearchReplies(){
   r0.loading = false; tlRender();
 }
 
-// เปิดหน้าต่างแปลที่แท็บ "คำตอบเก่า" กรองเพจไว้ให้ (เรียกจากปุ่มในกล่องตอบ)
-function tlOpenReplies(pageId, q){
-  TL.open = true; TL.tab = 'replies';
-  TL.replies.pageId = pageId || ''; TL.replies.lang = '';
-  if (typeof q === 'string') TL.replies.q = q;
-  tlSearchReplies();
+// ---------- ช่องหาคำตอบในกล่องตอบ: FAQ + คำตอบที่ทีมเคยตอบจริง (29/12) ----------
+// เลือกแล้วแค่ใส่ข้อความลงกล่องให้พนักงานอ่าน/แก้ก่อน — ห้ามเพิ่มการส่งอัตโนมัติในส่วนนี้ทุกกรณี
+// FAQ อยู่ในตาราง faq_entries (อ่านได้เฉพาะคนที่เห็นเพจของเกมนั้น) ห้ามใส่ลิงก์ชีตต้นทางในโค้ด เพราะ repo เปิดสาธารณะ
+const ANS_TTL_MS = 10 * 60 * 1000;
+const ANS_MAX = 20;
+const ANS = { cache: {}, id: null, q: {}, list: [], sel: -1, inserted: {}, draft: {} };
+// ตัดเหลือแต่ตัวอักษร (เก็บสระ/วรรณยุกต์ไทย) ไว้เทียบความเหมือน
+const ansPlain = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+// กุญแจรวมคำตอบที่ต่างกันแค่คำลงท้าย/อิโมจิ/เว้นวรรค ให้เป็นคำตอบเดียว
+const ansKey = (s) => ansPlain(s).replace(/นะคะ|นะครับ|นะค่ะ|ค่ะ|คะ|ครับ|ค่า|จ้า|น้า+|น๊า+|เลย/g, '');
+// แฮชแท็กท้ายข้อความเป็นลายเซ็นของคนที่ตอบ ไม่ใช่ของเรา
+const ansClean = (s) => String(s || '').replace(/\[แนบรูป\]/g, '').replace(/(\s*#[^\s#]+)+\s*$/u, '').trim();
+function ansGrams(s){
+  const t = ansPlain(s), g = new Set();
+  for (let i = 0; i + 3 <= t.length; i++) g.add(t.slice(i, i + 3));
+  return g;
 }
+// ความเหมือน 0–1 (Dice)
+function ansSim(a, b){
+  if (!a.size || !b.size) return 0;
+  let n = 0;
+  const [s, l] = a.size < b.size ? [a, b] : [b, a];
+  for (const x of s) if (l.has(x)) n++;
+  return 2 * n / (a.size + b.size);
+}
+// สัดส่วนของคำค้นที่พบในข้อความ 0–1
+function ansCover(q, t){
+  if (!q.size) return 0;
+  let n = 0;
+  for (const x of q) if (t.has(x)) n++;
+  return n / q.size;
+}
+function ansBuild(replies, faq){
+  const map = new Map();
+  for (const f of faq) {
+    const k = ansKey(f.answer);
+    if (!k) continue;
+    const c = map.get(k);
+    if (c) c.qs.push(f.question);
+    else map.set(k, { text: f.answer.trim(), faq: true, n: 0, last: 0, pages: new Set(), qs: [f.question] });
+  }
+  // แถวเรียงใหม่ → เก่า จึงได้ถ้อยคำล่าสุดของแต่ละคำตอบ
+  for (const r of replies) {
+    // คำตอบเก่ามักขึ้นต้นด้วยชื่อลูกค้าคนนั้น (แท็กชื่อ) ต้องตัดทิ้ง ไม่งั้นจะเรียกลูกค้าผิดคน
+    let text = ansClean(r.admin_reply);
+    const who = String(r.author_name || '').trim();
+    if (who && text.startsWith(who)) text = text.slice(who.length).replace(/^[\s,:]+/, '');
+    const k = ansKey(text);
+    // ข้ามคำตอบที่มีแค่อิโมจิ/ทักทายสั้นๆ เอาไปใช้ซ้ำไม่ได้
+    if (k.length < 12) continue;
+    let c = map.get(k);
+    if (!c) map.set(k, c = { text, faq: false, n: 0, last: 0, pages: new Set(), qs: [] });
+    c.n++;
+    c.last = Math.max(c.last, Date.parse(r.replied_at) || 0);
+    c.pages.add(r.page_id);
+    if (r.message && c.qs.length < 12) c.qs.push(r.message);
+  }
+  return [...map.values()].map((c) => ({
+    ...c, th: /[\u0E00-\u0E7F]/.test(c.text), low: c.text.toLowerCase(), qLow: c.qs.join('\n').toLowerCase(),
+    grams: ansGrams(c.text), qGrams: c.qs.map(ansGrams),
+  }));
+}
+async function ansGet(path){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: sbAuthHeaders() });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+// โหลดครั้งเดียวต่อเกม (คำตอบล่าสุดสูงสุด 2,000 รายการ) แล้วค้นในเครื่อง พิมพ์แล้วเห็นผลทันที
+function ansLoad(page){
+  const hit = ANS.cache[page.game];
+  if (hit && Date.now() - hit.at < ANS_TTL_MS && !hit.error) return hit;
+  const c = ANS.cache[page.game] = { at: Date.now(), rows: null, error: '', faqError: false };
+  c.ready = (async () => {
+    try {
+      await ensureFreshSession();
+      const ids = ALL_PAGES.filter((p) => p.game === page.game).map((p) => p.id);
+      const url = `feed_items?select=page_id,author_name,message,admin_reply,replied_at&admin_reply=not.is.null&page_id=in.(${ids.join(',')})&order=replied_at.desc.nullslast,id&limit=1000`;
+      const [a, b, faq] = await Promise.all([
+        ansGet(url), ansGet(url + '&offset=1000'),
+        ansGet(`faq_entries?select=question,answer&game=eq.${encodeURIComponent(page.game)}&order=id&limit=1000`).catch(() => { c.faqError = true; return []; }),
+      ]);
+      c.rows = ansBuild([...a, ...b], faq);
+    } catch (err) { c.error = err.message; }
+    ansPaint();
+  })();
+  return c;
+}
+function ansSearch(rows, q, item, page){
+  const now = Date.now(), day = 864e5;
+  const wantTh = /[\u0E00-\u0E7F]/.test(item.text || '') || (page.replyLang === 'th' && !/[a-z]{3}/i.test(item.text || ''));
+  const base = (r) => (r.pages.has(page.id) ? 1 : 0) + (r.th === wantTh ? 2 : 0) + Math.min(3, Math.log2(1 + r.n) / 2)
+    + (r.last ? (now - r.last < 30 * day ? 1.5 : now - r.last > 90 * day ? -1.5 : 0) : 0);
+  const top = (list, n) => list.sort((x, y) => y.s - x.s).slice(0, n).map((x) => x.r);
+  const text = q.trim().toLowerCase();
+  if (!text) {
+    const g = ansGrams(item.text);
+    const near = g.size < 3 ? [] : top(rows.map((r) => ({ r, m: Math.max(0, ...r.qGrams.map((x) => ansSim(g, x))) }))
+      .filter((x) => x.m >= .3).map((x) => ({ r: x.r, s: x.m * 12 + base(x.r) })), 5);
+    const often = top(rows.filter((r) => r.n > 1 && now - r.last < 60 * day && !near.includes(r)).map((r) => ({ r, s: r.n + base(r) * 2 })), 8);
+    return [['น่าจะตรงกับคอมเมนต์นี้', near], ['ใช้ตอบบ่อยช่วงนี้', often]];
+  }
+  const words = text.split(/\s+/), g = ansGrams(text), out = [];
+  for (const r of rows) {
+    let s = 0, all = true;
+    for (const w of words) {
+      const inQ = r.qLow.includes(w), inA = r.low.includes(w);
+      if (!inQ && !inA) { all = false; break; }
+      s += (inQ ? (r.faq ? 6 : 3) : 0) + (inA ? 4 : 0);
+    }
+    // พิมพ์ไม่ตรงเป๊ะ/ไม่เว้นวรรค: ยอมให้ใกล้เคียงได้ แต่เรียงไว้หลังตัวที่ตรงคำ
+    const near = Math.max(ansCover(g, r.grams), 0, ...r.qGrams.map((x) => ansCover(g, x)));
+    if (all) out.push({ r, s: 20 + s / words.length + near * 4 + base(r) });
+    else if (g.size >= 3 && near >= .6) out.push({ r, s: near * 12 + base(r) });
+  }
+  return [['', top(out, ANS_MAX)]];
+}
+const ANS_DATED = /\d{1,2}\s*[\/.-]\s*\d{1,2}\s*[\/.-]\s*\d{2,4}|\b20[2-3]\d\b|\b25[67]\d\b|\d{1,2}\s*(ม\.?ค|ก\.?พ|มี\.?ค|เม\.?ย|พ\.?ค|มิ\.?ย|ก\.?ค|ส\.?ค|ก\.?ย|ต\.?ค|พ\.?ย|ธ\.?ค|มกรา|กุมภา|มีนา|เมษา|พฤษภา|มิถุนา|กรกฎา|สิงหา|กันยา|ตุลา|พฤศจิกา|ธันวา)|โค้ด|\bcodes?\b|โปรโมชั่?น|ปิดปรับปรุง|maintenance|วันนี้|พรุ่งนี้|ขณะนี้|ตอนนี้/i;
+const ANS_PRIVATE = /(^|\n)[\s\d.)-]*(u?id|username|รหัสผ่าน|เบอร์)(?=[^a-z]|$)|รหัสผ่าน.{0,12}[:：]|เบอร์โทร|e-?mail.{0,12}[:：]|อีเมล.{0,12}[:：]|user ?(id|name).{0,25}[:：]|\buid ?[:：]|\baid ?.{0,25}[:：]|phone number/i;
+function ansItemHtml(r, i){
+  const tags = [];
+  if (r.faq) tags.push('<b class="ans-tag faq">FAQ</b>');
+  if (r.n) tags.push(`<span class="ans-tag">เคยตอบ ${r.n} ครั้ง${r.last ? ' · ล่าสุด ' + escH(new Date(r.last).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })) : ''}</span>`);
+  if (ANS_PRIVATE.test(r.text)) tags.push('<span class="ans-tag warn">ขอข้อมูลส่วนตัว — อย่าถามในคอมเมนต์สาธารณะ</span>');
+  if (ANS_DATED.test(r.text) || (r.last && Date.now() - r.last > 90 * 864e5)) tags.push('<span class="ans-tag warn">ข้อมูลอาจเปลี่ยนแล้ว เช็กก่อนใช้</span>');
+  return `<button type="button" class="ans-item" role="option" id="ansOpt-${i}" data-ans="${i}" aria-selected="${i === ANS.sel}">
+    <span class="ans-q">${escH((r.qs[0] || '').slice(0, 140))}</span><span class="ans-a">${escH(r.text)}</span><span class="ans-tags">${tags.join('')}</span></button>`;
+}
+function ansClose(){
+  ANS.id = null; ANS.sel = -1; ANS.list = [];
+  document.querySelectorAll('.ans-drop').forEach((d) => { d.hidden = true; d.innerHTML = ''; });
+  document.querySelectorAll('.ans-input').forEach((x) => { x.setAttribute('aria-expanded', 'false'); x.removeAttribute('aria-activedescendant'); });
+}
+function ansPaint(){
+  const item = ANS.id && ITEMS.find((i) => i.id === ANS.id);
+  const input = item && document.getElementById('ansInput-' + item.id);
+  if (!input) return;
+  const drop = document.getElementById('ansDrop-' + item.id), page = pageById(item.pageId), c = ansLoad(page);
+  drop.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  ANS.list = [];
+  if (c.error) { drop.innerHTML = '<div class="ans-note">โหลดคำตอบไม่สำเร็จ ลองคลิกช่องนี้อีกครั้ง</div>'; return; }
+  if (!c.rows) { drop.innerHTML = '<div class="ans-note">กำลังโหลดคำตอบที่เคยใช้...</div>'; return; }
+  let html = '';
+  for (const [title, rows] of ansSearch(c.rows, input.value, item, page)) {
+    if (!rows.length) continue;
+    if (title) html += `<div class="ans-head">${title}</div>`;
+    for (const r of rows) { html += ansItemHtml(r, ANS.list.length); ANS.list.push(r); }
+  }
+  if (!html) html = `<div class="ans-note">${input.value.trim() ? 'ไม่พบคำตอบที่ตรง ลองคำที่สั้นลง หรือพิมพ์ตอบเอง' : 'พิมพ์คีย์เวิร์ดเพื่อค้นหาคำตอบ'}</div>`;
+  drop.innerHTML = html + `<div class="ans-foot">เลือกแล้วข้อความจะลงกล่องตอบ อ่านและแก้ก่อนกดส่งเอง${c.faqError ? ' · โหลด FAQ ไม่ได้ แสดงเฉพาะคำตอบที่เคยใช้' : ''}</div>`;
+}
+function ansSelect(i){
+  if (!ANS.list.length) return;
+  ANS.sel = (i + ANS.list.length) % ANS.list.length;
+  document.querySelectorAll('.ans-item').forEach((b) => {
+    const on = +b.dataset.ans === ANS.sel;
+    b.setAttribute('aria-selected', on);
+    if (on) b.scrollIntoView({ block: 'nearest' });
+  });
+  const input = document.getElementById('ansInput-' + ANS.id);
+  if (input) input.setAttribute('aria-activedescendant', 'ansOpt-' + ANS.sel);
+}
+// ปรับคำลงท้ายให้ตรงกับเพจที่กำลังตอบ (คำตอบเก่าอาจมาจากเพจอื่นของเกมเดียวกัน)
+function ansFit(text, page){
+  if (page.ending === 'ครับ') return text.replace(/ค่ะ|คะ(?![\u0E00-\u0E7F])/g, 'ครับ');
+  return text.replace(/นะครับ(ผม)?/g, 'นะคะ').replace(/(ไหม|มั้ย|ไม่|ยัง|ไร|ไหน)ครับ/g, '$1คะ').replace(/ครับ(ผม)?/g, 'ค่ะ');
+}
+// คำตอบ + แฮชแท็กของฉันปิดท้าย
+const ansSigned = (text, page) => { const sig = signatureFor(page); return sig ? text + '\n' + sig : text; };
+// คำถามเก่า/FAQ ที่คล้ายคอมเมนต์นี้ที่สุด — คำที่ใครๆ ก็พิมพ์ได้น้ำหนักน้อย คำเฉพาะเรื่องได้น้ำหนักมาก
+function ansRank(c, text){
+  if (!c.df) { c.df = new Map(); c.nq = 0; for (const r of c.rows) for (const g of r.qGrams) { c.nq++; for (const x of g) c.df.set(x, (c.df.get(x) || 0) + 1); } }
+  const w = (x) => Math.log(1 + c.nq / (1 + (c.df.get(x) || 0)));
+  const sum = (g) => { let s = 0; for (const x of g) s += w(x); return s; };
+  const g = ansGrams(text), sg = sum(g);
+  return c.rows.map((r) => {
+    let m = 0;
+    for (const x of r.qGrams) { let n = 0; for (const y of g) if (x.has(y)) n += w(y); m = Math.max(m, 2 * n / (sg + sum(x) || 1)); }
+    return { r, m };
+  }).filter((x) => x.m > .08).sort((a, b) => b.m - a.m);
+}
+function ansNoteHtml(id){
+  const d = ANS.draft[id];
+  if (!d) return '';
+  if (d.busy) return 'กำลังหาคำตอบที่ตรงกับคอมเมนต์นี้...';
+  if (!d.row) return 'ไม่มีคำตอบเก่าที่ตรงพอ ลองค้นด้วยคีย์เวิร์ด หรือพิมพ์ตอบเอง';
+  if (!d.used) return '';
+  return `<b>พิมพ์รอไว้ให้แล้ว ยังไม่ได้ส่ง</b> · จาก${d.row.faq ? ' FAQ' : 'คำตอบที่ทีมเคยใช้'} · อ่านให้ตรงกับคำถามก่อนกดส่ง <button type="button" class="ans-clear" data-ans-clear="${escH(id)}">ล้างข้อความ</button>`;
+}
+function ansNotePaint(id){ const n = document.getElementById('ansNote-' + id); if (n) n.innerHTML = ansNoteHtml(id); }
+// เปิดกล่องตอบแล้วพิมพ์คำตอบรอไว้ให้ พนักงานอ่านแล้วกดส่งเอง — ฟังก์ชันนี้ห้ามเรียกส่งทุกกรณี
+async function ansDraft(item){
+  const id = item.id;
+  if (state.replyDrafts[id] !== undefined || !['pending', 'failed'].includes(item.status) || ansPlain(item.text).length < 4) return;
+  if (!ANS.draft[id]) {
+    const d = ANS.draft[id] = { busy: true, row: null, text: '' };
+    ansNotePaint(id);
+    try {
+      const page = pageById(item.pageId), c = ansLoad(page);
+      await c.ready;
+      if (c.error) throw new Error(c.error);
+      const now = Date.now();
+      // ไม่หยิบคำตอบที่มีวันที่/โค้ดเก่า ขอข้อมูลส่วนตัว หรือมีสรรพนามของเพจอื่น
+      const cand = ansRank(c, item.text).filter(({ r }) => !ANS_PRIVATE.test(r.text) && (r.faq || now - r.last < 60 * 864e5)
+        && !(ANS_DATED.test(r.text) && !(r.last && now - r.last < 14 * 864e5))
+        && !checkCrossPageViolation(ansFit(r.text, page), page.id)).slice(0, 12);
+      if (cand.length) {
+        const res = await fetch('/api/translate', { method: 'POST', headers: apiAuthHeaders(),
+          body: JSON.stringify({ mode: 'pick', text: item.text.slice(0, 1500), candidates: cand.map(({ r }) => ({ q: (r.qs[0] || '').slice(0, 300), a: r.text.slice(0, 700) })) }) }).catch(() => null);
+        const out = res && res.ok ? await res.json().catch(() => null) : null;
+        // AI เลือกได้แค่ "ข้อไหน" ไม่ได้แต่งข้อความเอง; ถ้า AI ใช้ไม่ได้ ใช้เฉพาะคำถามที่เหมือนกันมากจริงๆ
+        const hit = out && Number.isInteger(out.index) ? cand[out.index] : cand[0].m >= .75 && ansPlain(item.text).length >= 10 ? cand[0] : null;
+        if (hit) { d.row = hit.r; d.text = ansFit(hit.r.text, page); }
+      }
+    } catch (err) { console.error('หาคำตอบรอไว้ไม่สำเร็จ', err); delete ANS.draft[id]; ansNotePaint(id); return; }
+    d.busy = false;
+  }
+  const d = ANS.draft[id], page = pageById(item.pageId), box = document.getElementById('replyBox-' + id);
+  // พนักงานเริ่มพิมพ์เองแล้ว หรือปิดกล่องไปแล้ว = ไม่ยุ่ง
+  if (!d.busy && d.row && box && state.expandedId === id && state.replyDrafts[id] === undefined && box.value.trim() === String(signatureFor(page) || '').trim()) {
+    d.used = true;
+    ANS.inserted[id] = d.text;
+    box.value = state.replyDrafts[id] = ansSigned(d.text, page);
+    updateComposerState(item, box, page);
+    ansGrow(box);
+  }
+  ansNotePaint(id);
+}
+function ansGrow(box){ box.style.height = 'auto'; box.style.height = Math.min(320, box.scrollHeight + 4) + 'px'; }
+// ใส่คำตอบลงกล่อง (ไม่ส่ง): เปลี่ยนใจเลือกใหม่ = แทนอันเดิม, มีข้อความที่พิมพ์เองอยู่ = ต่อท้าย ไม่ทับ
+function ansPick(i){
+  const r = ANS.list[i], id = ANS.id, box = id && document.getElementById('replyBox-' + id);
+  if (!r || !box) return;
+  const page = pageById((ITEMS.find((x) => x.id === id) || {}).pageId), sig = String(signatureFor(page) || '').trim();
+  const text = ansFit(r.text, page), prev = ANS.inserted[id];
+  let cur = box.value.trimEnd();
+  if (sig && cur.endsWith(sig)) cur = cur.slice(0, -sig.length).trimEnd();
+  const next = ansSigned(!cur || cur === prev ? text : prev && cur.endsWith('\n' + prev) ? cur.slice(0, -prev.length) + text : cur + '\n' + text, page);
+  ANS.inserted[id] = text;
+  if (ANS.draft[id]) ANS.draft[id].used = false;
+  ansNotePaint(id);
+  ansClose();
+  insertIntoOpenReplyBox(next);
+  ansGrow(box);
+  box.setSelectionRange(next.length, next.length);
+}
+function ansFieldHtml(item){
+  return `<span class="ans">
+    <input class="ans-input" id="ansInput-${item.id}" data-ans-item="${item.id}" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ansDrop-${item.id}" aria-label="ค้นหาคำตอบจาก FAQ และที่เคยตอบ" autocomplete="off" placeholder="พิมพ์คีย์เวิร์ดหาคำตอบ เช่น เติมเงิน, เข้าเกมไม่ได้" value="${escH(ANS.q[item.id] || '')}" />
+    <span class="ans-drop" id="ansDrop-${item.id}" role="listbox" aria-label="คำตอบที่พบ" hidden></span>
+  </span>`;
+}
+document.addEventListener('focusin', (e) => {
+  const x = e.target.closest && e.target.closest('.ans-input');
+  if (x) { ANS.id = x.dataset.ansItem; ANS.sel = -1; ansPaint(); }
+  else if (ANS.id && !(e.target.closest && e.target.closest('.ans'))) ansClose();
+});
+document.addEventListener('input', (e) => {
+  if (!e.target.classList || !e.target.classList.contains('ans-input')) return;
+  ANS.id = e.target.dataset.ansItem; ANS.q[ANS.id] = e.target.value; ANS.sel = -1;
+  ansPaint();
+});
+document.addEventListener('keydown', (e) => {
+  if (!e.target.classList || !e.target.classList.contains('ans-input') || e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!ANS.id) { ANS.id = e.target.dataset.ansItem; ansPaint(); } ansSelect(e.key === 'ArrowDown' ? ANS.sel + 1 : ANS.sel < 0 ? -1 : ANS.sel - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (ANS.sel >= 0) ansPick(ANS.sel); }
+  else if (e.key === 'Escape') { e.stopPropagation(); ansClose(); }
+});
+document.addEventListener('pointerdown', (e) => { if (ANS.id && !e.target.closest('.ans')) ansClose(); });
+document.addEventListener('click', (e) => {
+  const clr = e.target.closest('.ans-clear');
+  if (clr) {
+    const id = clr.dataset.ansClear, item = ITEMS.find((x) => x.id === id);
+    if (ANS.draft[id]) ANS.draft[id].used = false;
+    delete ANS.inserted[id];
+    if (item) insertIntoOpenReplyBox(signatureFor(pageById(item.pageId)) || '');
+    ansNotePaint(id);
+    return;
+  }
+  const b = e.target.closest('.ans-item');
+  if (b) { ansPick(+b.dataset.ans); return; }
+  const x = e.target.closest('.ans-input');
+  if (x && !ANS.id) { ANS.id = x.dataset.ansItem; ansPaint(); }
+});
 
 function tlInit(){
   const root = document.getElementById('tlWidget');
@@ -2958,7 +3261,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 15:21';
+const APP_VERSION = '29/12 15:57';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -3947,7 +4250,7 @@ async function loadData(){
       let hasNew = false;
       for (const it of freshItems) {
         // คอมเมนต์ลงกิจกรรมที่ถูกจัดเก็บอัตโนมัติไม่ต้องส่งเสียง/กระพริบ (ไม่งั้นโพสต์กิจกรรมจะดังรัวๆ)
-        if (!knownItemIds.has(it.id) && it.folder === 'inbox') {
+        if (!knownItemIds.has(it.id) && it.folder === 'inbox' && it.status !== 'spam_hidden') {
           hasNew = true;
           newCountByPage[it.pageId] = (newCountByPage[it.pageId] || 0) + 1;
         }
@@ -5232,7 +5535,7 @@ function renderToolbar(){
    RENDER: ROW
 ============================================================ */
 function tagFor(item){
-  if (item.status === 'spam_hidden') return `<span class="tag hidden-tag">ซ่อนไว้</span>`;
+  if (item.status === 'spam_hidden') return /^ซ่อนอัตโนมัติ/.test(item.aiReason || '') ? `<span class="tag hidden-tag" title="${escH(item.aiReason)} — ถ้าซ่อนผิด กดรูปตาเพื่อเผยแพร่คืนได้">ซ่อนอัตโนมัติ: สงสัยสแปม</span>` : `<span class="tag hidden-tag">ซ่อนไว้</span>`;
   if (item.status === 'replied') return `<span class="tag replied-tag">ตอบแล้ว</span>`;
   if (item.status === 'failed') {
     const reasonText = item.failReason || 'ไม่ทราบสาเหตุ (รายการเก่าก่อนมีการบันทึกสาเหตุ)';
@@ -5378,12 +5681,12 @@ function renderExpandPanel(item){
     <div class="composer">
       <div class="composer-label" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
         <span>ตอบกลับในนามเพจ ${page.emoji} ${page.name}</span>
+        ${ansFieldHtml(item)}
         <span style="display:flex; flex-wrap:wrap; gap:6px;">
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="toggle-emoji-picker" data-id="${item.id}">${ICONS.smile} อิโมจิ</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="pick-image" data-id="${item.id}">${ICONS.image} แนบรูป</span>
           <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="insert-signature" data-id="${item.id}">${ICONS.copy} แทรกลายเซ็น</span>
           ${replyTranslateTarget(item, page) ? `<span class="btn" style="padding:4px 9px; font-size:11px;" data-action="translate-reply-draft" data-id="${item.id}" title="แปลข้อความที่พิมพ์ด้วย Gemini — แสดงต้นฉบับคู่คำแปลก่อน ไม่ส่งเอง">🌐 แปลก่อนส่ง${page.replyLang && page.replyLang !== 'th' ? ' (' + langLabel(page.replyLang) + ')' : ''}</span>` : ''}
-          <span class="btn" style="padding:4px 9px; font-size:11px;" data-action="search-old-replies" data-id="${item.id}" title="ค้นคำตอบที่เคยตอบลูกค้าในเพจนี้">🔎 คำตอบเก่า</span>
         </span>
       </div>
       ${state.openEmojiPicker === item.id ? `
@@ -5391,7 +5694,8 @@ function renderExpandPanel(item){
           ${EMOJI_LIST.map(em => `<span data-action="insert-emoji" data-id="${item.id}" data-emoji="${em}" style="cursor:pointer; font-size:19px; padding:4px; border-radius:6px; line-height:1;" onmouseover="this.style.background='var(--hover-bg)'" onmouseout="this.style.background='transparent'">${em}</span>`).join('')}
         </div>
       ` : ''}
-      <textarea id="replyBox-${item.id}" placeholder="พิมพ์ข้อความตอบกลับ... (ต้องใช้สรรพนาม “${page.pronoun}” สำหรับเพจนี้ — วางลิงก์ในนี้ได้เลย ส่งเป็นข้อความปกติ, วางรูปด้วย Ctrl+V ได้เหมือนกัน)">${state.replyDrafts[item.id] !== undefined ? state.replyDrafts[item.id] : signatureFor(page)}</textarea>
+      <textarea id="replyBox-${item.id}" placeholder="พิมพ์ข้อความตอบกลับ... (ต้องใช้สรรพนาม “${page.pronoun}” สำหรับเพจนี้ — วางลิงก์ในนี้ได้เลย ส่งเป็นข้อความปกติ, วางรูปด้วย Ctrl+V ได้เหมือนกัน)">${escH(state.replyDrafts[item.id] !== undefined ? state.replyDrafts[item.id] : signatureFor(page))}</textarea>
+      <div class="ans-status" id="ansNote-${item.id}" role="status">${ansNoteHtml(item.id)}</div>
       ${renderReplyTranslatePreview(item)}
       <input type="file" id="imageInput-${item.id}" accept="image/*" style="display:none;" />
       <div id="composerLinkZone-${item.id}"></div>
@@ -7966,7 +8270,9 @@ document.getElementById('app').addEventListener('click', (e) => {
 
     case 'toggle-expand':
       state.expandedId = state.expandedId === id ? null : id;
-      render(); break;
+      render();
+      if (state.expandedId && item) ansDraft(item);
+      break;
 
     case 'view-post':
       if (item) openPostPanel(item);
@@ -8181,14 +8487,6 @@ document.getElementById('app').addEventListener('click', (e) => {
     case 'copy-translated-reply': {
       const p = state.replyTranslatePreview[id];
       if (p && p.text) tlCopy(p.text);
-      break;
-    }
-
-    case 'search-old-replies': {
-      if (!item) break;
-      const box = document.getElementById('replyBox-' + id);
-      if (box) state.replyDrafts[id] = box.value;
-      tlOpenReplies(item.pageId, '');
       break;
     }
 
