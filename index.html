@@ -15,7 +15,7 @@
 <style>
   :root{
     /* ---- ธีมสี "หมีเนวี่" (อ้างอิงจากพาเลต 泰兰德夏 — navy/blue/cream/red) — ธีม default ----
-       ระบบธีมรองรับหลายธีม (เลือกได้จาก Account settings > Settings) ธีมอื่นๆ อยู่ด้านล่างเป็น
+       ระบบธีมรองรับหลายธีม (เลือกได้จากเมนูชื่อผู้ใช้มุมขวาบน) ธีมอื่นๆ อยู่ด้านล่างเป็น
        html[data-theme="..."] แต่ละธีมมีทั้งโหมดสว่าง (override ตรงนี้) และมืด (data-mode="dark")
        ตั้งใจให้โทนสีสว่าง/มืดใกล้เคียงกัน ไม่ต่างกันมาก */
     --navy:#02314B;      /* กรมท่าเข้ม — top bar / anchor */
@@ -416,7 +416,7 @@
   .modal-backdrop > .modal-card{ cursor:auto; }
   .user-dropdown{
     position:absolute; top:calc(100% + 8px); right:0; background:var(--surface); border:1px solid var(--border);
-    border-radius:12px; box-shadow:0 12px 32px rgba(43,33,29,.18); min-width:210px; padding:6px; z-index:80;
+    border-radius:12px; box-shadow:0 12px 32px rgba(43,33,29,.18); width:264px; max-height:calc(100vh - 80px); overflow-y:auto; padding:6px; z-index:80;
   }
   .user-dropdown-item{
     display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:8px; font-size:13.5px;
@@ -490,14 +490,34 @@
   }
   .mode-btn svg{width:16px; height:16px;}
   .mode-btn.active{border-color:var(--green); color:var(--green-text); background:var(--green-soft);}
-  .theme-swatch-list{display:flex; flex-wrap:wrap; gap:10px;}
-  .theme-swatch{
-    width:auto; display:flex; align-items:center; justify-content:center; padding:10px 14px;
-    border:1.5px solid var(--border); border-radius:10px; cursor:pointer; background:var(--surface);
+  /* ตัวเลือกธีมในเมนูผู้ใช้ — การ์ดซ้อนกัน เลื่อน/ปัด/กดการ์ดข้างหลังเพื่อเปลี่ยน (data-pos = ระยะจากใบหน้าสุด) */
+  .theme-deck{ padding:4px 6px 6px; }
+  .theme-deck-head{ display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--text-dim); padding:2px 5px 8px; }
+  .theme-deck-stage{ position:relative; height:112px; overflow:hidden; perspective:700px; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+  .theme-deck-stage:active{ cursor:grabbing; }
+  .theme-card{
+    position:absolute; left:50%; top:6px; width:136px; height:94px; margin-left:-68px; padding:0; border-radius:13px; overflow:hidden;
+    border:1.5px solid rgba(255,255,255,.75); box-shadow:0 8px 20px rgba(15,22,48,.32); cursor:pointer; text-align:left; font:inherit;
+    transition:transform .34s cubic-bezier(.22,.9,.3,1), opacity .34s ease, filter .34s ease;
   }
-  .theme-swatch.active{border-color:var(--green); box-shadow:0 0 0 2px var(--green-soft) inset;}
-  .theme-swatch-dots{display:flex; gap:3px;}
-  .theme-swatch-dots span{width:11px; height:11px; border-radius:50%; display:inline-block;}
+  .theme-card[data-pos="0"]{ z-index:5; transform:none; }
+  .theme-card[data-pos="1"]{ z-index:4; transform:translateX(42px) scale(.84) rotateY(-16deg); filter:brightness(.86); }
+  .theme-card[data-pos="-1"]{ z-index:4; transform:translateX(-42px) scale(.84) rotateY(16deg); filter:brightness(.86); }
+  .theme-card[data-pos="2"]{ z-index:3; transform:translateX(66px) scale(.68) rotateY(-24deg); filter:brightness(.7); }
+  .theme-card[data-pos="-2"]{ z-index:3; transform:translateX(-66px) scale(.68) rotateY(24deg); filter:brightness(.7); }
+  .theme-card[data-pos="off"]{ z-index:1; transform:scale(.5); opacity:0; pointer-events:none; }
+  .tc-bar{ position:absolute; inset:0 0 auto; height:17px; }
+  .tc-panel{ position:absolute; left:11px; right:11px; top:26px; bottom:9px; border-radius:7px; padding:8px; display:flex; flex-direction:column; gap:6px; }
+  .tc-panel i{ display:block; height:5px; border-radius:3px; }
+  .tc-dots{ display:flex; gap:4px; margin-top:auto; }
+  .tc-dots span{ width:10px; height:10px; border-radius:50%; border:1px solid rgba(255,255,255,.6); }
+  .theme-deck-nav{ display:flex; align-items:center; gap:6px; }
+  .theme-deck-name{ flex:1; min-width:0; text-align:center; font-size:12.5px; font-weight:700; color:var(--text); }
+  .theme-deck-btn{ width:32px; height:32px; flex:none; display:flex; align-items:center; justify-content:center; padding:0; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  .theme-deck-btn:hover{ background:var(--hover-bg); }
+  .theme-deck-btn svg{ width:15px; height:15px; transform:rotate(90deg); }
+  .theme-deck-btn.next svg{ transform:rotate(-90deg); }
+  @media (prefers-reduced-motion: reduce){ .theme-card{ transition:none; } }
   .sound-preset-list{display:flex; flex-wrap:wrap; gap:8px;}
   .sound-preset-btn{
     padding:8px 14px; border-radius:10px; border:1.5px solid var(--border); background:var(--surface);
@@ -1213,7 +1233,6 @@
   html[data-theme="glassDusk"] .gs-ring{ background:conic-gradient(#7EA6FF 0, #A78BFA calc(var(--p) * 1%), rgba(255,255,255,.2) 0); }
   .gs-spark{ display:block; width:100%; height:34px; margin-top:6px; overflow:visible; }
   @media (max-width:760px){ .gs-spark{ display:none; } }
-  .theme-swatch{ gap:8px; font-size:12.5px; font-weight:600; color:var(--text-dim); }
 </style>
 </head>
 <body>
@@ -1345,12 +1364,18 @@ const EMOJI_LIST = [
 ============================================================ */
 const THEME_MODE_KEY = 'commentgg_theme_mode';
 const THEME_NAME_KEY = 'commentgg_theme_name';
+// preview = สีการ์ดตัวอย่างในเมนูเลือกธีม แยกตามโหมด: [พื้นหลัง, แถบบน, การ์ด, สีเน้น]
 const THEMES = {
-  bearNavy: { label: 'หมีเนวี่', swatch: ['#02314B', '#679CBE', '#C21121'] },
-  peachHazelnut: { label: 'พีชเฮเซลนัท (ธีมเดิม)', swatch: ['#7C5549', '#DDA4B4', '#78A5CE'] },
-  kuromiLavender: { label: 'ลาเวนเดอร์คุโรมิ', swatch: ['#CFBCF6', '#FAFAB4', '#5F4B6F'] },
-  glass: { label: 'กลาส (กระจกใส)', swatch: ['#53669A', '#D9653A', '#FFCDAA'] },
-  glassDusk: { label: 'กลาสพลบค่ำ (ฟ้า-ม่วง)', swatch: ['#2A62B4', '#A78BFA', '#FF9BD6'] },
+  bearNavy: { label: 'หมีเนวี่', swatch: ['#02314B', '#679CBE', '#C21121'],
+    preview: { light: ['#FFF1D6', '#02314B', '#fff', '#679CBE'], dark: ['#0B192C', '#1E293B', '#fff', '#679CBE'] } },
+  peachHazelnut: { label: 'พีชเฮเซลนัท (ธีมเดิม)', swatch: ['#7C5549', '#DDA4B4', '#78A5CE'],
+    preview: { light: ['#FFF6E9', '#7C5549', '#fff', '#DDA4B4'], dark: ['#211815', '#3A2C26', '#FFFDF9', '#DDA4B4'] } },
+  kuromiLavender: { label: 'ลาเวนเดอร์คุโรมิ', swatch: ['#CFBCF6', '#FAFAB4', '#5F4B6F'],
+    preview: { light: ['#F9FCDA', '#9B7FD4', '#fff', '#CFBCF6'], dark: ['#2E2833', '#3D3545', '#FAF8FC', '#CFBCF6'] } },
+  glass: { label: 'กลาส (กระจกใส)', swatch: ['#53669A', '#D9653A', '#FFCDAA'],
+    preview: { light: ['linear-gradient(135deg,#B9CEFF,#E6ECF8 50%,#FFD9BC)', 'rgba(255,255,255,.7)', 'rgba(255,255,255,.72)', '#D9653A'], dark: ['linear-gradient(150deg,#53669A,#4B4A72 60%,#9A6A70)', 'rgba(50,64,101,.7)', 'rgba(255,255,255,.2)', '#FFA578'] } },
+  glassDusk: { label: 'กลาสพลบค่ำ (ฟ้า-ม่วง)', swatch: ['#2A62B4', '#A78BFA', '#FF9BD6'],
+    preview: { light: ['linear-gradient(180deg,#2A62B4,#8C8CC4 55%,#C99AB4 72%,#1B2E63)', 'rgba(38,62,128,.55)', 'rgba(255,255,255,.24)', '#A9BEFF'], dark: ['linear-gradient(180deg,#12234F,#1D3266 45%,#4A3B75 74%,#131E42)', 'rgba(20,32,74,.7)', 'rgba(255,255,255,.17)', '#A9BEFF'] } },
 };
 function getThemeMode(){
   const v = localStorage.getItem(THEME_MODE_KEY);
@@ -2047,7 +2072,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 12:44';
+const APP_VERSION = '29/12 13:25';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -3751,11 +3776,85 @@ async function savePagePicker(){
 /* ============================================================
    RENDER: USER DROPDOWN
 ============================================================ */
+// ตัวเลือกธีมแบบการ์ดซ้อน — ใบหน้าสุด = ธีมที่ใช้อยู่ วนซ้าย/ขวาไม่มีสุด
+function themeCardPos(i, cur, n){
+  let d = (i - cur + n) % n;
+  if (d > n / 2) d -= n;
+  return Math.abs(d) > 2 ? 'off' : String(d);
+}
+function renderThemeDeck(){
+  const keys = Object.keys(THEMES);
+  const cur = keys.indexOf(getThemeName());
+  const mode = getThemeMode();
+  return `
+    <div class="theme-deck">
+      <div class="theme-deck-head"><span>ธีมสี</span><span id="themeDeckCount">${cur + 1}/${keys.length}</span></div>
+      <div class="theme-deck-stage" id="themeDeckStage">
+        ${keys.map((key, i) => {
+          const [bg, bar, panel, accent] = THEMES[key].preview[mode];
+          return `<button type="button" class="theme-card" data-action="set-theme-name" data-theme-key="${key}" data-pos="${themeCardPos(i, cur, keys.length)}" tabindex="-1" title="${THEMES[key].label}" style="background:${bg}">
+            <span class="tc-bar" style="background:${bar}"></span>
+            <span class="tc-panel" style="background:${panel}">
+              <i style="width:72%; background:${accent}"></i><i style="width:48%; background:${accent}; opacity:.5"></i>
+              <span class="tc-dots">${THEMES[key].swatch.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
+            </span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="theme-deck-nav">
+        <button type="button" class="theme-deck-btn" data-action="theme-step" data-step="-1" aria-label="ธีมก่อนหน้า">${ICONS.chevronDown}</button>
+        <div class="theme-deck-name" id="themeDeckName" aria-live="polite">${THEMES[keys[cur]].label}</div>
+        <button type="button" class="theme-deck-btn next" data-action="theme-step" data-step="1" aria-label="ธีมถัดไป">${ICONS.chevronDown}</button>
+      </div>
+    </div>
+  `;
+}
+// เปลี่ยนธีมทันทีโดยขยับการ์ดเดิม (ไม่ render ใหม่ทั้งหน้า ไม่งั้นแอนิเมชันหาย) แล้วค่อย render ตามหลัง
+// เพื่ออัปเดตส่วนที่ขึ้นกับธีม เช่น ไอคอนมาสคอต/การ์ดตัวเลข
+let themeDeckTimer = null;
+let themeDragX = null;
+let themeDragEndAt = 0;
+function pickTheme(name){
+  if (!THEMES[name] || name === getThemeName()) return;
+  setThemeName(name);
+  const keys = Object.keys(THEMES);
+  const cur = keys.indexOf(name);
+  document.querySelectorAll('#themeDeckStage .theme-card').forEach((c, i) => { c.dataset.pos = themeCardPos(i, cur, keys.length); });
+  const nameEl = document.getElementById('themeDeckName');
+  if (nameEl) nameEl.textContent = THEMES[name].label;
+  const countEl = document.getElementById('themeDeckCount');
+  if (countEl) countEl.textContent = `${cur + 1}/${keys.length}`;
+  clearTimeout(themeDeckTimer);
+  themeDeckTimer = setTimeout(() => {
+    if (themeDragX !== null) return; // กำลังปัดการ์ดอยู่ — รอรอบถัดไป
+    const step = document.activeElement && document.activeElement.dataset.step;
+    render();
+    const btn = step && document.querySelector(`.theme-deck-btn[data-step="${step}"]`);
+    if (btn) btn.focus({ preventScroll: true });
+  }, 420);
+}
+function stepTheme(step){
+  const keys = Object.keys(THEMES);
+  pickTheme(keys[(keys.indexOf(getThemeName()) + step + keys.length) % keys.length]);
+}
+document.addEventListener('pointerdown', (e) => { themeDragX = e.target.closest && e.target.closest('#themeDeckStage') ? e.clientX : null; });
+document.addEventListener('pointerup', (e) => {
+  if (themeDragX === null) return;
+  const dx = e.clientX - themeDragX;
+  themeDragX = null;
+  if (Math.abs(dx) < 24) return;
+  themeDragEndAt = Date.now(); // กัน click ที่ตามมาหลังปัด ไม่ให้เลือกการ์ดซ้ำ
+  stepTheme(dx < 0 ? 1 : -1);
+});
+document.addEventListener('pointercancel', () => { themeDragX = null; });
+
 function renderUserDropdown(){
   return `
     <div class="user-dropdown">
       <div class="user-dropdown-item" data-action="open-profile" data-tab="profile">${ICONS.userCircle} Profile</div>
       <div class="user-dropdown-item" data-action="open-profile" data-tab="settings">${ICONS.gear} Settings</div>
+      <div class="user-dropdown-sep"></div>
+      ${renderThemeDeck()}
       ${(canViewAnalytics() || canManagePages() || canManageTeam()) ? `
         <!-- จอมือถือเท่านั้น: ย้ายเมนูผู้ดูแลมาไว้ตรงนี้แทนแถวปุ่มด้านบน กันแถบรก (จอคอมยังอยู่บนแถบเหมือนเดิม) -->
         <div class="user-dropdown-sep mobile-only"></div>
@@ -3849,31 +3948,16 @@ function renderProfileModal(){
   `;
 
   const modeVal = getThemeMode();
-  const themeVal = getThemeName();
   const sunSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>`;
   const moonSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a.6.6 0 00-.75-.72A9.5 9.5 0 1021.2 15.25a.6.6 0 00-.7-.75z"/></svg>`;
   const settingsTabHtml = `
-    <div class="modal-desc">เลือกโหมดสว่าง/มืด และธีมสีของระบบ (บันทึกไว้ในเครื่องนี้)</div>
+    <div class="modal-desc">เลือกโหมดสว่าง/มืด (บันทึกไว้ในเครื่องนี้) — ธีมสีเลือกได้จากเมนูชื่อผู้ใช้มุมขวาบน</div>
     <div class="form-row">
       <label>โหมดการแสดงผล</label>
       <div class="mode-toggle">
         <div class="mode-btn ${modeVal === 'light' ? 'active' : ''}" data-action="set-theme-mode" data-mode="light">${sunSvg} สว่าง</div>
         <div class="mode-btn ${modeVal === 'dark' ? 'active' : ''}" data-action="set-theme-mode" data-mode="dark">${moonSvg} มืด</div>
       </div>
-    </div>
-    <div class="form-row">
-      <label>ธีมสี</label>
-      <div class="theme-swatch-list">
-        ${Object.keys(THEMES).map(key => `
-          <div class="theme-swatch ${themeVal === key ? 'active' : ''}" data-action="set-theme-name" data-theme="${key}" title="${THEMES[key].label}">
-            <div class="theme-swatch-dots">
-              ${THEMES[key].swatch.map(c => `<span style="background:${c}"></span>`).join('')}
-            </div>
-            ${THEMES[key].label}
-          </div>
-        `).join('')}
-      </div>
-      <div class="form-hint">แต่ละคนเลือกธีมของตัวเองได้ ไม่กระทบเครื่องคนอื่น</div>
     </div>
     <div class="form-row">
       <label>เสียงแจ้งเตือน</label>
@@ -6568,8 +6652,12 @@ document.getElementById('app').addEventListener('click', (e) => {
       render(); break;
 
     case 'set-theme-name':
-      setThemeName(el.dataset.theme);
-      render(); break;
+      if (Date.now() - themeDragEndAt > 350) pickTheme(el.dataset.themeKey);
+      break;
+
+    case 'theme-step':
+      stepTheme(Number(el.dataset.step));
+      break;
 
     case 'set-sound-type':
       state.soundType = el.dataset.sound;
