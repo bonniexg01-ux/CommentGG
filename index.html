@@ -1891,8 +1891,6 @@
   .plane[data-fly="1"] .plane-knob svg{ animation:planeBob 1.8s ease-in-out infinite alternate; }
   @keyframes planeBob{ from{ translate:0 -.7px; } to{ translate:0 .7px; } }
   .plane:focus-visible{ outline:2px solid var(--glass-accent-line); outline-offset:2px; }
-  /* โหมดเครื่องบิน: ชิปเพจหยุดกระพริบ เหลือแค่ตัวเลข */
-  html[data-airplane] .page-chip:is(.chip-flash,.chip-surge){ animation:none; }
   @media (max-width:760px){ .plane{ order:2; margin-left:auto; margin-right:6px; } .topbar .day-night{ margin-left:0; } }
   @media (max-width:420px){ .topbar-brand{ font-size:15px; letter-spacing:-.02em; } }
   @media (max-width:350px){ .topbar-brand{ font-size:0; } }
@@ -2960,7 +2958,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 15:09';
+const APP_VERSION = '29/12 15:15';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
