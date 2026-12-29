@@ -2145,11 +2145,47 @@
   .theme-styles .theme-deck-name{ animation:style-in .35s var(--spring); }
   @keyframes style-in{ from{ opacity:0; transform:translateX(calc(var(--dir, 0) * 14px)); } }
   @media (prefers-reduced-motion:reduce){ .theme-styles .theme-deck-name{ animation:none; } }
+  /* ---------- เลื่อนเพื่อเข้างาน (วันละครั้งหลังล็อกอิน) — ใช้สีตามธีมที่เลือก ---------- */
+  #clockGate{ position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:20px; color:var(--text);
+    background:radial-gradient(60% 55% at 50% 38%, color-mix(in srgb,var(--navy) 34%,transparent), transparent 75%), color-mix(in srgb,var(--surface) 38%,transparent);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2); transition:opacity .35s; }
+  #clockGate[hidden]{ display:none; }
+  #clockGate.leaving{ opacity:0; pointer-events:none; }
+  body:has(#clockGate:not([hidden])){ overflow:hidden; }
+  .cg-card{ position:relative; width:min(360px,100%); padding:78px 22px 24px; border-radius:32px; text-align:center;
+    background:linear-gradient(155deg, color-mix(in srgb,var(--surface) 88%,transparent), color-mix(in srgb,var(--surface) 72%,transparent));
+    border:1px solid color-mix(in srgb,var(--text) 24%,transparent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 24px 60px color-mix(in srgb,var(--navy) 30%,transparent); }
+  .cg-crest{ position:absolute; left:50%; top:-58px; width:116px; height:116px; margin-left:-58px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid color-mix(in srgb,var(--text) 32%,transparent); background:color-mix(in srgb,var(--surface) 70%,transparent); }
+  .cg-crest::before{ content:''; position:absolute; inset:8px; border-radius:50%; border:1px dashed color-mix(in srgb,var(--text) 45%,transparent); }
+  .cg-crest .presence-avatar{ width:82px; height:82px; font-size:44px; }
+  .cg-star{ position:absolute; width:20px; height:20px; fill:color-mix(in srgb,var(--navy) 45%,var(--text)); }
+  .cg-star.a{ right:4px; top:6px; } .cg-star.b{ left:2px; bottom:10px; width:12px; height:12px; }
+  .cg-title{ margin:0 0 22px; font-size:25px; line-height:1.25; font-weight:700; color:var(--text); }
+  .cg-track{ --p:0; position:relative; height:62px; border-radius:31px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+    background:color-mix(in srgb,var(--text) 9%,var(--surface)); border:1px solid color-mix(in srgb,var(--navy) 40%,transparent); box-shadow:inset 0 2px 8px rgba(0,0,0,.14); }
+  .cg-fill{ position:absolute; left:0; top:0; bottom:0; width:calc(60px + var(--p) * (100% - 60px)); border-radius:31px; background:linear-gradient(90deg, color-mix(in srgb,var(--navy) 25%,transparent), var(--navy)); opacity:calc(.25 + var(--p) * .75); }
+  .cg-label{ position:absolute; inset:0; padding:0 40px 0 66px; display:flex; align-items:center; justify-content:center; font-size:15.5px; font-weight:600; color:var(--text); opacity:calc(1 - var(--p) * 2.2); white-space:nowrap; }
+  .cg-go{ position:absolute; right:18px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--text-dim); opacity:calc(1 - var(--p) * 2.2); }
+  .cg-done{ position:absolute; inset:0; padding-right:52px; display:flex; align-items:center; justify-content:center; font-size:15.5px; font-weight:700; color:#fff; opacity:0; transition:opacity .2s; }
+  .cg-knob{ position:absolute; top:5px; left:calc(5px + var(--p) * (100% - 60px)); width:50px; height:50px; padding:0; border-radius:50%; display:grid; place-items:center; cursor:grab; color:#fff; touch-action:none;
+    border:1px solid rgba(255,255,255,.55); background:radial-gradient(circle at 34% 24%, rgba(255,255,255,.38), transparent 42%), var(--navy); box-shadow:0 4px 14px color-mix(in srgb,var(--navy) 50%,transparent); }
+  html[data-mode="dark"] .cg-knob{ color:var(--navy); border-color:#fff; background:color-mix(in srgb,#fff 90%,var(--navy)); }
+  .cg-knob svg{ width:22px; height:22px; }
+  .cg-knob:focus-visible{ outline:3px solid var(--text); outline-offset:-5px; }
+  .cg-track:not(.drag) :is(.cg-knob,.cg-fill){ transition:left .4s var(--spring), width .4s var(--spring), opacity .3s; }
+  .cg-track.drag .cg-knob{ cursor:grabbing; }
+  .cg-track.ok .cg-fill{ opacity:1; background:var(--navy); }
+  .cg-track.ok .cg-done{ opacity:1; }
+  @media (prefers-reduced-motion:reduce){ #clockGate, .cg-track .cg-knob, .cg-track .cg-fill, .cg-done{ transition:none !important; } }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toastWrap"></div>
+<!-- เลื่อนเพื่อเข้างาน — อยู่นอก #app เพื่อให้ render() ไม่ไปรบกวนตอนกำลังเลื่อน (ดู syncClockGate) -->
+<div id="clockGate" role="dialog" aria-modal="true" aria-labelledby="cgTitle" hidden></div>
 <!-- หน้าต่างแชตแปลภาษา (Gemini) มุมซ้ายล่าง — ดู tlRender() -->
 <div id="tlWidget" style="display:none;"></div>
 
@@ -3214,36 +3250,117 @@ function refreshPresencePanel(){
   const el = document.getElementById('presenceBody');
   if (el) el.innerHTML = renderPresenceList();
 }
-// ---------- เข้างานอัตโนมัติ ----------
-// ล็อกอินแล้วเปิดเว็บ = ขึ้นออนไลน์เลย (ป๊อบอัพ/แมวให้กดเข้างานเอาออกไปก่อน รอทำใหม่) เวลาเข้างาน = ตอนเปิดแท็บนี้
-// จำไว้ใน sessionStorage ของแท็บ รีเฟรชแล้วเวลาเข้างานไม่เปลี่ยน
+// ---------- เลื่อนเพื่อเข้างาน ----------
+// ล็อกอินแล้วต้องเลื่อน "Slide to clock in" ก่อน ถึงจะขึ้นออนไลน์ ยังไม่เลื่อน = ออฟไลน์
+// จำไว้ทั้งวันในเครื่อง (รีเฟรช/เปิดแท็บใหม่ไม่ถามซ้ำ เวลาเข้างานไม่เปลี่ยน) ขึ้นวันใหม่หรือกด Sign out แล้วต้องเลื่อนใหม่
 const CLOCKIN_KEY = 'commentgg_clocked_in';
+let clockinMem = null; // สำรองกรณีเครื่องไม่ให้เขียน localStorage
 function clockinState(){
-  try { return JSON.parse(sessionStorage.getItem(CLOCKIN_KEY) || 'null'); } catch { return null; }
+  try { return JSON.parse(localStorage.getItem(CLOCKIN_KEY) || 'null') || clockinMem; } catch { return clockinMem; }
 }
+function myUserId(){ return (state.auth.ready && state.auth.session && state.auth.session.user && state.auth.session.user.id) || null; }
 function isClockedIn(){
   const st = clockinState();
-  const uid = state.auth.session && state.auth.session.user && state.auth.session.user.id;
-  return !!(st && uid && st.uid === uid);
+  const uid = myUserId();
+  return !!(st && uid && st.uid === uid && st.day === todayStr());
 }
-function autoClockIn(){
-  const uid = state.auth.ready && state.auth.session && state.auth.session.user && state.auth.session.user.id;
-  if (!uid || isClockedIn()) return;
-  try { sessionStorage.setItem(CLOCKIN_KEY, JSON.stringify({ uid, at: new Date().toISOString() })); } catch { return; }
+function clockIn(){
+  const uid = myUserId();
+  if (!uid) return;
+  clockinMem = { uid, day: todayStr(), at: new Date().toISOString() };
+  try { localStorage.setItem(CLOCKIN_KEY, JSON.stringify(clockinMem)); } catch {}
   presenceHeartbeat();
 }
-// ปิดโปรแกรม/ปิดแท็บ → ทำให้ขึ้นออฟไลน์ทันที ไม่ต้องรอ 2.5 นาที (รีเฟรชในแท็บเดิมจะส่งสัญญาณออนไลน์กลับเองทันทีหลังโหลด)
-window.addEventListener('pagehide', () => {
+function clockOut(){
+  goOffline();
+  clockinMem = null;
+  try { localStorage.removeItem(CLOCKIN_KEY); } catch {}
+}
+// ขึ้นออฟไลน์ทันที ไม่ต้องรอ 2.5 นาที
+function goOffline(){
   const sess = state.auth.session;
-  if (!sess || !isClockedIn()) return;
+  if (!sess || !clockinState()) return;
   try {
     fetch(`${SUPABASE_URL}/rest/v1/team_presence?user_id=eq.${sess.user.id}`, {
       method: 'PATCH', keepalive: true,
       headers: { ...sbAuthHeaders(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ last_seen_at: new Date(Date.now() - 10 * 60000).toISOString() }),
-    });
+    }).catch(() => {});
   } catch {}
-});
+}
+// ปิดโปรแกรม/ปิดแท็บ (รีเฟรชในแท็บเดิมจะส่งสัญญาณออนไลน์กลับเองทันทีหลังโหลด)
+window.addEventListener('pagehide', () => { if (isClockedIn()) goOffline(); });
+
+function syncClockGate(){
+  const gate = document.getElementById('clockGate');
+  if (gate.classList.contains('leaving') || gate.querySelector('.ok')) return; // กำลังปิดหลังเลื่อนสำเร็จ
+  const need = !!myUserId() && !isClockedIn();
+  if (need === !gate.hidden) return;
+  setClockGate(need);
+}
+function setClockGate(show){
+  const gate = document.getElementById('clockGate');
+  for (const id of ['app', 'tlWidget']) document.getElementById(id).inert = show;
+  gate.classList.remove('leaving');
+  gate.hidden = !show;
+  if (!show) { gate.innerHTML = ''; return; }
+  const star = (c) => `<svg class="cg-star ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.4 4.6 10.8 12 12-7.4 1.2-10.8 4.6-12 12-1.2-7.4-4.6-10.8-12-12 7.4-1.2 10.8-4.6 12-12z"/></svg>`;
+  const line = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const me = myAvatarChoice();
+  gate.innerHTML = `
+    <div class="cg-card">
+      <div class="cg-crest"><div class="presence-avatar" style="background:${me.color}">${avatarHtml(me.avatar)}</div>${star('a')}${star('b')}</div>
+      <h2 class="cg-title" id="cgTitle">Start your shift</h2>
+      <div class="cg-track">
+        <div class="cg-label">Slide to clock in</div>
+        <div class="cg-go">${line('M5 6l6 6-6 6M13 6l6 6-6 6')}</div>
+        <div class="cg-fill"></div>
+        <div class="cg-done" aria-live="polite"></div>
+        <button type="button" class="cg-knob" role="slider" aria-label="Slide to clock in" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${line('M5 12h14M13 6l6 6-6 6')}</button>
+      </div>
+    </div>`;
+  const track = gate.querySelector('.cg-track');
+  const knob = gate.querySelector('.cg-knob');
+  let p = 0, drag = null, done = false;
+  const set = (v) => { p = Math.max(0, Math.min(1, v)); track.style.setProperty('--p', p); knob.setAttribute('aria-valuenow', Math.round(p * 100)); };
+  const finish = () => {
+    if (done) return;
+    done = true;
+    set(1);
+    track.classList.add('ok');
+    knob.innerHTML = line('M5 12.5l4.5 4.5L19 7.5');
+    gate.querySelector('.cg-done').textContent = "You're online";
+    clockIn();
+    setTimeout(() => { gate.classList.add('leaving'); setTimeout(() => { setClockGate(false); syncClockGate(); }, 350); }, 650);
+  };
+  knob.addEventListener('pointerdown', (e) => {
+    if (done || !e.isPrimary || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, from: p };
+    try { knob.setPointerCapture(e.pointerId); } catch {}
+    track.classList.add('drag');
+  });
+  knob.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    set(drag.from + (e.clientX - drag.x) / Math.max(1, track.clientWidth - 60));
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    track.classList.remove('drag');
+    if (e.type === 'pointerup' && p >= 0.88) finish(); else set(0); // ไม่สุดทาง = เด้งกลับ
+  };
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) knob.addEventListener(t, end);
+  // คีย์บอร์ด: ลูกศรขวาทีละขั้นจนสุด
+  knob.addEventListener('keydown', (e) => {
+    if (done || drag) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(p + 0.2);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(p - 0.2);
+    else return;
+    e.preventDefault();
+    if (p > 0.99) finish();
+  });
+  knob.focus({ preventScroll: true });
+}
 
 async function presenceHeartbeat(){
   const sess = state.auth.session;
@@ -3268,7 +3385,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 16:44';
+const APP_VERSION = '29/12 17:06';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -4552,7 +4669,11 @@ function spamHiddenTodayCount(){
 ============================================================ */
 function showToast(msg, type){
   const wrap = document.getElementById('toastWrap');
+  // ข้อความเดิมซ้ำๆ (เช่น ลบหลายแถวติดกัน) โชว์อันเดียวพอ ไม่ซ้อนเป็นกอง
+  for (const t of [...wrap.children]) if (t.dataset.msg === String(msg)) t.remove();
   const el = document.createElement('div');
+  el.dataset.msg = String(msg);
+  el.style.pointerEvents = 'none'; // ไม่บังปุ่มที่อยู่ข้างใต้
   el.className = 'toast' + (type ? ' ' + type : '');
   const icon = type === 'error' ? ICONS.alert : type === 'success' ? ICONS.checkCircle : ICONS.check;
   el.innerHTML = icon + `<span>${msg}</span>`;
@@ -5621,7 +5742,6 @@ function rowActions(item){
     <div class="icon-btn" data-action="view-post" data-id="${item.id}" title="ดูโพสต์และคอมเมนต์จาก Facebook">${ICONS.search}</div>
     <div class="icon-btn" data-action="toggle-expand" data-id="${item.id}" data-focus="1" title="ตอบกลับ">${ICONS.reply}</div>
     ${hideBtn}
-    <div class="icon-btn" data-action="bin" data-id="${item.id}" title="ลบ (ย้ายไปถังขยะ)">${ICONS.trash}</div>
     ${archiveBtn}
   `;
 }
@@ -7155,17 +7275,41 @@ document.addEventListener('pointerdown', (e) => { const v = e.target.closest && 
 ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => document.querySelectorAll('.vol.dragging').forEach((v) => v.classList.remove('dragging'))));
 
 /* ---------- ปัดแถวเพื่อแสดงปุ่มลบ ----------
-   นิ้ว/ปากกา: ปัดได้ทั้งแถว · เมาส์: ลากได้เฉพาะที่ว่างของแถว (ไม่แย่งการลากคลุมข้อความเพื่อก๊อป) */
+   นิ้ว/ปากกา: ปัดได้ทั้งแถว · เมาส์: ลากได้ทุกที่ยกเว้นบนตัวหนังสือ (ไม่แย่งการลากคลุมข้อความเพื่อก๊อป) */
 const SWIPE_W = 88;
 let swipeOpenId = null;
 let swipeDrag = null;
 let swipeEndedAt = 0;
+// ห้ามวาดหน้าใหม่ระหว่างที่มือยังลากแถวอยู่ (ข้อมูลเข้าใหม่/แถวก่อนหน้าเพิ่งลบเสร็จ) ไม่งั้นแถวที่จับอยู่หลุดมือ
+// — จำไว้แล้ววาดหลังปล่อยมือและแอนิเมชันจบ
+let swipeRenderPending = false;
+let swipeRenderTimer = null;
+function swipeHoldsRender(){
+  if (!swipeDrag || Date.now() - swipeDrag.t > 5000) return false; // กันค้างถ้าไม่ได้รับสัญญาณปล่อยมือ
+  swipeRenderPending = true;
+  return true;
+}
+function flushSwipeRender(){
+  if (!swipeRenderPending) return;
+  clearTimeout(swipeRenderTimer);
+  swipeRenderTimer = setTimeout(() => { if (swipeRenderPending) render(); }, 470);
+}
 function setSwipe(wrap, open){
   wrap.classList.remove('dragging');
   wrap.classList.toggle('armed', open);
   wrap.style.setProperty('--sw', (open ? SWIPE_W : 0) + 'px');
   if (open) { wrap.classList.add('on'); return; }
-  setTimeout(() => { if (wrap.style.getPropertyValue('--sw') === '0px') wrap.classList.remove('on'); }, 460);
+  setTimeout(() => { if (wrap.style.getPropertyValue('--sw') === '0px' && !wrap.classList.contains('dragging')) wrap.classList.remove('on'); }, 460);
+}
+// เมาส์อยู่บนตัวหนังสือจริงไหม (ที่ว่างข้างข้อความ/ในกล่องคำตอบ = ไม่ใช่ → ปัดได้)
+function overText(el, x, y){
+  const range = document.createRange();
+  for (const n of el.childNodes) {
+    if (n.nodeType !== 3 || !n.data.trim()) continue;
+    range.selectNodeContents(n);
+    for (const b of range.getClientRects()) if (x >= b.left - 4 && x <= b.right + 4 && y >= b.top && y <= b.bottom) return true;
+  }
+  return false;
 }
 function closeSwipes(except){
   document.querySelectorAll('.swipe.on').forEach((w) => { if (w !== except) setSwipe(w, false); });
@@ -7177,21 +7321,25 @@ document.addEventListener('pointerdown', (e) => {
   const wrap = t.closest('.swipe');
   closeSwipes(wrap);
   swipeDrag = null;
+  swipeEndedAt = 0; // แตะครั้งใหม่แล้ว คลิกที่ตามมาเป็นของจริง ห้ามกลืน (เดิมกดปุ่มลบเร็วแล้วไม่ติด)
   if (!wrap || !wrap.dataset.swipe || !e.isPrimary || e.button !== 0) return;
   if (t.closest('input, textarea, button, a, img, .icon-btn, .copy-link, .swipe-del')) return;
-  if (e.pointerType === 'mouse' && !t.matches('.row, .row-content, .row-meta, .row-actions')) return;
-  swipeDrag = { wrap, id: e.pointerId, x: e.clientX, y: e.clientY, base: swipeOpenId === wrap.dataset.swipe ? SWIPE_W : 0, on: false, sw: 0, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+  if (t.closest('[data-action]') && wrap.contains(t.closest('[data-action]'))) return;
+  if (e.pointerType === 'mouse' && overText(t, e.clientX, e.clientY)) return;
+  swipeDrag = { wrap, id: e.pointerId, x: e.clientX, y: e.clientY, base: swipeOpenId === wrap.dataset.swipe ? SWIPE_W : 0, on: false, sw: 0, lastX: e.clientX, lastT: e.timeStamp, v: 0, t: Date.now() };
 });
 document.addEventListener('pointermove', (e) => {
   const d = swipeDrag;
   if (!d || e.pointerId !== d.id) return;
-  if (!d.wrap.isConnected) { swipeDrag = null; return; }
+  if (!d.wrap.isConnected) { swipeDrag = null; flushSwipeRender(); return; }
+  if (e.pointerType === 'mouse' && !(e.buttons & 1)) { endSwipe(e); return; } // ปล่อยเมาส์นอกหน้าต่างไปแล้ว
+  d.t = Date.now();
   const dx = e.clientX - d.x;
   const dy = e.clientY - d.y;
   if (!d.on) {
-    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipeDrag = null; return; } // เลื่อนหน้าตามปกติ
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipeDrag = null; flushSwipeRender(); return; } // เลื่อนหน้าตามปกติ
     if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-    if (!d.base && dx > 0) { swipeDrag = null; return; }
+    if (!d.base && dx > 0) { swipeDrag = null; flushSwipeRender(); return; }
     d.on = true;
     d.wrap.classList.add('on', 'dragging');
     if (window.getSelection) window.getSelection().removeAllRanges();
@@ -7208,6 +7356,7 @@ function endSwipe(e){
   const d = swipeDrag;
   if (!d || e.pointerId !== d.id) return;
   swipeDrag = null;
+  flushSwipeRender();
   if (!d.on) return;
   swipeEndedAt = Date.now();
   const open = e.type === 'pointercancel' ? d.base > 0 : d.v < -0.4 || (d.v < 0.4 && d.sw > SWIPE_W / 2);
@@ -7222,6 +7371,8 @@ document.addEventListener('click', (e) => {
 }, true);
 
 function render(){
+  if (swipeHoldsRender()) return;
+  swipeRenderPending = false;
   renderView();
   syncNav();
   placeSegments();
@@ -7233,7 +7384,7 @@ function renderView(){
   const tlLogged = !!(state.auth && state.auth.session);
   if (TL.lastLogged !== tlLogged) { TL.lastLogged = tlLogged; if (!tlLogged) TL.open = false; tlRender(); }
   updateBodyScrollLock();
-  autoClockIn();
+  syncClockGate();
 
   // ยังไม่รู้ผลว่าล็อกอินค้างไว้จาก session เดิมหรือเปล่า — ไม่โชว์อะไรเลยดีกว่าโชว์หน้า login
   // วาบแล้วหายไปทันทีถ้าจริงๆ มี session ค้างอยู่
@@ -7416,7 +7567,9 @@ async function doLogin(){
     // เผื่อ error.message ว่างเปล่า/ไม่มี (เช่น error 500 จากฝั่งเซิร์ฟเวอร์ที่ไม่ส่งรายละเอียดกลับมา)
     // ไม่ให้กล่อง error โชว์ว่างเปล่าไม่มีข้อความเลย
     const msg = (error.message || '').trim();
-    state.auth.loginError = msg === 'Invalid login credentials'
+    state.auth.loginError = /banned/i.test(msg)
+      ? 'ปิดปรับปรุงระบบชั่วคราว ยังเข้าสู่ระบบไม่ได้ กรุณารอแจ้งจากแอดมิน'
+      : msg === 'Invalid login credentials'
       ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
       : (msg || `เข้าสู่ระบบไม่สำเร็จ${error.status ? ` (${error.status})` : ''} ลองใหม่อีกครั้ง`);
     render();
@@ -8043,7 +8196,7 @@ document.getElementById('app').addEventListener('click', (e) => {
     case 'sign-out':
       state.userMenuOpen = false;
       stopRealtime();
-      try { sessionStorage.removeItem(CLOCKIN_KEY); } catch {}
+      clockOut();
       sb.auth.signOut(); // onAuthStateChange ด้านล่างจะเคลียร์ session + พาไปหน้า login เอง
       break;
 
@@ -8345,13 +8498,12 @@ document.getElementById('app').addEventListener('click', (e) => {
       if (el.dataset.gone) {
         if (el.dataset.gone === '2') break;
         el.dataset.gone = '2';
-        setTimeout(() => {
-          item.folder = 'bin';
-          state.expandedId = null;
-          protectedPatch(item.id, { folder: 'bin' });
-          showToast('ย้ายไปถังขยะแล้ว', 'success');
-          render();
-        }, 280);
+        // บันทึกทันที ส่วนการวาดหน้าใหม่รอแถวยุบเสร็จ (ถ้ากำลังปัดแถวถัดไปอยู่จะรอให้ปล่อยมือก่อน)
+        item.folder = 'bin';
+        if (state.expandedId === item.id) state.expandedId = null;
+        protectedPatch(item.id, { folder: 'bin' });
+        showToast('ย้ายไปถังขยะแล้ว', 'success');
+        setTimeout(render, 280);
         break;
       }
       item.folder = 'bin';
@@ -8686,6 +8838,7 @@ function isUserEditingSomething(){
 setInterval(() => {
   // เผื่อกรณีเปิดแท็บทิ้งไว้ข้ามวัน (ไม่ได้ปิดคอม/ปิดเว็บเลย) ก็ยังบังคับให้ล็อกอินใหม่ตอนข้ามวันด้วย
   if (state.auth.session && !isLoginStillFreshToday()) {
+    clockOut();
     sb.auth.signOut();
     return;
   }
