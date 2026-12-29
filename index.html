@@ -2179,12 +2179,33 @@
   .cg-track.ok .cg-fill{ opacity:1; background:var(--navy); }
   .cg-track.ok .cg-done{ opacity:1; }
   @media (prefers-reduced-motion:reduce){ #clockGate, .cg-track .cg-knob, .cg-track .cg-fill, .cg-done{ transition:none !important; } }
+  /* ---------- ทัวร์แนะนำของใหม่ ---------- */
+  #tour{ position:fixed; inset:0; z-index:1500; }
+  #tour[hidden]{ display:none; }
+  .tour-hole{ position:absolute; border-radius:16px; box-shadow:0 0 0 200vmax rgba(8,10,22,.6), 0 0 0 3px #fff, 0 0 0 6px var(--navy); }
+  .tour-hole.none{ left:50% !important; top:40% !important; width:0 !important; height:0 !important; box-shadow:0 0 0 200vmax rgba(8,10,22,.6); }
+  .tour-card{ position:absolute; width:min(350px, calc(100vw - 24px)); box-sizing:border-box; padding:18px 18px 14px; border-radius:20px; background:var(--glass-solid, var(--surface)); color:var(--text);
+    border:1px solid color-mix(in srgb,var(--text) 18%,transparent); box-shadow:0 18px 50px rgba(0,0,0,.35); font-size:14px; line-height:1.55; }
+  .tour-card h2{ margin:0 0 6px; font-size:17.5px; line-height:1.35; color:var(--text); }
+  .tour-card p{ margin:0; color:var(--text); }
+  .tour-card p b{ font-weight:700; }
+  .tour-demo{ margin-top:12px; padding:10px 12px; border:1px solid color-mix(in srgb,var(--text) 18%,transparent); border-radius:12px; font-size:13px; color:var(--text); background:color-mix(in srgb,var(--text) 5%,var(--glass-solid, var(--surface))); }
+  .tour-demo small{ display:block; margin-top:4px; font-size:12px; color:var(--text); opacity:.85; }
+  .tour-swipe{ display:flex; align-items:stretch; padding:0; overflow:hidden; }
+  .tour-swipe span{ flex:1; padding:12px; }
+  .tour-swipe b{ display:flex; align-items:center; gap:5px; padding:0 16px; background:#B4232C; color:#fff; }
+  .tour-swipe b svg{ width:15px; height:15px; }
+  .tour-foot{ display:flex; align-items:center; gap:8px; margin-top:16px; }
+  .tour-foot .btn{ min-height:36px; font-size:13px; }
+  .tour-skip{ margin-right:auto; padding:8px 4px; border:0; background:none; color:var(--text); font:inherit; font-size:13px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .tour-count{ float:right; margin-left:10px; font-size:12px; line-height:24px; color:var(--text); opacity:.8; font-variant-numeric:tabular-nums; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toastWrap"></div>
 <!-- เลื่อนเพื่อเข้างาน — อยู่นอก #app เพื่อให้ render() ไม่ไปรบกวนตอนกำลังเลื่อน (ดู syncClockGate) -->
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden></div>
 <div id="clockGate" role="dialog" aria-modal="true" aria-labelledby="cgTitle" hidden></div>
 <!-- หน้าต่างแชตแปลภาษา (Gemini) มุมซ้ายล่าง — ดู tlRender() -->
 <div id="tlWidget" style="display:none;"></div>
@@ -3331,7 +3352,7 @@ function setClockGate(show){
     knob.innerHTML = line('M5 12.5l4.5 4.5L19 7.5');
     gate.querySelector('.cg-done').textContent = "You're online";
     clockIn();
-    setTimeout(() => { gate.classList.add('leaving'); setTimeout(() => { setClockGate(false); syncClockGate(); }, 350); }, 650);
+    setTimeout(() => { gate.classList.add('leaving'); setTimeout(() => { setClockGate(false); syncClockGate(); syncTour(); }, 350); }, 650);
   };
   knob.addEventListener('pointerdown', (e) => {
     if (done || !e.isPrimary || e.button !== 0) return;
@@ -3362,6 +3383,132 @@ function setClockGate(show){
   knob.focus({ preventScroll: true });
 }
 
+// ---------- ทัวร์แนะนำของใหม่ ----------
+// ขึ้นเองครั้งเดียวต่อบัญชีต่อเครื่องหลังเลื่อนเข้างาน กดข้ามได้ทุกหน้า ดูซ้ำได้ที่เมนูชื่อผู้ใช้
+// มีของใหม่รอบหน้า: แก้ TOUR_STEPS แล้วเปลี่ยน TOUR_ID ทุกคนจะเห็นอีกครั้ง
+// ทัวร์แค่ชี้ปุ่ม ไม่กดอะไรแทนพนักงาน (กล่องตอบ/ปัดลบใช้ภาพตัวอย่างในการ์ด)
+const TOUR_ID = '2026-12-29';
+const TOUR_KEY = 'commentgg_tour_seen';
+const TOUR_STEPS = [
+  { title: 'มีอะไรใหม่ใน CommentGG', text: 'พาดูของใหม่ทีละจุด ใช้เวลาไม่ถึงนาที' },
+  { at: '.presence-wrap .mark', title: 'เข้างานและดูว่าใครออนไลน์', text: 'เลื่อน <b>Slide to clock in</b> วันละครั้งหลังล็อกอิน แล้วชื่อคุณจะขึ้นออนไลน์ กดรูปนี้เพื่อดูว่าใครอยู่บ้าง' },
+  { at: '.row-actions [data-action="toggle-expand"]', title: 'มีคำตอบพิมพ์รอไว้ให้', text: 'กดตอบกลับ ระบบจะหาคำตอบที่ทีมเคยใช้หรือจาก FAQ มาวางให้ ถ้าไม่มีข้อที่ตรงจะเว้นว่างไว้ <b>ระบบไม่ส่งเอง</b> อ่านและแก้ก่อน แล้วกดส่ง',
+    demo: () => '<div class="tour-demo">รบกวนแจ้งปัญหาที่ LINE Support ได้เลยนะคะ #ชื่อคุณ<small>พิมพ์รอไว้ให้แล้ว ยังไม่ได้ส่ง</small></div>' },
+  { at: '.row-actions [data-action="toggle-expand"]', title: 'ค้นหาคำตอบด้วยคีย์เวิร์ด', text: 'ในกล่องตอบมีช่องค้นหา พิมพ์คำสั้นๆ แล้วเลือกคำตอบ ข้อความจะลงกล่องให้แก้ต่อ',
+    demo: () => '<div class="tour-demo">พิมพ์คีย์เวิร์ดหาคำตอบ เช่น เติมเงิน, เข้าเกมไม่ได้</div>' },
+  { at: '.swipe[data-swipe]:not([data-swipe=""])', title: 'เลื่อนเพื่อลบ', text: 'ปัดแถวไปทางซ้ายแล้วกด <b>ลบ</b> ในคอมให้ใช้เมาส์ลากตรงที่ว่างของแถว ลบผิดกู้คืนได้ในแท็บ Bin',
+    demo: () => `<div class="tour-demo tour-swipe"><span>คอมเมนต์ลูกค้า</span><b>${ICONS.trash} ลบ</b></div>` },
+  { at: '[data-action="toggle-filters"]', title: 'ซ่อนสแปมเว็บพนันให้เอง', text: 'คอมเมนต์ที่เข้าข่ายจะถูกซ่อนบน Facebook ไม่ได้ลบ และไม่มีเสียงเตือน เลือกดูได้จากตัวกรอง <b>ซ่อนไว้</b> ถ้าซ่อนผิด กดรูปตาเพื่อเผยแพร่คืน',
+    demo: () => '<div class="tour-demo"><span class="tag hidden-tag" style="margin:0">ซ่อนอัตโนมัติ: สงสัยสแปม</span></div>' },
+  { at: '.tl-fab', title: 'แปลภาษาและคำตอบเก่า', text: 'กดลูกโลกเพื่อแปลข้อความ ดูประวัติแปล หรือค้นคำตอบเก่าของแต่ละเพจ' },
+  { at: '.plane', title: 'โหมดเครื่องบิน', text: 'ปิดเสียงและแจ้งเตือนหน้าจอ คอมเมนต์ยังเข้าตามปกติ และยังเตือนเมื่อมีประกาศปิดเซิร์ฟหรือปิดปรับปรุง' },
+  { at: '.topbar-user', title: 'แต่งหน้าเว็บในแบบของคุณ', text: 'กดชื่อคุณเพื่อเลือกสีธีม รูปแบบ และแถบเมนู อยากดูแนะนำนี้อีกครั้ง กด <b>แนะนำของใหม่</b> ในเมนูเดียวกัน' },
+];
+let tourStep = -1; // -1 = ปิดอยู่
+let tourSeenMem = null;
+function tourSeen(){
+  const uid = myUserId();
+  if (tourSeenMem === uid + TOUR_ID) return true;
+  try { return (JSON.parse(localStorage.getItem(TOUR_KEY) || '{}') || {})[uid] === TOUR_ID; } catch { return false; }
+}
+function syncTour(){
+  const gateOpen = !document.getElementById('clockGate').hidden;
+  if (tourStep >= 0) {
+    if (!myUserId() || gateOpen || state.view !== 'inbox') closeTour(false); else placeTour();
+    return;
+  }
+  if (gateOpen || !myUserId() || !isClockedIn() || !state.dataLoaded || state.view !== 'inbox' || tourSeen()) return;
+  if (isUserEditingSomething() || state.userMenuOpen || state.soundMenuOpen || state.presenceOpen || state.filtersOpen || TL.open) return;
+  openTour();
+}
+function openTour(){
+  for (const id of ['app', 'tlWidget']) document.getElementById(id).inert = true;
+  document.getElementById('tour').hidden = false;
+  showTourStep(0);
+}
+function closeTour(seen){
+  tourStep = -1;
+  const el = document.getElementById('tour');
+  el.hidden = true;
+  el.innerHTML = '';
+  const gateOpen = !document.getElementById('clockGate').hidden;
+  for (const id of ['app', 'tlWidget']) document.getElementById(id).inert = gateOpen;
+  if (!seen) return;
+  const uid = myUserId();
+  tourSeenMem = uid + TOUR_ID;
+  try {
+    const all = JSON.parse(localStorage.getItem(TOUR_KEY) || '{}') || {};
+    all[uid] = TOUR_ID;
+    localStorage.setItem(TOUR_KEY, JSON.stringify(all));
+  } catch {}
+}
+function tourTarget(){
+  const sel = TOUR_STEPS[tourStep].at;
+  return sel ? [...document.querySelectorAll(sel)].find((el) => el.getClientRects().length && el.offsetWidth) || null : null;
+}
+function showTourStep(n){
+  tourStep = n;
+  const s = TOUR_STEPS[n], last = n === TOUR_STEPS.length - 1;
+  const el = document.getElementById('tour');
+  if (!el.firstChild) el.innerHTML = '<div class="tour-hole none"></div><div class="tour-card"></div>';
+  el.querySelector('.tour-card').innerHTML = `
+    ${n ? `<span class="tour-count">${n}/${TOUR_STEPS.length - 1}</span>` : ''}
+    <h2 id="tourTitle">${s.title}</h2>
+    <p>${s.text}</p>
+    ${s.demo ? s.demo() : ''}
+    <div class="tour-foot">
+      ${last ? '<span class="tour-skip" style="visibility:hidden"></span>' : '<button type="button" class="tour-skip" data-tour="skip">ข้าม</button>'}
+      ${n > 1 ? '<button type="button" class="btn" data-tour="back">ย้อนกลับ</button>' : ''}
+      <button type="button" class="btn primary" data-tour="next">${last ? 'เริ่มใช้งาน' : n ? 'ถัดไป' : 'เริ่มดู'}</button>
+    </div>`;
+  const t = tourTarget();
+  if (t) {
+    const b = t.getBoundingClientRect();
+    if (b.top < 70 || b.bottom > innerHeight - 70) t.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  placeTour();
+  el.querySelector('[data-tour="next"]').focus({ preventScroll: true });
+}
+// วางกรอบไฮไลต์กับการ์ดให้ตรงปุ่มจริง (เรียกซ้ำทุกครั้งที่หน้าวาดใหม่/เลื่อน/เปลี่ยนขนาดจอ)
+function placeTour(){
+  if (tourStep < 0) return;
+  const el = document.getElementById('tour');
+  const hole = el.querySelector('.tour-hole'), card = el.querySelector('.tour-card');
+  const W = document.documentElement.clientWidth, H = innerHeight, cw = card.offsetWidth, ch = card.offsetHeight, gap = 18, edge = 12;
+  const t = tourTarget();
+  hole.classList.toggle('none', !t);
+  let x = (W - cw) / 2, y = (H - ch) / 2;
+  if (t) {
+    const b = t.getBoundingClientRect(), pad = 6;
+    const box = { l: Math.max(8, b.left - pad), t: b.top - pad, r: Math.min(W - 8, b.right + pad), b: b.bottom + pad };
+    Object.assign(hole.style, { left: box.l + 'px', top: box.t + 'px', width: box.r - box.l + 'px', height: box.b - box.t + 'px' });
+    x = (box.l + box.r - cw) / 2;
+    if (box.b + gap + ch <= H - edge) y = box.b + gap;
+    else if (box.t - gap - ch >= edge) y = box.t - gap - ch;
+    else { y = H - ch - edge; x = box.r + gap + cw <= W ? box.r + gap : box.l - gap - cw; }
+  }
+  card.style.left = Math.max(edge, Math.min(W - cw - edge, x)) + 'px';
+  card.style.top = Math.max(edge, Math.min(H - ch - edge, y)) + 'px';
+}
+document.getElementById('tour').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tour]');
+  if (!b) return;
+  if (b.dataset.tour === 'back') showTourStep(tourStep - 1);
+  else if (b.dataset.tour === 'skip' || tourStep === TOUR_STEPS.length - 1) closeTour(true);
+  else showTourStep(tourStep + 1);
+});
+document.addEventListener('keydown', (e) => {
+  if (tourStep < 0) return;
+  if (e.key === 'Escape') closeTour(true);
+  else if (e.key === 'ArrowRight' && tourStep < TOUR_STEPS.length - 1) showTourStep(tourStep + 1);
+  else if (e.key === 'ArrowLeft' && tourStep > 0) showTourStep(tourStep - 1);
+  else return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+window.addEventListener('scroll', placeTour, { passive: true });
+window.addEventListener('resize', placeTour);
+
 async function presenceHeartbeat(){
   const sess = state.auth.session;
   if (!sess || !sess.user) return;
@@ -3385,7 +3532,7 @@ async function presenceHeartbeat(){
 }
 
 // เลขเวอร์ชันโชว์ท้ายเมนูผู้ใช้ — ไว้เช็คว่ามือถือ/แอปที่ติดตั้งโหลดเวอร์ชันล่าสุดแล้วหรือยัง (แก้ทุกครั้งที่ deploy)
-const APP_VERSION = '29/12 17:06';
+const APP_VERSION = '29/12 17:12';
 
 let PAGES = [];
 // ทุกเพจที่บัญชีนี้มีสิทธิ์เห็น (ก่อนกรองตาม "เลือกเพจที่แสดง" ของแต่ละคน) — PAGES ด้านบนคือชุดที่กรองแล้ว
@@ -5284,6 +5431,7 @@ function renderUserDropdown(){
         ${canManageTeam() ? `<div class="user-dropdown-item mobile-only" data-action="open-team-admin">👥 จัดการทีม</div>` : ''}
       ` : ''}
       <div class="user-dropdown-sep"></div>
+      <div class="user-dropdown-item" data-action="start-tour">${ICONS.helpCircle} แนะนำของใหม่</div>
       <div class="user-dropdown-item danger" data-action="sign-out">${ICONS.logOut} Sign out</div>
       <div style="font-size:10.5px; color:var(--text-faint); padding:4px 11px 2px;">เวอร์ชัน ${APP_VERSION}</div>
     </div>
@@ -7377,6 +7525,7 @@ function render(){
   syncNav();
   placeSegments();
   placeLens();
+  syncTour();
 }
 function renderView(){
   const app = document.getElementById('app');
@@ -8192,6 +8341,14 @@ document.getElementById('app').addEventListener('click', (e) => {
       state.userMenuOpen = false;
       showToast(`"${el.dataset.label}" จะเปิดใช้งานเร็วๆ นี้`);
       render(); break;
+
+    case 'start-tour':
+      state.userMenuOpen = false;
+      state.view = 'inbox';
+      state.folder = 'inbox';
+      render();
+      if (tourStep < 0) openTour();
+      break;
 
     case 'sign-out':
       state.userMenuOpen = false;
